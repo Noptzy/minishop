@@ -19,7 +19,9 @@ import {
 import {
 	closeProductDialog,
 	endProductReview,
+	PHOTO_STATUS,
 	PRODUCT_DIALOG,
+	productPhotoStore,
 	productReviewStore,
 	startProductReview,
 	type TProductFormDialog,
@@ -31,6 +33,9 @@ const FALLBACK_VERSION = 1
 export function useProductForm(dialog: TProductFormDialog) {
 	const categories = useSuspenseQuery(categoryListQueryOptions())
 	const isReviewing = useSelector(productReviewStore, (state) => state.isReviewing)
+	const isPhotoBusy = useSelector(productPhotoStore, (state) =>
+		state.tasks.some((task) => task.status !== PHOTO_STATUS.failed),
+	)
 	const create = useCreateProduct()
 	const update = useUpdateProduct(dialog.kind === PRODUCT_DIALOG.edit ? dialog.product.id : "")
 	const initial =
@@ -81,6 +86,7 @@ export function useProductForm(dialog: TProductFormDialog) {
 		...productFormCopy(isEdit, isEdit && isReviewing),
 		changes,
 		isUnchanged: isEdit && changes.length === 0,
+		isPhotoBusy,
 		categoryOptions: categories.data.rows.map((category) => ({
 			id: category.id,
 			label: category.name,

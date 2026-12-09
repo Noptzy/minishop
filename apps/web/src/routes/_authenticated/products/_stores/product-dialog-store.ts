@@ -1,5 +1,6 @@
 import { createStore } from "@tanstack/react-store"
 import type { TProduct } from "@web/routes/_authenticated/products/_schema"
+import { resetProductPhotos } from "@web/routes/_authenticated/products/_stores/product-photo-store"
 
 export const PRODUCT_DIALOG = {
 	none: "none",
@@ -33,6 +34,7 @@ export type TProductDialog =
 export const productDialogStore = createStore<TProductDialog>({ kind: PRODUCT_DIALOG.none })
 
 export function openCreateProduct(): void {
+	resetProductPhotos()
 	productDialogStore.setState(() => ({
 		kind: PRODUCT_DIALOG.create,
 		idempotencyKey: crypto.randomUUID(),
@@ -40,6 +42,7 @@ export function openCreateProduct(): void {
 }
 
 export function openEditProduct(product: TProduct): void {
+	resetProductPhotos()
 	productDialogStore.setState(() => ({ kind: PRODUCT_DIALOG.edit, product }))
 }
 
@@ -56,5 +59,6 @@ export function openRestoreProduct(product: TProduct): void {
 }
 
 export function closeProductDialog(): void {
+	resetProductPhotos()
 	productDialogStore.setState(() => ({ kind: PRODUCT_DIALOG.none }))
 }

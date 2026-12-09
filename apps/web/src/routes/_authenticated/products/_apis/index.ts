@@ -8,6 +8,7 @@ export {
 	useCreateProduct,
 	useUpdateProduct,
 } from "@web/routes/_authenticated/products/_apis/product-mutations"
+export { runPhotoUpload } from "@web/routes/_authenticated/products/_apis/product-photo-upload"
 export {
 	categoryListQueryOptions,
 	productListQueryOptions,
