@@ -9,7 +9,7 @@
 
 Katalog produk, keranjang, dan checkout, plus area admin untuk mengelola produk dan melihat order.
 
-**Status:** backend (`apps/api`) selesai dan teruji. Frontend (`apps/web`) belum dikerjakan.
+**Status:** backend (`apps/api`) dan frontend (`apps/web`) selesai dan teruji: toko untuk pembeli (beranda, katalog, detail produk dengan galeri dan ulasan, keranjang, checkout) dan dasbor admin (ringkasan dengan grafik, produk, pesanan, riwayat perubahan).
 
 ## Aset brand
 
@@ -32,6 +32,7 @@ Logo dan ikon ada di `apps/web/public/brand/` (webp transparan, nanti disajikan 
 | Database | PostgreSQL 17 | Row lock dan penulis paralel sungguhan, sehingga stok bisa dijamin tidak oversell |
 | Auth admin | Laravel Sanctum (bearer token) | Satu admin, SPA di origin berbeda (`:3000` dan `:8000`), tanpa cookie atau CSRF |
 | Kontrak | Scramble (OpenAPI 3.1) + Swagger UI | Dokumen dibuat dari kode (tidak di-commit; ekspor dengan `pnpm moon run api:openapi` atau ambil dari `/docs/api.json`); ditampilkan dengan Swagger UI |
+| Frontend | React 19, TanStack (Router, Query, Store, Form, Table), Vite, Tailwind v4, BoardUI | Seluruh state fitur lewat TanStack; UI dan logika dipisah; tipe API dihasilkan dari OpenAPI; dark dan light mode |
 | Monorepo | moon 2.6.9 | Satu pintu untuk format, test, dan OpenAPI |
 
 ## Menjalankan
@@ -42,11 +43,12 @@ Cukup Docker (dengan Compose). PHP, Composer, dan Node lokal tidak diperlukan un
 docker compose up --build -d
 ```
 
+- Web (toko dan dasbor admin): <http://localhost:3000>, dasbor di `/auth/login`
 - API: <http://localhost:8000>, liveness `/up` (tidak menyentuh database), readiness `/ready` (503 bila database tidak terjangkau)
 - Dokumentasi interaktif (Swagger UI): <http://localhost:8000/docs/api>, spesifikasi OpenAPI: `/docs/api.json`. Untuk mencoba endpoint admin: `POST /admin/login`, salin `token`, klik **Authorize**
 - Aset Swagger UI dimuat dari CDN jsdelivr (versi dipin, dengan SRI), jadi halaman docs butuh internet
 - Saat container naik: tunggu database sehat, `migrate`, seeder (idempoten, restart tidak mereset data), lalu cache config dan route
-- Seed: 4 kategori, 10 produk dengan masing-masing 3 foto `.webp`, 1 admin
+- Seed: 4 kategori, 10 produk dengan masing-masing 3 foto `.webp`, 1 admin, sekitar 50 pesanan demo selama 45 hari terakhir (supaya grafik dasbor berisi), 5 sampai 13 ulasan per produk, dan jejak audit pembuatan produk. Semuanya idempoten
 - Admin demo: `admin@gmail.com` / `minishop12345` (default bila tidak ada `.env`, hanya untuk demo). Seeder mengikuti env di setiap boot: bila email atau password di env berubah, admin yang ada diganti di tempat (token lamanya dicabut), bukan ditambah akun baru
 - Foto produk disajikan langsung oleh API dari `apps/api/public/images/products/` (`/images/products/<produk>-<nomor>.webp`), jadi tidak butuh internet. Foto utama dari Unsplash dan rawpixel (CC0); foto ke-2 dan ke-3 adalah potongan detail dari foto yang sama
 - Reset total: `docker compose down -v`
@@ -58,6 +60,7 @@ Tidak perlu membuat berkas env untuk menjalankan. Bila ingin mengubah nilai, sal
 | `DB_PASSWORD` | `minishop-local-password` | Password Postgres |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | lihat di atas | Akun admin seeder (password minimal 12 karakter); berlaku lagi di setiap boot |
 | `WEB_ORIGIN` | `http://localhost:3000` | Origin yang diizinkan CORS |
+| `VITE_API_URL` | `http://localhost:8000/api` | Alamat API yang ditanam ke build web (argumen build, bukan runtime) |
 | `IDEMPOTENCY_TTL_MINUTES` | `10` | Masa berlaku `Idempotency-Key` |
 | `API_DOCS_ENABLED` | `true` | Mematikan `/docs/api` bila `false` |
 | `APP_URL` | `http://localhost:8000` | Alamat publik API; dipakai untuk link foto produk saat seed |
@@ -79,15 +82,35 @@ pnpm moon run api:openapi           # ekspor dokumen OpenAPI ke apps/api/openapi
 
 Semua perintah PHP berjalan di container (`api-tools`), jadi versi PHP selalu sama dengan produksi.
 
+Web (`apps/web`):
+
+```
+pnpm moon run web:check       # Biome (gate)
+pnpm moon run web:typecheck   # tsc, setelah menyusun pesan Paraglide
+pnpm moon run web:test        # Vitest + Testing Library
+pnpm moon run web:build       # build produksi ke apps/web/dist
+pnpm --filter @minishop/web dev   # server dev di :3000, proxy /api ke :8000 (ubah dengan API_PROXY_TARGET)
+```
+
+Tes end-to-end Playwright berjalan di browser sungguhan terhadap web dan API yang hidup, dari pembeli memesan sampai admin melihat pesanannya:
+
+```
+E2E_BASE_URL=http://localhost:3000 E2E_ADMIN_EMAIL=... E2E_ADMIN_PASSWORD=... pnpm --filter @minishop/web e2e
+```
+
+Bila Chrome sudah terpasang, tambahkan `E2E_CHANNEL=chrome` agar tidak perlu mengunduh browser. Tes memakai data yang ada (membuat pesanan dan ulasan), jadi jalankan terhadap lingkungan demo atau uji, bukan data sungguhan. Login admin dibatasi 5 kali per menit, jadi suite hanya login satu kali.
+
 ## Endpoint API
 
 Prefix `/api/v1`. Sukses: `{ "data": ... }`, list: `{ "data": [...], "meta": {...} }`. Error: `application/problem+json`.
 
 | Method | Path | Akses | Keterangan |
 |---|---|---|---|
-| GET | `/products` | publik | `q`, `category` (slug), `sort` (`createdAt`/`name`/`price`), `order`, `page`, `pageSize` (10/20/50/100) |
-| GET | `/products/{id}` | publik | Detail produk beserta kategori |
+| GET | `/products` | publik | `q`, `category` (slug), `sort` (`createdAt`/`name`/`price`/`sold`), `order`, `page`, `pageSize` (10/20/50/100) |
+| GET | `/products/{id}` | publik | Detail produk beserta kategori, `soldCount`, `ratingAverage`, `ratingCount`, dan sebaran bintang |
 | GET | `/categories` | publik | Daftar kategori |
+| GET | `/reviews` | publik | Ulasan terbaru; filter `productId`, `rating`; `sort` (`createdAt`/`rating`) |
+| POST | `/products/{id}/reviews` | publik, `Idempotency-Key` | Tulis ulasan (`authorName`, `rating` 1 sampai 5, `comment` opsional); dibatasi 6 per menit per IP |
 | POST | `/orders` | publik, `Idempotency-Key` | Checkout, mengurangi stok, 201 |
 | GET | `/orders/{id}` | publik | Ringkasan order (id berupa ULID, tidak bisa ditebak) |
 | POST | `/admin/login` | publik | Mengembalikan bearer token (8 jam), dibatasi 5 percobaan per menit |
@@ -102,6 +125,7 @@ Prefix `/api/v1`. Sukses: `{ "data": ... }`, list: `{ "data": [...], "meta": {..
 | POST | `/admin/products/{id}/stock-adjustments` | admin | `delta` positif atau negatif, stok tidak bisa di bawah 0 |
 | GET | `/admin/orders` | admin | `range` (default `7d`), `q`, `sort` (`createdAt`/`total`) |
 | GET | `/admin/orders/{id}` | admin | Detail order termasuk alamat |
+| GET | `/admin/dashboard` | admin | Ringkasan penjualan (`range` 7d/30d/90d) dibanding periode sebelumnya, tren harian, produk terlaris, penjualan per kategori, dan kesehatan stok |
 | GET | `/admin/audit-logs` | admin | `entityType`, `entityId`, `range` (default `7d`) |
 
 Contoh daftar produk (`GET /api/v1/products?q=Kaos`):
