@@ -1,0 +1,14 @@
+vendor
+.env
+.env.*
+.phpunit.cache
+phpunit.xml
+tests
+Dockerfile
+.dockerignore
+storage/logs
+storage/framework/cache
+storage/framework/views
+storage/framework/sessions
+storage/framework/testing
+bootstrap/cache/*.php
