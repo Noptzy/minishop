@@ -1,4 +1,4 @@
-import type { TStackedSegment, TStackedTone } from "@web/components/ui/charts"
+import type { TChartSegment, TChartTone } from "@web/components/ui/charts"
 import { m } from "@web/libs/paraglide"
 import type {
 	TDashboard,
@@ -18,14 +18,15 @@ export type TInventoryLegend = {
 	id: TInventoryTone
 	label: string
 	countLabel: string
-	tone: TStackedTone
+	tone: TChartTone
 }
 export type TLowStockItem = { id: string; name: string; stockLabel: string; isOut: boolean }
 
 export type TInventory = {
-	segments: TStackedSegment[]
+	segments: TChartSegment[]
 	legend: TInventoryLegend[]
 	totalLabel: string
+	healthyPercentLabel: string
 }
 
 export function toInventory(dashboard: TDashboard): TInventory {
@@ -58,6 +59,10 @@ export function toInventory(dashboard: TDashboard): TInventory {
 			},
 		],
 		totalLabel: m.dashboard_inventory_total({ count: formatNumber(inventory.activeProducts) }),
+		healthyPercentLabel:
+			inventory.activeProducts === 0
+				? "0%"
+				: `${Math.round((inventory.healthy / inventory.activeProducts) * 100)}%`,
 	}
 }
 

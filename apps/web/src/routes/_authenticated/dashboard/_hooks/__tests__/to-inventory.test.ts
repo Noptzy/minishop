@@ -23,7 +23,7 @@ function product(id: string, stock: number): TDashboardStockProduct {
 }
 
 describe("toInventory", () => {
-	it("maps the three stock states to bar segments and a legend", () => {
+	it("maps the three stock states to ring segments and a legend", () => {
 		const inventory = toInventory(dashboardFixture())
 
 		expect(inventory.segments.map((segment) => [segment.id, segment.value])).toEqual([
@@ -69,5 +69,27 @@ describe("toLowStockItems", () => {
 	it("returns nothing when every product is fine", () => {
 		expect(toLowStockItems([product("a", 99)], 5)).toEqual([])
 		expect(toLowStockItems([], 5)).toEqual([])
+	})
+})
+
+describe("toInventory healthy share", () => {
+	it("rounds the healthy share to a whole percent", () => {
+		expect(toInventory(dashboardFixture()).healthyPercentLabel).toBe("70%")
+	})
+
+	it("shows zero percent, not NaN, for a shop without products", () => {
+		const inventory = toInventory(
+			dashboardFixture({
+				inventory: {
+					activeProducts: 0,
+					outOfStock: 0,
+					lowStock: 0,
+					healthy: 0,
+					lowStockThreshold: 5,
+				},
+			}),
+		)
+
+		expect(inventory.healthyPercentLabel).toBe("0%")
 	})
 })

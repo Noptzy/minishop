@@ -17,6 +17,7 @@ export { useProductFunnel } from "@web/routes/_authenticated/dashboard/_hooks/us
 export { useRecentChanges } from "@web/routes/_authenticated/dashboard/_hooks/use-recent-changes"
 export { useRecentOrders } from "@web/routes/_authenticated/dashboard/_hooks/use-recent-orders"
 export { useRevenueChart } from "@web/routes/_authenticated/dashboard/_hooks/use-revenue-chart"
+export { useRevenueFlow } from "@web/routes/_authenticated/dashboard/_hooks/use-revenue-flow"
 export { useReviewRatings } from "@web/routes/_authenticated/dashboard/_hooks/use-review-ratings"
 export { useStatCards } from "@web/routes/_authenticated/dashboard/_hooks/use-stat-cards"
 export { useTopProducts } from "@web/routes/_authenticated/dashboard/_hooks/use-top-products"

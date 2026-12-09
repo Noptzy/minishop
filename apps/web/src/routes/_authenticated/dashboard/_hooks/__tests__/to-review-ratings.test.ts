@@ -1,7 +1,7 @@
 import { m } from "@web/libs/paraglide"
+import { dashboardFixture } from "@web/routes/_authenticated/dashboard/_hooks/__tests__/fixtures"
 import { toReviewRatings } from "@web/routes/_authenticated/dashboard/_hooks/to-review-ratings"
 import { describe, expect, it } from "vitest"
-import { dashboardFixture } from "./fixtures"
 
 const ratings = (counts: Record<number, number>, average: number | null) => ({
 	total: Object.values(counts).reduce((sum, count) => sum + count, 0),

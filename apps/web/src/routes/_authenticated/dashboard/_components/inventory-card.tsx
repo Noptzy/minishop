@@ -1,6 +1,6 @@
 import { RiAlertLine, RiBox3Line, RiStackLine } from "@remixicon/react"
 import { ListCard, TYPOGRAPHY_VARIANT, Typography } from "@web/components/ui"
-import { StackedBar, toneFill } from "@web/components/ui/charts"
+import { RingChart, toneFill } from "@web/components/ui/charts"
 import { m } from "@web/libs/paraglide"
 import { useInventory } from "@web/routes/_authenticated/dashboard/_hooks"
 import { cx } from "@web/utils"
@@ -16,7 +16,12 @@ export function InventoryCard(): ReactElement {
 			icon={RiStackLine}
 		>
 			<div className="flex flex-col gap-4 p-4">
-				<StackedBar segments={view.segments} label={view.barLabel} />
+				<RingChart segments={view.segments} label={view.barLabel}>
+					<Typography variant={TYPOGRAPHY_VARIANT.section} className="tabular-nums">
+						{view.healthyPercentLabel}
+					</Typography>
+					<Typography variant={TYPOGRAPHY_VARIANT.caption}>{view.healthyCaption}</Typography>
+				</RingChart>
 				<ul className="flex flex-col gap-2">
 					{view.legend.map((item) => (
 						<li key={item.id} className="flex items-center gap-3">

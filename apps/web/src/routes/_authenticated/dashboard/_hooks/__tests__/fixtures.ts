@@ -13,8 +13,20 @@ export function dashboardFixture(overrides: Partial<TDashboard> = {}): TDashboar
 			{ date: "2026-12-06", orders: 4, revenue: 1_200_000 },
 		],
 		topProducts: [
-			{ productId: "p1", name: "Kaos Katun Premium Polos", quantity: 14, revenue: 1_246_000 },
-			{ productId: "p2", name: "Power Bank 20.000 mAh", quantity: 3, revenue: 825_000 },
+			{
+				productId: "p1",
+				name: "Kaos Katun Premium Polos",
+				categoryId: "c1",
+				quantity: 14,
+				revenue: 1_246_000,
+			},
+			{
+				productId: "p2",
+				name: "Power Bank 20.000 mAh",
+				categoryId: "c2",
+				quantity: 3,
+				revenue: 825_000,
+			},
 		],
 		categories: [
 			{ categoryId: "c1", name: "Fashion", quantity: 14, revenue: 2_000_000 },

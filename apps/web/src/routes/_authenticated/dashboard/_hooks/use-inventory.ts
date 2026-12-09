@@ -16,5 +16,6 @@ export function useInventory() {
 		barLabel: m.dashboard_inventory_label(),
 		lowItems: toLowStockItems(lowStock.data, summary.dashboard.inventory.lowStockThreshold),
 		allGoodTitle: m.dashboard_low_stock_empty(),
+		healthyCaption: m.dashboard_inventory_healthy(),
 	}
 }

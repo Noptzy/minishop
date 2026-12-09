@@ -420,6 +420,7 @@ export interface components {
         DashboardProduct: {
             productId: string;
             name: string;
+            categoryId: string;
             quantity: number;
             revenue: number;
         };
