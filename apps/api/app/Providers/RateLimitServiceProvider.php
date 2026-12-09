@@ -20,6 +20,10 @@ class RateLimitServiceProvider extends ServiceProvider
             (int) config('minishop.reviews_per_minute'),
         )->by((string) $request->ip()));
 
+        RateLimiter::for('uploads', fn (Request $request): Limit => Limit::perMinute(
+            (int) config('minishop.uploads_per_minute'),
+        )->by((string) ($request->user()?->getAuthIdentifier() ?? $request->ip())));
+
         RateLimiter::for('admin-login', fn (Request $request): Limit => Limit::perMinute(
             (int) config('minishop.login_attempts_per_minute'),
         )->by(Str::lower((string) $request->input('email')).'|'.$request->ip()));
