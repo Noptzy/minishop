@@ -1,0 +1,8 @@
+{
+  "name": "minishop",
+  "private": true,
+  "packageManager": "pnpm@11.20.0",
+  "devDependencies": {
+    "@moonrepo/cli": "2.6.9"
+  }
+}

@@ -1,0 +1,11 @@
+packages:
+  - apps/web
+minimumReleaseAgeExclude:
+  - '@moonrepo/cli@2.6.9'
+  - '@moonrepo/core-linux-arm64-gnu@2.6.9'
+  - '@moonrepo/core-linux-arm64-musl@2.6.9'
+  - '@moonrepo/core-linux-x64-gnu@2.6.9'
+  - '@moonrepo/core-linux-x64-musl@2.6.9'
+  - '@moonrepo/core-macos-arm64@2.6.9'
+  - '@moonrepo/core-macos-x64@2.6.9'
+  - '@moonrepo/core-windows-x64-msvc@2.6.9'
