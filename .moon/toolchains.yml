@@ -1,0 +1,5 @@
+node:
+  version: '24.19.0'
+  packageManager: 'pnpm'
+  pnpm:
+    version: '11.20.0'
