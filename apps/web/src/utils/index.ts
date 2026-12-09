@@ -10,6 +10,7 @@ export {
 	formatPercent,
 	formatRating,
 	formatRupiah,
+	formatWeekday,
 	shortId,
 } from "@web/utils/format"
 export { toInitials } from "@web/utils/initials"

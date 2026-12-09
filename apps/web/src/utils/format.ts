@@ -101,3 +101,11 @@ export function formatRating(value: number): string {
 export function formatCompact(value: number): string {
 	return compactFormat.format(value)
 }
+
+const REFERENCE_MONDAY_UTC = Date.UTC(2026, 11, 7)
+const MS_PER_DAY = 24 * 60 * 60 * 1000
+
+export function formatWeekday(isoWeekday: number, style: "short" | "long"): string {
+	const date = new Date(REFERENCE_MONDAY_UTC + (isoWeekday - 1) * MS_PER_DAY)
+	return new Intl.DateTimeFormat(LOCALE, { weekday: style, timeZone: "UTC" }).format(date)
+}
