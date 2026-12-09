@@ -11,9 +11,10 @@ final class TopProducts
     {
         return DB::table('order_items')
             ->join('orders', 'orders.id', '=', 'order_items.order_id')
+            ->join('products', 'products.id', '=', 'order_items.product_id')
             ->whereBetween('orders.created_at', [$from->utc(), $to->utc()])
             ->groupBy('order_items.product_id')
-            ->selectRaw('order_items.product_id as product_id, max(order_items.product_name) as name, sum(order_items.quantity) as quantity, sum(order_items.subtotal) as revenue')
+            ->selectRaw('order_items.product_id as product_id, max(order_items.product_name) as name, max(products.category_id) as category_id, sum(order_items.quantity) as quantity, sum(order_items.subtotal) as revenue')
             ->orderByDesc('revenue')
             ->orderBy('product_id')
             ->limit($limit)
@@ -21,6 +22,7 @@ final class TopProducts
             ->map(fn (object $row): array => [
                 'productId' => $row->product_id,
                 'name' => $row->name,
+                'categoryId' => $row->category_id,
                 'quantity' => (int) $row->quantity,
                 'revenue' => (int) $row->revenue,
             ])
