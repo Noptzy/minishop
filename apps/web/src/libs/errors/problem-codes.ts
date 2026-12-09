@@ -23,4 +23,6 @@ export const FIELD_ERROR_CODE = {
 	exists: "EXISTS",
 	isIn: "IN",
 	array: "ARRAY",
+	mimetypes: "MIMETYPES",
+	dimensions: "DIMENSIONS",
 } as const
