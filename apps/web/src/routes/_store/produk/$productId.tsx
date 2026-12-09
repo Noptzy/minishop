@@ -21,6 +21,7 @@ export const Route = createFileRoute("/_store/produk/$productId")({
 					productId: params.productId,
 					rating: deps.rating,
 					page: deps.reviewPage,
+					sort: deps.reviewSort,
 				}),
 			),
 			loadQueryData(context.queryClient, relatedQuery(product.category?.slug ?? "")),

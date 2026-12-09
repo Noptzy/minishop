@@ -1,6 +1,12 @@
 import type { TCatalogSearch } from "@web/libs/storefront/catalog-search"
+import type { TReviewSort } from "@web/libs/storefront/review-sort"
 
-export type TReviewQuery = { productId?: string; rating?: number; page: number }
+export type TReviewQuery = {
+	productId?: string
+	rating?: number
+	page: number
+	sort?: TReviewSort
+}
 
 export const storeKeys = {
 	all: ["store"] as const,

@@ -1,20 +1,30 @@
 import { useSuspenseQuery } from "@tanstack/react-query"
 import { getRouteApi } from "@tanstack/react-router"
 import { m } from "@web/libs/paraglide"
-import { storeReviewsQueryOptions } from "@web/libs/storefront"
+import { REVIEW_SORT, storeReviewsQueryOptions, type TReviewSort } from "@web/libs/storefront"
 import { toReviewRows } from "@web/routes/_store/produk/_hooks/to-product-detail"
 
 const detailRoute = getRouteApi("/_store/produk/$productId")
 const FIRST_PAGE = 1
 
 const RATING_OPTIONS = [5, 4, 3, 2, 1]
+const REVIEW_SORT_BY_ID: Record<string, TReviewSort> = {
+	[REVIEW_SORT.newest]: REVIEW_SORT.newest,
+	[REVIEW_SORT.highest]: REVIEW_SORT.highest,
+	[REVIEW_SORT.lowest]: REVIEW_SORT.lowest,
+}
 
 export function useProductReviews() {
 	const { productId } = detailRoute.useParams()
 	const search = detailRoute.useSearch()
 	const navigate = detailRoute.useNavigate()
 	const reviews = useSuspenseQuery(
-		storeReviewsQueryOptions({ productId, rating: search.rating, page: search.reviewPage }),
+		storeReviewsQueryOptions({
+			productId,
+			rating: search.rating,
+			page: search.reviewPage,
+			sort: search.reviewSort,
+		}),
 	)
 
 	return {
@@ -34,6 +44,21 @@ export function useProductReviews() {
 				search: (current) => ({
 					...current,
 					rating: RATING_OPTIONS.find((rating) => String(rating) === chipId),
+					reviewPage: FIRST_PAGE,
+				}),
+				resetScroll: false,
+			}),
+		sortChips: [
+			{ id: REVIEW_SORT.newest, label: m.store_review_sort_newest() },
+			{ id: REVIEW_SORT.highest, label: m.store_review_sort_highest() },
+			{ id: REVIEW_SORT.lowest, label: m.store_review_sort_lowest() },
+		],
+		selectedSort: search.reviewSort,
+		selectSort: (chipId: string) =>
+			navigate({
+				search: (current) => ({
+					...current,
+					reviewSort: REVIEW_SORT_BY_ID[chipId] ?? REVIEW_SORT.newest,
 					reviewPage: FIRST_PAGE,
 				}),
 				resetScroll: false,

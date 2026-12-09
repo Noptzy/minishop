@@ -24,6 +24,12 @@ export function ReviewsSection(): ReactElement {
 						label={m.store_review_filter_label()}
 						onChange={view.selectChip}
 					/>
+					<FilterChips
+						chips={view.sortChips}
+						value={view.selectedSort}
+						label={m.store_review_sort_label()}
+						onChange={view.selectSort}
+					/>
 					<SectionBoundary>
 						<ReviewList />
 					</SectionBoundary>

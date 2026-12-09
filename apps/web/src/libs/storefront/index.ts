@@ -13,6 +13,12 @@ export {
 	type TStockState,
 	toProductCard,
 } from "@web/libs/storefront/product-card-model"
+export {
+	REVIEW_SORT,
+	REVIEW_SORT_VALUES,
+	type TReviewSort,
+	toReviewSortQuery,
+} from "@web/libs/storefront/review-sort"
 export { storeKeys, type TReviewQuery } from "@web/libs/storefront/storefront-keys"
 export {
 	storeCategoriesQueryOptions,

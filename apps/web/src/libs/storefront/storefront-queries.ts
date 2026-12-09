@@ -3,6 +3,7 @@ import { api, unwrap, unwrapPage } from "@web/libs/api"
 import { QUERY_STALE_TIME_MS } from "@web/libs/constant"
 import { m } from "@web/libs/paraglide"
 import { ALL_CATEGORIES, type TCatalogSearch, toApiSort } from "@web/libs/storefront/catalog-search"
+import { REVIEW_SORT, toReviewSortQuery } from "@web/libs/storefront/review-sort"
 import { storeKeys, type TReviewQuery } from "@web/libs/storefront/storefront-keys"
 import type {
 	TStoreCategory,
@@ -88,8 +89,7 @@ export function storeReviewsQueryOptions(query: TReviewQuery) {
 							pageSize: REVIEW_PAGE_SIZE,
 							productId: query.productId,
 							rating: query.rating,
-							sort: "createdAt",
-							order: "desc",
+							...toReviewSortQuery(query.sort ?? REVIEW_SORT.newest),
 						},
 					},
 				}),
