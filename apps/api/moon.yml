@@ -1,0 +1,37 @@
+language: 'php'
+
+tasks:
+  format:
+    command: 'docker compose run --rm -T api-tools vendor/bin/pint'
+    toolchain: 'system'
+    options:
+      runFromWorkspaceRoot: true
+      cache: false
+
+  check:
+    command: 'docker compose run --rm -T api-tools vendor/bin/pint --test'
+    toolchain: 'system'
+    options:
+      runFromWorkspaceRoot: true
+      cache: false
+
+  test:
+    command: 'docker compose run --rm -T api-tools vendor/bin/phpunit --testsuite Unit,Feature'
+    toolchain: 'system'
+    options:
+      runFromWorkspaceRoot: true
+      cache: false
+
+  test-concurrency:
+    command: 'docker compose run --rm -T api-tools vendor/bin/phpunit --testsuite Concurrency'
+    toolchain: 'system'
+    options:
+      runFromWorkspaceRoot: true
+      cache: false
+
+  openapi:
+    command: 'docker compose run --rm -T api-tools php artisan scramble:export'
+    toolchain: 'system'
+    options:
+      runFromWorkspaceRoot: true
+      cache: false
