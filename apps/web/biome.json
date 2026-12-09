@@ -50,6 +50,12 @@
 			}
 		}
 	},
+	"overrides": [
+		{
+			"includes": ["e2e/**", "playwright.config.ts"],
+			"linter": { "rules": { "style": { "noRestrictedImports": "off" } } }
+		}
+	],
 	"assist": {
 		"actions": { "source": { "organizeImports": "on" } }
 	}
