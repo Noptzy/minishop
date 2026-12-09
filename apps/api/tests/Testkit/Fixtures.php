@@ -5,7 +5,9 @@ namespace Tests\Testkit;
 use App\Actions\Products\SyncProductImages;
 use App\Models\Category;
 use App\Models\Product;
+use App\Models\ProductReview;
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
 
@@ -49,6 +51,35 @@ trait Fixtures
             'categoryId' => $this->category()->id,
             'imageUrls' => ['https://cdn.example.com/meja-1.webp'],
         ];
+    }
+
+    protected function review(Product $product, int $rating = 5, array $attributes = []): ProductReview
+    {
+        $review = new ProductReview($attributes + [
+            'product_id' => $product->id,
+            'author_name' => 'Budi S.',
+            'rating' => $rating,
+            'comment' => 'Bagus sekali',
+        ]);
+        $review->save();
+
+        Product::query()->whereKey($product->id)->update([
+            'rating_count' => DB::raw('rating_count + 1'),
+            'rating_sum' => DB::raw('rating_sum + '.$rating),
+        ]);
+
+        return $review;
+    }
+
+    protected function postReview(Product|string $product, array $payload = [], ?string $key = null): TestResponse
+    {
+        $id = $product instanceof Product ? $product->id : $product;
+
+        return $this->postJson("/api/v1/products/{$id}/reviews", $payload + [
+            'authorName' => 'Siti Rahmawati',
+            'rating' => 5,
+            'comment' => 'Barang bagus dan sesuai deskripsi.',
+        ], ['Idempotency-Key' => $key ?? (string) Str::uuid()]);
     }
 
     protected function admin(): User

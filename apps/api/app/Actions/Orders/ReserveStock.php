@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\DB;
 
 final class ReserveStock
 {
-    private const DECREMENT_STATEMENT = 'UPDATE products SET stock = stock - ?, updated_at = ? '
+    private const DECREMENT_STATEMENT = 'UPDATE products SET stock = stock - ?, sold_count = sold_count + ?, updated_at = ? '
         .'WHERE id = ? AND deleted_at IS NULL AND stock >= ? RETURNING name, price';
 
     public function execute(array $items): array
@@ -20,6 +20,7 @@ final class ReserveStock
 
         foreach ($items as $productId => $item) {
             $row = DB::selectOne(self::DECREMENT_STATEMENT, [
+                $item['quantity'],
                 $item['quantity'],
                 now(),
                 (string) $productId,

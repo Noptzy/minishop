@@ -20,6 +20,9 @@ class Product extends Model
             'price' => 'integer',
             'stock' => 'integer',
             'version' => 'integer',
+            'sold_count' => 'integer',
+            'rating_count' => 'integer',
+            'rating_sum' => 'integer',
         ];
     }
 
@@ -31,6 +34,16 @@ class Product extends Model
     public function images(): HasMany
     {
         return $this->hasMany(ProductImage::class)->orderBy('position');
+    }
+
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(ProductReview::class);
+    }
+
+    public function ratingAverage(): ?float
+    {
+        return $this->rating_count === 0 ? null : round($this->rating_sum / $this->rating_count, 1);
     }
 
     public function imageUrls(): array

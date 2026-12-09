@@ -8,7 +8,7 @@ final class ListProductsRequest extends ListRequest
 {
     protected function sortColumns(): array
     {
-        return ['createdAt' => 'created_at', 'name' => 'name', 'price' => 'price'];
+        return ['createdAt' => 'created_at', 'name' => 'name', 'price' => 'price', 'sold' => 'sold_count'];
     }
 
     protected function filterRules(): array
