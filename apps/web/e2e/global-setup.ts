@@ -2,6 +2,7 @@ import { mkdirSync, writeFileSync } from "node:fs"
 import { dirname } from "node:path"
 import { type FullConfig, request } from "@playwright/test"
 import { ADMIN, ADMIN_TOKEN_FILE } from "./admin-session"
+import { apiPath } from "./api"
 
 const MAX_ATTEMPTS = 4
 const DEFAULT_RETRY_SECONDS = 30
@@ -18,7 +19,7 @@ export default async function globalSetup(config: FullConfig): Promise<void> {
 	const api = await request.newContext({ baseURL })
 
 	for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
-		const response = await api.post("/api/v1/admin/login", {
+		const response = await api.post(apiPath("/api/v1/admin/login"), {
 			data: { email: ADMIN.email, password: ADMIN.password },
 		})
 
