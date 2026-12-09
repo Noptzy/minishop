@@ -43,7 +43,7 @@ export function ProductFormDialog(props: TProductFormDialogProps): ReactElement 
 						<view.form.SubmitButton
 							label={view.submitLabel}
 							pendingLabel={view.pendingLabel}
-							isDisabled={view.isUnchanged}
+							isDisabled={view.isUnchanged || view.isPhotoBusy}
 						/>
 					</view.form.AppForm>
 				</ModalFooter>
