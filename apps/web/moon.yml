@@ -1,0 +1,46 @@
+language: 'typescript'
+
+tasks:
+  format:
+    command: 'pnpm exec biome format --write'
+    options:
+      cache: false
+      runInCI: false
+
+  fix:
+    command: 'pnpm exec biome check --write'
+    options:
+      cache: false
+      runInCI: false
+
+  check:
+    command: 'pnpm exec biome ci'
+    options:
+      cache: false
+
+  typecheck:
+    command: 'pnpm run typecheck'
+    options:
+      cache: false
+
+  test:
+    command: 'pnpm run test'
+    options:
+      cache: false
+
+  build:
+    command: 'pnpm run build'
+    outputs:
+      - 'dist'
+
+  e2e:
+    command: 'pnpm run e2e'
+    options:
+      cache: false
+      runInCI: false
+
+  gen-api:
+    command: 'pnpm run gen:api'
+    options:
+      cache: false
+      runInCI: false

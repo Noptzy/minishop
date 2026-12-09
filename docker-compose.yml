@@ -52,6 +52,19 @@ services:
     volumes:
       - appkey:/var/lib/minishop
 
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:8000/api}
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+
   api-tools:
     profiles: ["tools"]
     build:

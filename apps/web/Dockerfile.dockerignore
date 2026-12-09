@@ -1,0 +1,10 @@
+**/node_modules
+**/dist
+.git
+.claude
+apps/api
+apps/web/e2e/.auth
+apps/web/e2e/.results
+apps/web/src/libs/paraglide/generated
+.env
+.env.*

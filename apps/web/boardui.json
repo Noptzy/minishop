@@ -1,0 +1,16 @@
+{
+	"paths": {
+		"components": "src/components/ui",
+		"utils": "src/utils",
+		"hooks": "src/components/ui/hooks",
+		"styles": "src/styles",
+		"lib": "src/libs/boardui"
+	},
+	"aliases": {
+		"components": "@web/components/ui",
+		"utils": "@web/utils",
+		"hooks": "@web/components/ui/hooks",
+		"styles": "@web/styles",
+		"lib": "@web/libs/boardui"
+	}
+}

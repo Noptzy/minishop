@@ -1,0 +1,56 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+	"files": {
+		"includes": [
+			"src/**",
+			"e2e/**",
+			"playwright.config.ts",
+			"*.ts",
+			"*.json",
+			"!src/route-tree.gen.ts",
+			"!src/libs/api/schema.d.ts",
+			"!src/libs/paraglide/generated",
+			"!src/components/ui/base",
+			"!src/components/ui/application",
+			"!src/components/ui/foundations",
+			"!src/components/ui/hooks",
+			"!src/libs/boardui",
+			"!src/utils/cx.ts",
+			"!src/utils/use-dismiss-on-outside-press.ts",
+			"!src/utils/directional-icon.ts",
+			"!src/styles"
+		]
+	},
+	"formatter": {
+		"indentStyle": "tab",
+		"lineWidth": 100
+	},
+	"javascript": {
+		"formatter": {
+			"quoteStyle": "double",
+			"semicolons": "asNeeded"
+		}
+	},
+	"linter": {
+		"enabled": true,
+		"rules": {
+			"preset": "recommended",
+			"style": {
+				"noRestrictedImports": {
+					"level": "error",
+					"options": {
+						"patterns": [
+							{
+								"group": ["./*", "../*", "."],
+								"message": "Use absolute aliases (@web/...) for all imports"
+							}
+						]
+					}
+				}
+			}
+		}
+	},
+	"assist": {
+		"actions": { "source": { "organizeImports": "on" } }
+	}
+}

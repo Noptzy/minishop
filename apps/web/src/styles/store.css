@@ -1,0 +1,35 @@
+@keyframes store-marquee {
+	from {
+		transform: translateX(0);
+	}
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+.store-marquee-track {
+	animation: store-marquee var(--store-marquee-duration, 60s) linear infinite;
+}
+
+.store-marquee:hover .store-marquee-track,
+.store-marquee:focus-within .store-marquee-track {
+	animation-play-state: paused;
+}
+
+.store-marquee-fade {
+	mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.store-marquee-track {
+		animation: none;
+	}
+}
+
+.store-scroll-hidden {
+	scrollbar-width: none;
+}
+
+.store-scroll-hidden::-webkit-scrollbar {
+	display: none;
+}
