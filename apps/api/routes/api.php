@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\V1\Admin\Audit\ListAuditLogsController;
 use App\Http\Controllers\Api\V1\Admin\Auth\LoginController;
 use App\Http\Controllers\Api\V1\Admin\Auth\LogoutController;
 use App\Http\Controllers\Api\V1\Admin\Auth\MeController;
+use App\Http\Controllers\Api\V1\Admin\Dashboard\ShowDashboardController;
 use App\Http\Controllers\Api\V1\Admin\Orders\ListAdminOrdersController;
 use App\Http\Controllers\Api\V1\Admin\Products\AdjustProductStockController;
 use App\Http\Controllers\Api\V1\Admin\Products\CreateProductController;
@@ -33,6 +34,8 @@ Route::prefix('v1')->middleware('throttle:api')->group(function (): void {
         Route::middleware('auth:sanctum')->group(function (): void {
             Route::post('logout', LogoutController::class)->name('logout');
             Route::get('me', MeController::class)->name('me');
+
+            Route::get('dashboard', ShowDashboardController::class)->name('dashboard.show');
 
             Route::get('products', ListAdminProductsController::class)->name('products.index');
             Route::post('products', CreateProductController::class)

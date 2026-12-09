@@ -22,6 +22,10 @@ final class ApiGroups
             'description' => 'Admin sign in and sign out. Send the returned token as a Bearer token, or use the Authorize button.',
             'routes' => ['admin.login', 'admin.logout', 'admin.me'],
         ],
+        'Admin: Dashboard' => [
+            'description' => 'Sales totals compared with the previous period, a daily trend, best sellers, sales per category and stock health.',
+            'routes' => ['admin.dashboard.'],
+        ],
         'Admin: Products' => [
             'description' => 'Create, edit, delete and restore products, and adjust stock. Edits must send the current version.',
             'routes' => ['admin.products.'],
