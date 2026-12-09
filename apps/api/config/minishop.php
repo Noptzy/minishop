@@ -12,6 +12,7 @@ return [
     'login_attempts_per_minute' => 5,
     'api_requests_per_minute' => 300,
     'report_timezone' => 'Asia/Jakarta',
+    'reviews_per_minute' => 6,
     'limits' => [
         'request_body_bytes' => 1048576,
         'list_offset_rows' => 10000,
@@ -24,5 +25,6 @@ return [
         'stock_adjustment_max' => 100000,
         'low_stock_threshold' => 5,
         'dashboard_top_products' => 5,
+        'review_comment_max' => 1000,
     ],
 ];
