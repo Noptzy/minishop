@@ -12,5 +12,8 @@ final readonly class DashboardSummary
         public array $topProducts,
         public array $categories,
         public array $inventory,
+        public array $heatmap,
+        public array $ratings,
+        public array $funnel,
     ) {}
 }
