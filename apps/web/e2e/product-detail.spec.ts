@@ -13,6 +13,11 @@ test("detail produk: galeri bergeser, ulasan divalidasi lalu terkirim dan rata-r
 	await expect(page.getByRole("heading", { level: 1, name: product.name })).toBeVisible()
 
 	await expect(page.getByText(/^1 \/ \d$/)).toBeVisible()
+	const gallery = page.getByRole("img", { name: /, foto \d+ dari \d+$/ }).first()
+	await gallery.hover()
+	await expect(page.getByTestId("zoom-lens")).toHaveCSS("opacity", "1")
+	await page.mouse.move(0, 0)
+	await expect(page.getByTestId("zoom-lens")).toHaveCSS("opacity", "0")
 	await page.getByRole("button", { name: "Foto berikutnya" }).click()
 	await expect(page.getByText(/^2 \/ \d$/)).toBeVisible()
 	await page.getByRole("button", { name: "Tampilkan foto 1" }).click()
