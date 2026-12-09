@@ -1,0 +1,11 @@
+node_modules
+.pnpm-store
+.moon/cache
+.moon/docker
+dist
+apps/api/openapi.json
+.env
+.env.*
+!.env.example
+apps/*/.env
+apps/*/.env.*
