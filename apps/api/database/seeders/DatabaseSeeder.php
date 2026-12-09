@@ -13,6 +13,8 @@ class DatabaseSeeder extends Seeder
             ProductSeeder::class,
             AdminSeeder::class,
             AuditTrailSeeder::class,
+            OrderSeeder::class,
+            ReviewSeeder::class,
         ]);
     }
 }
