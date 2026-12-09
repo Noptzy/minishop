@@ -4,11 +4,14 @@ import { PERMISSIONS } from "@web/libs/auth"
 import { m } from "@web/libs/paraglide"
 import { CategoryShareCard } from "@web/routes/_authenticated/dashboard/_components/category-share-card"
 import { InventoryCard } from "@web/routes/_authenticated/dashboard/_components/inventory-card"
+import { OrderHeatmapCard } from "@web/routes/_authenticated/dashboard/_components/order-heatmap-card"
+import { ProductFunnelCard } from "@web/routes/_authenticated/dashboard/_components/product-funnel-card"
 import { QuickActionsCard } from "@web/routes/_authenticated/dashboard/_components/quick-actions-card"
 import { RangeSwitch } from "@web/routes/_authenticated/dashboard/_components/range-switch"
 import { RecentChangesCard } from "@web/routes/_authenticated/dashboard/_components/recent-changes-card"
 import { RecentOrdersCard } from "@web/routes/_authenticated/dashboard/_components/recent-orders-card"
 import { RevenueChartCard } from "@web/routes/_authenticated/dashboard/_components/revenue-chart-card"
+import { ReviewRatingsCard } from "@web/routes/_authenticated/dashboard/_components/review-ratings-card"
 import { StatCards } from "@web/routes/_authenticated/dashboard/_components/stat-cards"
 import { TopProductsCard } from "@web/routes/_authenticated/dashboard/_components/top-products-card"
 import type { ReactElement } from "react"
@@ -36,6 +39,16 @@ export function DashboardPage(): ReactElement {
 					</SectionBoundary>
 				</div>
 				<div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-3">
+					<div className="xl:col-span-2">
+						<SectionBoundary>
+							<OrderHeatmapCard />
+						</SectionBoundary>
+					</div>
+					<SectionBoundary>
+						<ProductFunnelCard />
+					</SectionBoundary>
+				</div>
+				<div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-3">
 					<SectionBoundary>
 						<TopProductsCard />
 					</SectionBoundary>
@@ -47,11 +60,12 @@ export function DashboardPage(): ReactElement {
 					</SectionBoundary>
 				</div>
 				<div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-3">
-					<div className="xl:col-span-2">
-						<SectionBoundary>
-							<RecentChangesCard />
-						</SectionBoundary>
-					</div>
+					<SectionBoundary>
+						<ReviewRatingsCard />
+					</SectionBoundary>
+					<SectionBoundary>
+						<RecentChangesCard />
+					</SectionBoundary>
 					<QuickActionsCard />
 				</div>
 			</div>

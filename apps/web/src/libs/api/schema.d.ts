@@ -388,6 +388,9 @@ export interface components {
                 healthy: number;
                 lowStockThreshold: number;
             };
+            heatmap: components["schemas"]["DashboardHeatCell"][];
+            ratings: components["schemas"]["DashboardRatings"];
+            funnel: components["schemas"]["DashboardFunnelStage"][];
         };
         /** DashboardCategory */
         DashboardCategory: {
@@ -402,12 +405,29 @@ export interface components {
             orders: number;
             revenue: number;
         };
+        /** DashboardFunnelStage */
+        DashboardFunnelStage: {
+            stage: string;
+            count: number;
+        };
+        /** DashboardHeatCell */
+        DashboardHeatCell: {
+            weekday: number;
+            slot: number;
+            orders: number;
+        };
         /** DashboardProduct */
         DashboardProduct: {
             productId: string;
             name: string;
             quantity: number;
             revenue: number;
+        };
+        /** DashboardRatings */
+        DashboardRatings: {
+            total: number;
+            average: number | null;
+            distribution: components["schemas"]["RatingBreakdown"][];
         };
         /** JsonResource */
         JsonResource: string;
