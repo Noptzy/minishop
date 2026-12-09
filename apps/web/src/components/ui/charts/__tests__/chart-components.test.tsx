@@ -36,10 +36,10 @@ describe("Heatmap", () => {
 		).toBeInTheDocument()
 	})
 
-	it("is one labelled group with its legend and axis labels", () => {
+	it("is one labelled figure with its legend and axis labels", () => {
 		render(<Heatmap {...props} />)
 
-		expect(screen.getByRole("group", { name: "Peta panas" })).toBeInTheDocument()
+		expect(screen.getByRole("figure", { name: "Peta panas" })).toBeInTheDocument()
 		expect(screen.getByText("Sedikit")).toBeInTheDocument()
 		expect(screen.getByText("Banyak")).toBeInTheDocument()
 		expect(screen.getByText("Sen")).toBeInTheDocument()

@@ -7,10 +7,24 @@ export {
 export { BarList, type TBarListRow } from "@web/components/ui/charts/bar-list"
 export { percentChange, toPercentages } from "@web/components/ui/charts/chart-math"
 export { seriesFill, seriesStroke } from "@web/components/ui/charts/chart-palette"
+export {
+	type TChartSegment,
+	type TChartTone,
+	toneFill,
+	toneStroke,
+} from "@web/components/ui/charts/chart-tone"
 export { ColumnChart, type TColumnView } from "@web/components/ui/charts/column-chart"
 export { buildColumns, type TColumnInput } from "@web/components/ui/charts/column-geometry"
 export { DeltaChip, type TDeltaDirection } from "@web/components/ui/charts/delta-chip"
 export { DonutChart } from "@web/components/ui/charts/donut-chart"
+export { FLOW_SIZE, FlowChart } from "@web/components/ui/charts/flow-chart"
+export {
+	layoutFlow,
+	type TFlowInput,
+	type TFlowLayout,
+	type TFlowLinkInput,
+	type TFlowNodeInput,
+} from "@web/components/ui/charts/flow-geometry"
 export { FunnelChart, type TFunnelStageView } from "@web/components/ui/charts/funnel-chart"
 export { buildFunnelRows, type TFunnelInput } from "@web/components/ui/charts/funnel-geometry"
 export {
@@ -26,9 +40,5 @@ export {
 	peakCell,
 	type THeatCell,
 } from "@web/components/ui/charts/heatmap-geometry"
-export {
-	StackedBar,
-	type TStackedSegment,
-	type TStackedTone,
-	toneFill,
-} from "@web/components/ui/charts/stacked-bar"
+export { RingChart } from "@web/components/ui/charts/ring-chart"
+export { buildRings, type TRing } from "@web/components/ui/charts/ring-geometry"

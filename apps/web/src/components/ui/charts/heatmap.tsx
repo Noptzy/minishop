@@ -27,7 +27,7 @@ function levelFill(level: number): string {
 
 export function Heatmap(props: THeatmapProps): ReactElement {
 	return (
-		<div className="flex flex-col gap-3" role="group" aria-label={props.label}>
+		<figure className="m-0 flex flex-col gap-3" aria-label={props.label}>
 			<div className="overflow-x-auto">
 				<div className="flex min-w-[28rem] flex-col gap-1.5">
 					<div className="flex items-center gap-1.5">
@@ -66,6 +66,6 @@ export function Heatmap(props: THeatmapProps): ReactElement {
 				))}
 				<span>{props.moreLabel}</span>
 			</div>
-		</div>
+		</figure>
 	)
 }
