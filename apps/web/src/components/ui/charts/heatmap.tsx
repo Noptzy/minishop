@@ -1,7 +1,7 @@
 import { cx } from "@web/utils/cx"
 import type { ReactElement } from "react"
 
-export type THeatmapCell = { id: string; level: number; label: string }
+export type THeatmapCell = { id: string; level: number; label: string; isBlank?: boolean }
 export type THeatmapRow = { id: string; label: string; cells: THeatmapCell[] }
 export type THeatmapColumn = { id: string; label: string }
 
@@ -46,15 +46,19 @@ export function Heatmap(props: THeatmapProps): ReactElement {
 							<span className="w-10 shrink-0 text-caption-1-medium text-text-secondary">
 								{row.label}
 							</span>
-							{row.cells.map((cell) => (
-								<span
-									key={cell.id}
-									role="img"
-									aria-label={cell.label}
-									title={cell.label}
-									className={cx("h-8 min-w-0 flex-1 rounded-md", levelFill(cell.level))}
-								/>
-							))}
+							{row.cells.map((cell) =>
+								cell.isBlank ? (
+									<span key={cell.id} aria-hidden className="h-8 min-w-0 flex-1" />
+								) : (
+									<span
+										key={cell.id}
+										role="img"
+										aria-label={cell.label}
+										title={cell.label}
+										className={cx("h-8 min-w-0 flex-1 rounded-md", levelFill(cell.level))}
+									/>
+								),
+							)}
 						</div>
 					))}
 				</div>
