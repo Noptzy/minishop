@@ -1,6 +1,7 @@
 import { RiCoinsLine, RiShoppingBag3Line, RiStackLine } from "@remixicon/react"
 import { withForm } from "@web/components/ui/form"
 import { m } from "@web/libs/paraglide"
+import { ProductPhotosField } from "@web/routes/_authenticated/products/_components/product-photos-field"
 import { EMPTY_PRODUCT } from "@web/routes/_authenticated/products/_schema"
 import type { ReactElement } from "react"
 
@@ -68,15 +69,7 @@ export const ProductFormFields = withForm({
 						/>
 					)}
 				</form.AppField>
-				<form.AppField name="imageUrls">
-					{(field) => (
-						<field.FieldTextarea
-							label={m.product_field_images()}
-							placeholder={m.product_images_placeholder()}
-							rows={4}
-						/>
-					)}
-				</form.AppField>
+				<form.AppField name="imageUrls">{() => <ProductPhotosField />}</form.AppField>
 			</div>
 		)
 	},
