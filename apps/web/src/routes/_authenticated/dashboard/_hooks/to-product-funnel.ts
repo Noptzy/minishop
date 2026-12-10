@@ -5,7 +5,7 @@ import type { TDashboard } from "@web/routes/_authenticated/dashboard/_schema"
 import { formatNumber } from "@web/utils"
 import { match } from "ts-pattern"
 
-export type TProductFunnel = { stages: TFunnelStageView[]; isEmpty: boolean }
+export type TProductFunnel = { stages: TFunnelStageView[]; headline: string; isEmpty: boolean }
 
 function stageLabel(stage: string): string {
 	return match(stage)
@@ -16,6 +16,10 @@ function stageLabel(stage: string): string {
 		.otherwise(() => stage)
 }
 
+function countOf(dashboard: TDashboard, stage: string): number {
+	return Math.max(0, dashboard.funnel.find((item) => item.stage === stage)?.count ?? 0)
+}
+
 export function toProductFunnel(dashboard: TDashboard): TProductFunnel {
 	const rows = buildFunnelRows(
 		dashboard.funnel.map((stage) => ({ id: stage.stage, count: stage.count })),
@@ -23,6 +27,10 @@ export function toProductFunnel(dashboard: TDashboard): TProductFunnel {
 
 	return {
 		isEmpty: (rows[0]?.count ?? 0) === 0,
+		headline: m.dashboard_funnel_headline({
+			sold: formatNumber(countOf(dashboard, FUNNEL_STAGE.sold)),
+			active: formatNumber(countOf(dashboard, FUNNEL_STAGE.active)),
+		}),
 		stages: rows.map((row) => ({
 			id: row.id,
 			label: stageLabel(row.id),

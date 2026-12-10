@@ -10,45 +10,79 @@ const ratings = (counts: Record<number, number>, average: number | null) => ({
 })
 
 describe("toReviewRatings", () => {
-	it("is empty with no average and a quiet description when nobody reviewed", () => {
+	it("is empty with zero stars when nobody reviewed", () => {
 		const view = toReviewRatings(dashboardFixture())
 
 		expect(view.isEmpty).toBe(true)
-		expect(view.averageLabel).toBeNull()
-		expect(view.totalLabel).toBe(m.dashboard_ratings_description({ count: "0" }))
+		expect(view.filledStars).toBe(0)
+		expect(view.positiveLabel).toBe(m.dashboard_ratings_positive({ percent: 0 }))
+		expect(view.rows.every((row) => row.widthPercent === 0)).toBe(true)
 	})
 
-	it("lists the columns from one star up to five", () => {
-		const view = toReviewRatings(dashboardFixture({ ratings: ratings({ 5: 6, 4: 3, 1: 1 }, 4.5) }))
+	it("lists the rows from five stars down to one with count and share", () => {
+		const view = toReviewRatings(
+			dashboardFixture({ ratings: ratings({ 5: 32, 4: 28, 3: 13, 2: 6, 1: 2 }, 4.01) }),
+		)
 
-		expect(view.columns.map((column) => column.label)).toEqual(["1", "2", "3", "4", "5"])
-		expect(view.columns.map((column) => column.valueLabel)).toEqual(["1", "0", "0", "3", "6"])
-	})
-
-	it("highlights the most common rating only", () => {
-		const view = toReviewRatings(dashboardFixture({ ratings: ratings({ 5: 6, 4: 3, 1: 1 }, 4.5) }))
-
-		expect(view.columns.map((column) => column.isTallest)).toEqual([
-			false,
-			false,
-			false,
-			false,
-			true,
+		expect(view.rows.map((row) => row.stars)).toEqual(["5", "4", "3", "2", "1"])
+		expect(view.rows.map((row) => row.countLabel)).toEqual([
+			"32 · 40%",
+			"28 · 35%",
+			"13 · 16%",
+			"6 · 7%",
+			"2 · 2%",
 		])
+		expect(view.rows[0]?.widthPercent).toBe(100)
+		expect(view.totalLabel).toBe("dari 81 ulasan")
 	})
 
-	it("formats the average with a decimal comma", () => {
-		const view = toReviewRatings(dashboardFixture({ ratings: ratings({ 4: 1 }, 4) }))
+	it("says how many buyers gave four or five stars", () => {
+		const view = toReviewRatings(
+			dashboardFixture({ ratings: ratings({ 5: 32, 4: 28, 3: 13, 2: 6, 1: 2 }, 4.01) }),
+		)
 
-		expect(view.averageLabel).toBe(m.dashboard_ratings_average({ average: "4,0" }))
+		expect(view.positiveLabel).toBe("74% pembeli memberi bintang 4 atau 5.")
 	})
 
-	it("describes each column for screen readers", () => {
+	it("formats the average with a decimal comma and rounds the stars", () => {
+		const view = toReviewRatings(dashboardFixture({ ratings: ratings({ 4: 1, 5: 1 }, 4.5) }))
+
+		expect(view.averageLabel).toBe("4,5")
+		expect(view.filledStars).toBe(5)
+		expect(view.starsLabel).toBe("4,5 dari 5 bintang")
+	})
+
+	it("gives each row a tooltip with its stars and review count", () => {
 		const view = toReviewRatings(dashboardFixture({ ratings: ratings({ 5: 1200 }, 5) }))
 
-		expect(view.columns[4]?.description).toBe(
-			m.dashboard_ratings_column({ stars: "5", count: "1.200" }),
+		expect(view.rows[0]?.tip).toEqual({
+			title: m.dashboard_ratings_tip_title({ stars: "5" }),
+			value: m.dashboard_ratings_tip_value({ count: "1.200" }),
+		})
+		expect(view.rows[4]?.tip.value).toBe(m.dashboard_ratings_tip_value({ count: "0" }))
+	})
+
+	it("ignores a missing star row and a negative count from a broken response", () => {
+		const view = toReviewRatings(
+			dashboardFixture({
+				ratings: {
+					total: 3,
+					average: 5,
+					distribution: [
+						{ stars: 5, count: 3 },
+						{ stars: 2, count: -4 },
+					],
+				},
+			}),
 		)
+
+		expect(view.rows.map((row) => row.countLabel)).toEqual([
+			"3 · 100%",
+			"0 · 0%",
+			"0 · 0%",
+			"0 · 0%",
+			"0 · 0%",
+		])
 	})
 
 	it("does not mutate the response it was given", () => {

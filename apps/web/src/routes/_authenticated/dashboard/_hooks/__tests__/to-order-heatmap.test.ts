@@ -61,6 +61,17 @@ describe("toOrderHeatmap", () => {
 		expect(view.rows[0]?.cells[1]?.label).toContain("0 pesanan")
 	})
 
+	it("gives every cell a tooltip with its day, hours and count, empty ones included", () => {
+		const view = toOrderHeatmap(withOrders({ "1-0": 1, "3-2": 1_500 }))
+
+		expect(view.rows[2]?.cells[2]?.tip).toEqual({
+			title: m.dashboard_heatmap_tip_title({ day: "Rabu", slot: "08.00–12.00" }),
+			value: m.dashboard_orders_count({ count: "1.500" }),
+		})
+		expect(view.rows[0]?.cells[1]?.tip?.value).toBe(m.dashboard_orders_count({ count: "0" }))
+		expect(view.rows.flatMap((row) => row.cells).every((cell) => cell.tip !== undefined)).toBe(true)
+	})
+
 	it("survives a response with missing cells by treating them as empty", () => {
 		const view = toOrderHeatmap(dashboardFixture({ heatmap: [{ weekday: 2, slot: 1, orders: 4 }] }))
 

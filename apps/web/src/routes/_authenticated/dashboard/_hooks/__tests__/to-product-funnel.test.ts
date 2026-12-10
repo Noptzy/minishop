@@ -42,6 +42,15 @@ describe("toProductFunnel", () => {
 	})
 
 	it("survives an empty funnel", () => {
-		expect(toProductFunnel(dashboardFixture({ funnel: [] }))).toEqual({ stages: [], isEmpty: true })
+		expect(toProductFunnel(dashboardFixture({ funnel: [] }))).toEqual({
+			stages: [],
+			headline: "0 dari 0",
+			isEmpty: true,
+		})
+	})
+
+	it("leads with how many active products sold", () => {
+		expect(toProductFunnel(dashboardFixture()).headline).toBe("4 dari 10")
+		expect(toProductFunnel(dashboardFixture()).stages[1]?.conversionLabel).toBe("80% lanjut")
 	})
 })
