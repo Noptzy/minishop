@@ -126,7 +126,7 @@ Prefix `/api/v1`. Sukses: `{ "data": ... }`, list: `{ "data": [...], "meta": {..
 | POST | `/admin/products/{id}/stock-adjustments` | admin | `delta` positif atau negatif, stok tidak bisa di bawah 0 |
 | GET | `/admin/orders` | admin | `range` (default `7d`), `q`, `sort` (`createdAt`/`total`) |
 | GET | `/admin/orders/{id}` | admin | Detail order termasuk alamat |
-| GET | `/admin/dashboard` | admin | Ringkasan penjualan (`range` 7d/30d/90d) dibanding periode sebelumnya, tren harian, produk terlaris, penjualan per kategori, kesehatan stok, peta panas pesanan (7 hari x 6 blok empat jam, zona Asia/Jakarta), corong produk (aktif, ada stok, terjual, diulas), dan sebaran bintang seluruh ulasan |
+| GET | `/admin/dashboard` | admin | Ringkasan penjualan (`range` 7d/30d/90d) dibanding periode sebelumnya, tren harian, produk terlaris (dengan kategorinya), penjualan per kategori, kesehatan stok, peta panas pesanan (7 hari x 6 blok empat jam, zona Asia/Jakarta), corong produk (aktif, ada stok, terjual, diulas), dan sebaran bintang seluruh ulasan |
 | GET | `/admin/audit-logs` | admin | `entityType`, `entityId`, `range` (default `7d`) |
 
 Contoh daftar produk (`GET /api/v1/products?q=Kaos`):
