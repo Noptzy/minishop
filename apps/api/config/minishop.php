@@ -11,6 +11,7 @@ return [
     'docs_enabled' => filter_var(env('API_DOCS_ENABLED', true), FILTER_VALIDATE_BOOL),
     'login_attempts_per_minute' => 5,
     'api_requests_per_minute' => 300,
+    'report_timezone' => 'Asia/Jakarta',
     'limits' => [
         'request_body_bytes' => 1048576,
         'list_offset_rows' => 10000,
@@ -21,5 +22,7 @@ return [
         'product_max_stock' => 1000000,
         'product_max_images' => 10,
         'stock_adjustment_max' => 100000,
+        'low_stock_threshold' => 5,
+        'dashboard_top_products' => 5,
     ],
 ];
