@@ -3,6 +3,11 @@ export {
 	type TProductChange,
 } from "@web/routes/_authenticated/products/_schema/product-changes"
 export {
+	productDetailSearchSchema,
+	type TProductDetailSearch,
+	type TProductReviewFilter,
+} from "@web/routes/_authenticated/products/_schema/product-detail-search"
+export {
 	productToFormValues,
 	toCreatePayload,
 	toUpdatePayload,
@@ -40,6 +45,8 @@ export type {
 	TCategory,
 	TCreateProductPayload,
 	TProduct,
+	TProductInsights,
+	TProductReview,
 	TUpdateProductPayload,
 } from "@web/routes/_authenticated/products/_schema/product-types"
 export {
