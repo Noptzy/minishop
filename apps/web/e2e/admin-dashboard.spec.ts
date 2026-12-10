@@ -71,6 +71,10 @@ test("grafik peta panas, corong produk, dan sebaran bintang cocok dengan data AP
 	await expect(peak).toBeVisible()
 	await expect(peak).toContainText(`(${busiest} pesanan)`)
 
+	const calendar = admin.getByRole("figure", { name: "Peta panas pesanan per hari dalam kalender" })
+	await calendar.scrollIntoViewIfNeeded()
+	await expect(calendar.getByRole("img")).toHaveCount(30)
+
 	const funnel = admin.getByRole("list", { name: "Corong produk dari aktif sampai diulas" })
 	await expect(funnel.getByRole("listitem")).toHaveCount(4)
 	for (const stage of data.funnel) {

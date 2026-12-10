@@ -27,6 +27,20 @@ test("detail produk: galeri bergeser, ulasan divalidasi lalu terkirim dan rata-r
 	await page.getByRole("button", { name: "Bintang 5" }).click()
 	await expect(page).toHaveURL(/rating=5/)
 	await page.getByRole("button", { name: "Semua", exact: true }).click()
+	await expect(page.getByRole("button", { name: "Terbaru" })).toHaveAttribute(
+		"aria-pressed",
+		"true",
+	)
+	await page.getByRole("button", { name: "Bintang tertinggi" }).click()
+	await expect(page).toHaveURL(/reviewSort=highest/)
+	await expect(page.getByRole("button", { name: "Bintang tertinggi" })).toHaveAttribute(
+		"aria-pressed",
+		"true",
+	)
+	await page.getByRole("button", { name: "Bintang terendah" }).click()
+	await expect(page).toHaveURL(/reviewSort=lowest/)
+	await page.getByRole("button", { name: "Terbaru" }).click()
+	await expect(page).toHaveURL(/reviewSort=newest/)
 
 	await page.getByRole("button", { name: "Kirim ulasan" }).click()
 	await expect(page.getByText("Pilih jumlah bintang")).toBeVisible()
