@@ -1,9 +1,12 @@
 import { RiCompass3Line } from "@remixicon/react"
+import { useNotFound } from "@web/components/layout/use-not-found"
 import { ButtonLink, TYPOGRAPHY_VARIANT, Typography } from "@web/components/ui"
 import { m } from "@web/libs/paraglide"
 import type { ReactElement } from "react"
 
 export function NotFoundPage(): ReactElement {
+	const view = useNotFound()
+
 	return (
 		<div className="flex min-h-dvh flex-col items-center justify-center gap-4 p-6 text-center">
 			<span className="flex size-14 items-center justify-center rounded-full bg-background-secondary-default">
@@ -13,9 +16,9 @@ export function NotFoundPage(): ReactElement {
 				<Typography as="h1" variant={TYPOGRAPHY_VARIANT.title}>
 					{m.not_found_title()}
 				</Typography>
-				<Typography variant={TYPOGRAPHY_VARIANT.subTitle}>{m.not_found_description()}</Typography>
+				<Typography variant={TYPOGRAPHY_VARIANT.subTitle}>{view.description}</Typography>
 			</div>
-			<ButtonLink href="/dashboard">{m.not_found_action()}</ButtonLink>
+			<ButtonLink href={view.href}>{view.actionLabel}</ButtonLink>
 		</div>
 	)
 }
