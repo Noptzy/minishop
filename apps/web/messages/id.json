@@ -34,9 +34,9 @@
 	"auth_show_password": "Tampilkan password",
 	"auth_hide_password": "Sembunyikan password",
 	"login_title": "Masuk ke MiniShop",
-	"login_description": "Kelola produk, stok, dan pesanan tokomu dari satu tempat",
+	"login_description": "Masuk dengan email dan password akunmu",
 	"login_email": "Email",
-	"login_email_placeholder": "Masukkan email admin",
+	"login_email_placeholder": "Masukkan email",
 	"login_password": "Password",
 	"login_submit": "Masuk",
 	"login_submitting": "Memeriksa…",
@@ -674,7 +674,7 @@
 	"dashboard_empty_add_product": "Tambah produk",
 	"dashboard_change_stock": "{delta} barang",
 	"login_password_placeholder": "Masukkan password",
-	"login_footnote": "Hanya untuk admin toko. Pembeli bisa belanja tanpa masuk.",
+	"login_footnote": "Kamu tetap bisa belanja tanpa masuk.",
 	"login_media_pause": "Jeda video",
 	"login_media_play": "Putar video",
 	"nav_product_detail": "Rincian produk",
@@ -741,5 +741,6 @@
 	"product_history_title": "Riwayat perubahan",
 	"product_history_caption": "Setiap kali produk ini diubah, stoknya diatur, dihapus, atau dipulihkan, catatannya muncul di sini.",
 	"product_history_empty": "Belum ada perubahan yang tercatat untuk produk ini.",
-	"product_history_changed": "Yang diubah: {fields}"
+	"product_history_changed": "Yang diubah: {fields}",
+	"store_sign_in": "Masuk"
 }

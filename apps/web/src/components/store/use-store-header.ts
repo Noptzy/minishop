@@ -10,6 +10,7 @@ export function useStoreHeader() {
 	return {
 		cartCount,
 		cartLabel: m.store_cart_label({ count: cartCount }),
+		signInLabel: m.store_sign_in(),
 		search: (query: string) =>
 			router.navigate({
 				to: "/produk",
