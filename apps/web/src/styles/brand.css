@@ -23,6 +23,34 @@
 	--color-neutral-900: #1a2036;
 	--color-neutral-925: #121730;
 	--color-neutral-950: #0c1024;
+
+	--color-chart-6: var(--color-accent-400);
+	--color-chart-6-active: var(--color-accent-500);
+	--color-chart-negative: oklch(64.5% 0.246 16.439);
+	--color-heatmap-hue-accent: var(--color-accent-500);
+	--color-heatmap-hue-purple: oklch(62.7% 0.265 303.9);
+
+	--gradient-stat-tile-emerald: linear-gradient(180deg, oklch(69.6% 0.17 162.48) 0%, oklch(59.6% 0.145 163.225) 100%);
+	--gradient-stat-tile-blue: linear-gradient(180deg, var(--color-accent-500) 0%, var(--color-accent-600) 100%);
+	--gradient-stat-tile-purple: linear-gradient(180deg, oklch(62.7% 0.265 303.9) 0%, oklch(55.8% 0.288 302.321) 100%);
+	--gradient-stat-tile-orange: linear-gradient(180deg, oklch(75% 0.183 55.934) 0%, oklch(70.5% 0.213 47.604) 100%);
+}
+
+.heatmap-accent {
+	--heatmap-hue: var(--color-heatmap-hue-accent);
+}
+
+.heatmap-purple {
+	--heatmap-hue: var(--color-heatmap-hue-purple);
+}
+
+.heatmap-accent,
+.heatmap-purple {
+	--color-heatmap-0: var(--color-chart-track);
+	--color-heatmap-1: color-mix(in oklab, var(--heatmap-hue) 28%, var(--color-chart-track));
+	--color-heatmap-2: color-mix(in oklab, var(--heatmap-hue) 50%, var(--color-chart-track));
+	--color-heatmap-3: color-mix(in oklab, var(--heatmap-hue) 75%, var(--color-chart-track));
+	--color-heatmap-4: var(--heatmap-hue);
 }
 
 :root:not(.dark) {
@@ -36,4 +64,10 @@
 	--color-text-secondary: #a6b0c3;
 	--color-text-tertiary: #8b96ab;
 	--color-text-placeholder: #8b96ab;
+	--color-foreground-icon-secondary: #a6b0c3;
+	--color-foreground-icon-tertiary: var(--color-neutral-500);
+	--color-chart-cursor: var(--color-neutral-600);
+	--color-chart-neutral: var(--color-neutral-600);
+	--color-heatmap-hue-accent: var(--color-accent-400);
+	--color-heatmap-hue-purple: oklch(71.4% 0.203 305.504);
 }

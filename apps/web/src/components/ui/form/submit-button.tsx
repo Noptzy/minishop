@@ -2,6 +2,7 @@ import { useSelector } from "@tanstack/react-form"
 import { Button } from "@web/components/ui/base/buttons/button"
 import { SpinnerGlyph } from "@web/components/ui/base/spinner/spinner"
 import { useFormContext } from "@web/components/ui/form/form-contexts"
+import { cx } from "@web/utils/cx"
 import type { ReactElement } from "react"
 
 type TSubmitButtonProps = {
@@ -9,6 +10,7 @@ type TSubmitButtonProps = {
 	pendingLabel: string
 	isDisabled?: boolean
 	isFullWidth?: boolean
+	className?: string
 }
 
 function PendingGlyph(props: { className?: string }): ReactElement {
@@ -24,7 +26,7 @@ export function SubmitButton(props: TSubmitButtonProps): ReactElement {
 			type="submit"
 			disabled={isSubmitting || props.isDisabled}
 			leadingIcon={isSubmitting ? PendingGlyph : undefined}
-			className={props.isFullWidth ? "w-full" : undefined}
+			className={cx(props.isFullWidth && "w-full", props.className)}
 		>
 			{isSubmitting ? props.pendingLabel : props.label}
 		</Button>

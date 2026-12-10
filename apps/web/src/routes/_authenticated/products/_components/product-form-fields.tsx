@@ -42,7 +42,7 @@ export const ProductFormFields = withForm({
 								label={m.product_field_price()}
 								icon={RiCoinsLine}
 								inputMode="numeric"
-								isDigitsOnly
+								isThousandsGrouped
 								placeholder={m.product_price_placeholder()}
 							/>
 						)}

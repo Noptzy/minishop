@@ -15,26 +15,24 @@ export function ListCard(props: TListCardProps): ReactElement {
 	const Icon = props.icon
 
 	return (
-		<section className="rounded-[28px] bg-background-secondary-default p-1.5">
-			<div className="overflow-hidden rounded-[22px] bg-background-primary-default">
-				<div className="flex flex-col gap-4 border-b border-separator-border p-4">
-					<div className="flex items-start justify-between gap-3">
-						<div className="flex min-w-0 items-start gap-3">
-							{Icon && <Icon className="mt-0.5 size-5 shrink-0 text-foreground-icon-secondary" />}
-							<div className="flex min-w-0 flex-col gap-1">
-								<Typography as="h2" variant={TYPOGRAPHY_VARIANT.section}>
-									{props.title}
-								</Typography>
-								<Typography variant={TYPOGRAPHY_VARIANT.subTitle}>{props.description}</Typography>
-							</div>
+		<section className="overflow-hidden rounded-[2rem] border border-separator-border bg-background-primary-default shadow-sm">
+			<div className="flex flex-col gap-4 p-5">
+				<div className="flex items-start justify-between gap-3">
+					<div className="flex min-w-0 items-start gap-3">
+						{Icon && <Icon className="mt-0.5 size-5 shrink-0 text-foreground-icon-secondary" />}
+						<div className="flex min-w-0 flex-col gap-1">
+							<Typography as="h2" variant={TYPOGRAPHY_VARIANT.section} className="tracking-tight">
+								{props.title}
+							</Typography>
+							<Typography variant={TYPOGRAPHY_VARIANT.subTitle}>{props.description}</Typography>
 						</div>
-						{props.action}
 					</div>
-					{props.filters}
+					{props.action}
 				</div>
-				{props.children}
+				{props.filters}
 			</div>
-			{props.footer && <div className="px-1 pt-1">{props.footer}</div>}
+			{props.children}
+			{props.footer && <div className="px-5 pb-5">{props.footer}</div>}
 		</section>
 	)
 }
