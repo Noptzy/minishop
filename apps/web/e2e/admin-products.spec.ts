@@ -146,4 +146,15 @@ test("admin menambah, mengubah (dengan tinjau perubahan), mengatur stok, menghap
 	)
 	const restoredBody: { data: unknown[] } = await restored.json()
 	expect(restoredBody.data).toHaveLength(1)
+
+	await admin.goto(`/products?q=${encodeURIComponent(name)}`)
+	await admin.getByRole("button", { name: `Hapus ${name}` }).click()
+	await admin.getByRole("button", { name: `Ya, hapus ${name}` }).click()
+	await expect(admin.getByRole("row").filter({ hasText: name })).toHaveCount(0)
+
+	const cleaned = await request.get(
+		apiPath(`/api/v1/products?q=${encodeURIComponent(name)}&pageSize=10`),
+	)
+	const cleanedBody: { data: unknown[] } = await cleaned.json()
+	expect(cleanedBody.data).toHaveLength(0)
 })
