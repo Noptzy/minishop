@@ -1,6 +1,4 @@
 import { RiArrowLeftSLine, RiArrowRightSLine, RiImageLine } from "@remixicon/react"
-import { moveLens } from "@web/components/store/lens-handler"
-import { ZoomLens } from "@web/components/store/zoom-lens"
 import { Button } from "@web/components/ui"
 import { m } from "@web/libs/paraglide"
 import { cx } from "@web/utils/cx"
@@ -39,18 +37,15 @@ export function ImageGallery(props: TImageGalleryProps): ReactElement {
 
 	if (props.images.length === 0) {
 		return (
-			<div className="flex aspect-square items-center justify-center rounded-2xl bg-background-secondary-default">
+			<div className="flex aspect-square items-center justify-center rounded-[2rem] bg-background-secondary-default">
 				<RiImageLine className="size-12 text-foreground-icon-tertiary" aria-hidden />
 			</div>
 		)
 	}
 
 	return (
-		<div className="flex flex-col gap-3">
-			<div
-				onPointerMove={moveLens}
-				className="group/lens relative overflow-hidden rounded-2xl bg-background-secondary-default"
-			>
+		<div className="flex flex-col gap-3 lg:flex-row-reverse lg:items-start lg:gap-4">
+			<div className="group/gallery relative min-w-0 flex-1 overflow-hidden rounded-[2rem] bg-background-secondary-default">
 				<div
 					ref={track}
 					onScroll={sync}
@@ -72,7 +67,6 @@ export function ImageGallery(props: TImageGalleryProps): ReactElement {
 						/>
 					))}
 				</div>
-				<ZoomLens src={props.images[index] ?? ""} />
 				{lastIndex > 0 && (
 					<>
 						<Button
@@ -83,7 +77,7 @@ export function ImageGallery(props: TImageGalleryProps): ReactElement {
 							aria-label={m.store_gallery_previous()}
 							disabled={index === 0}
 							onClick={() => goTo(index - 1)}
-							className="absolute start-3 top-1/2 -translate-y-1/2"
+							className="absolute start-3 top-1/2 -translate-y-1/2 rounded-full opacity-0 transition-opacity duration-150 focus-visible:opacity-100 group-hover/gallery:opacity-100 [@media(hover:none)]:opacity-100"
 						/>
 						<Button
 							variant="secondary"
@@ -93,19 +87,19 @@ export function ImageGallery(props: TImageGalleryProps): ReactElement {
 							aria-label={m.store_gallery_next()}
 							disabled={index === lastIndex}
 							onClick={() => goTo(index + 1)}
-							className="absolute end-3 top-1/2 -translate-y-1/2"
+							className="absolute end-3 top-1/2 -translate-y-1/2 rounded-full opacity-0 transition-opacity duration-150 focus-visible:opacity-100 group-hover/gallery:opacity-100 [@media(hover:none)]:opacity-100"
 						/>
-						<span className="absolute bottom-3 end-3 rounded-md bg-background-primary-default px-2 py-1 text-caption-1-medium tabular-nums text-text-primary">
+						<span className="absolute bottom-3 end-3 rounded-full bg-background-primary-default px-3 py-1 text-caption-1-medium tabular-nums text-text-primary">
 							{index + 1} / {props.images.length}
 						</span>
 					</>
 				)}
 			</div>
-			<p className="hidden text-caption-1-regular text-text-tertiary [@media(hover:hover)]:block">
-				{m.store_zoom_hint()}
-			</p>
 			{lastIndex > 0 && (
-				<ul className="flex gap-2 overflow-x-auto" aria-label={m.store_gallery_thumbnails()}>
+				<ul
+					className="flex gap-2 overflow-x-auto p-1 lg:flex-col lg:overflow-visible"
+					aria-label={m.store_gallery_thumbnails()}
+				>
 					{props.images.map((src, position) => (
 						<li key={src} className="shrink-0">
 							<button
@@ -114,8 +108,8 @@ export function ImageGallery(props: TImageGalleryProps): ReactElement {
 								aria-label={m.store_gallery_show({ position: position + 1 })}
 								aria-current={position === index}
 								className={cx(
-									"block size-16 overflow-hidden rounded-xl border-2 outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring",
-									position === index && "border-accent-600",
+									"store-press store-ring block size-14 overflow-hidden rounded-xl border-2 outline-none",
+									position === index && "border-text-primary",
 									position !== index && "border-transparent opacity-70 hover:opacity-100",
 								)}
 							>

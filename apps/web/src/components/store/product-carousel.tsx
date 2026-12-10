@@ -1,5 +1,4 @@
-import { RiArrowLeftLine, RiArrowRightLine } from "@remixicon/react"
-import { Button } from "@web/components/ui"
+import { RiArrowLeftSLine, RiArrowRightSLine } from "@remixicon/react"
 import { m } from "@web/libs/paraglide"
 import { type ReactElement, useRef, useState } from "react"
 
@@ -10,6 +9,9 @@ type TProductCarouselProps = {
 
 const SCROLL_STEP_RATIO = 0.85
 const EDGE_TOLERANCE = 4
+
+const ARROW =
+	"store-press store-ring absolute top-28 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-background-primary-default text-text-primary opacity-0 shadow-md outline-none ring-1 ring-inset ring-separator-border transition-opacity duration-150 hover:bg-background-secondary-hover focus-visible:opacity-100 group-hover/carousel:opacity-100 [@media(hover:none)]:opacity-100"
 
 export function ProductCarousel(props: TProductCarouselProps): ReactElement {
 	const track = useRef<HTMLUListElement>(null)
@@ -33,27 +35,27 @@ export function ProductCarousel(props: TProductCarouselProps): ReactElement {
 	}
 
 	return (
-		<div className="flex flex-col gap-4">
-			<div className="flex justify-end gap-2">
-				<Button
-					variant="secondary"
-					size="small"
-					iconOnly
-					leadingIcon={RiArrowLeftLine}
+		<div className="group/carousel relative">
+			{canGoBack && (
+				<button
+					type="button"
 					aria-label={m.store_carousel_previous()}
-					disabled={!canGoBack}
 					onClick={() => scrollByPage(-1)}
-				/>
-				<Button
-					variant="secondary"
-					size="small"
-					iconOnly
-					leadingIcon={RiArrowRightLine}
+					className={`${ARROW} start-0 -translate-x-1/3`}
+				>
+					<RiArrowLeftSLine className="size-6" aria-hidden />
+				</button>
+			)}
+			{canGoForward && (
+				<button
+					type="button"
 					aria-label={m.store_carousel_next()}
-					disabled={!canGoForward}
 					onClick={() => scrollByPage(1)}
-				/>
-			</div>
+					className={`${ARROW} end-0 translate-x-1/3`}
+				>
+					<RiArrowRightSLine className="size-6" aria-hidden />
+				</button>
+			)}
 			<ul
 				ref={track}
 				onScroll={measure}
@@ -61,7 +63,7 @@ export function ProductCarousel(props: TProductCarouselProps): ReactElement {
 				className="store-scroll-hidden -mx-4 flex scroll-px-4 snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:scroll-px-6 sm:px-6"
 			>
 				{props.children.map((child) => (
-					<li key={child.key} className="w-52 shrink-0 snap-start sm:w-60">
+					<li key={child.key} className="w-44 shrink-0 snap-start sm:w-48 lg:w-[11.5rem]">
 						{child}
 					</li>
 				))}
