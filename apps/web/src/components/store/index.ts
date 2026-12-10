@@ -4,7 +4,6 @@ export { MovingCards, type TMovingCard } from "@web/components/store/moving-card
 export { ProductCard } from "@web/components/store/product-card"
 export { ProductCarousel } from "@web/components/store/product-carousel"
 export { ProductGrid } from "@web/components/store/product-grid"
-export { ProductMeta } from "@web/components/store/product-meta"
 export { QuantityStepper } from "@web/components/store/quantity-stepper"
 export { RatingStars, ratingPercent } from "@web/components/store/rating-stars"
 export { Reveal } from "@web/components/store/reveal"

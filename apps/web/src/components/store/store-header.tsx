@@ -1,94 +1,81 @@
-import { RiShieldUserLine, RiShoppingBag3Line } from "@remixicon/react"
+import { RiShoppingCartFill } from "@remixicon/react"
 import { Link } from "@tanstack/react-router"
+import { StoreSearch } from "@web/components/store/store-search"
 import { useStoreHeader } from "@web/components/store/use-store-header"
-import { Button, ButtonLink, Counter, SearchField, ThemeToggle } from "@web/components/ui"
+import { ThemeIconButton } from "@web/components/ui"
 import { m } from "@web/libs/paraglide"
+import { cx } from "@web/utils/cx"
 import type { ReactElement } from "react"
 
 const NAV_CLASS =
-	"rounded-lg px-3 py-2 text-body-medium text-text-secondary outline-none transition-colors hover:text-text-primary focus-visible:ring-2 focus-visible:ring-border-focus-ring"
+	"store-press store-ring rounded-full px-3 py-2 text-body-medium text-text-secondary outline-none hover:text-text-primary"
+
+const CART_CLASS =
+	"store-press store-ring inline-flex h-10 items-center justify-center gap-1.5 rounded-full text-body-semibold outline-none"
 
 export function StoreHeader(): ReactElement {
 	const view = useStoreHeader()
 
 	return (
-		<header className="sticky top-0 z-30 border-b border-separator-border bg-background-full">
-			<div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6">
-				<Link
-					to="/"
-					aria-label={m.store_home_label()}
-					className="shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring"
-				>
-					<img
-						src="/brand/logo.webp"
-						alt={m.app_name()}
-						width={120}
-						height={32}
-						className="h-8 w-auto object-contain dark:hidden"
-					/>
-					<img
-						src="/brand/logo-dark.webp"
-						alt={m.app_name()}
-						width={120}
-						height={32}
-						className="hidden h-8 w-auto object-contain dark:block"
-					/>
-				</Link>
-				<nav aria-label={m.store_nav_label()} className="hidden items-center gap-1 md:flex">
+		<header className="sticky top-0 z-30 bg-background-full">
+			<div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 md:grid md:grid-cols-[1fr_minmax(0,30rem)_1fr]">
+				<div className="flex items-center gap-4">
 					<Link
 						to="/"
-						className={NAV_CLASS}
-						activeOptions={{ exact: true }}
-						activeProps={{ className: "text-text-primary" }}
+						aria-label={m.store_home_label()}
+						className="store-ring shrink-0 rounded-lg outline-none"
 					>
-						{m.store_nav_home()}
+						<img
+							src="/brand/logo.webp"
+							alt={m.app_name()}
+							width={120}
+							height={32}
+							className="h-9 w-auto object-contain dark:hidden"
+						/>
+						<img
+							src="/brand/logo-dark.webp"
+							alt={m.app_name()}
+							width={120}
+							height={32}
+							className="hidden h-9 w-auto object-contain dark:block"
+						/>
 					</Link>
-					<Link
-						to="/produk"
-						search={{ page: 1, q: "", category: "all", sort: "createdAt:desc" }}
-						className={NAV_CLASS}
-						activeProps={{ className: "text-text-primary" }}
-					>
-						{m.store_nav_products()}
-					</Link>
-				</nav>
-				<div className="ms-auto hidden w-full max-w-xs md:block">
-					<SearchField
-						aria-label={m.store_search_label()}
-						placeholder={m.store_search_placeholder()}
-						shape="rounded"
-						size="small"
-						onSubmit={view.search}
-					/>
+					<nav aria-label={m.store_nav_label()} className="hidden items-center lg:flex">
+						<Link
+							to="/"
+							className={NAV_CLASS}
+							activeOptions={{ exact: true }}
+							activeProps={{ className: "text-text-primary" }}
+						>
+							{m.store_nav_home()}
+						</Link>
+						<Link
+							to="/produk"
+							search={{ page: 1, q: "", category: "all", sort: "createdAt:desc" }}
+							className={NAV_CLASS}
+							activeProps={{ className: "text-text-primary" }}
+						>
+							{m.store_nav_products()}
+						</Link>
+					</nav>
 				</div>
-				<div className="ms-auto flex items-center gap-2 md:ms-0">
-					<ThemeToggle appearance="segmented" size="small" />
-					<ButtonLink
-						href={view.adminHref}
-						variant="ghost"
-						size="small"
-						leadingIcon={RiShieldUserLine}
-					>
-						{view.adminLabel}
-					</ButtonLink>
+				<div className="hidden md:block">
+					<StoreSearch onSubmit={view.search} />
+				</div>
+				<div className="flex items-center justify-self-end gap-2">
+					<ThemeIconButton />
 					<Link
 						to="/keranjang"
 						aria-label={view.cartLabel}
-						className="relative outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring rounded-lg"
-					>
-						<Button
-							variant="primary"
-							size="small"
-							iconOnly
-							leadingIcon={RiShoppingBag3Line}
-							aria-label={view.cartLabel}
-							tabIndex={-1}
-						/>
-						{view.cartCount > 0 && (
-							<span className="absolute -end-1.5 -top-1.5">
-								<Counter>{view.cartCount}</Counter>
-							</span>
+						className={cx(
+							CART_CLASS,
+							view.cartCount > 0
+								? "bg-accent-600 px-4 text-text-white hover:bg-accent-700"
+								: "w-10 bg-background-primary-default text-text-primary shadow-sm ring-1 ring-inset ring-separator-border hover:bg-background-secondary-hover",
 						)}
+					>
+						<RiShoppingCartFill className="size-5" aria-hidden />
+						{view.cartCount > 0 && <span className="tabular-nums">{view.cartCount}</span>}
 					</Link>
 				</div>
 			</div>

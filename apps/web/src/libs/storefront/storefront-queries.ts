@@ -2,6 +2,7 @@ import { keepPreviousData, queryOptions } from "@tanstack/react-query"
 import { api, unwrap, unwrapPage } from "@web/libs/api"
 import { QUERY_STALE_TIME_MS } from "@web/libs/constant"
 import { m } from "@web/libs/paraglide"
+import { toApiFilters } from "@web/libs/storefront/catalog-filters"
 import { ALL_CATEGORIES, type TCatalogSearch, toApiSort } from "@web/libs/storefront/catalog-search"
 import { REVIEW_SORT, toReviewSortQuery } from "@web/libs/storefront/review-sort"
 import { storeKeys, type TReviewQuery } from "@web/libs/storefront/storefront-keys"
@@ -38,6 +39,7 @@ export function storeProductListQueryOptions(
 							q: search.q === "" ? undefined : search.q,
 							category: search.category === ALL_CATEGORIES ? undefined : search.category,
 							...toApiSort(search.sort),
+							...toApiFilters(search),
 						},
 					},
 				}),
