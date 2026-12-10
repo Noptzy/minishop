@@ -36,7 +36,7 @@ test("pembeli memesan lewat toko, lalu admin melihat pesanan dan stok yang berku
 	await page.getByRole("button", { name: "Pesan sekarang" }).click()
 
 	await expect(page.getByRole("heading", { name: "Pesananmu sudah kami terima" })).toBeVisible()
-	const code = (await page.getByTestId("order-code").innerText()).trim()
+	const code = ((await page.getByTestId("order-code").textContent()) ?? "").trim()
 	expect(code).toMatch(/^[0-9A-Z]{8}$/)
 	await expect(page.getByRole("link", { name: "Keranjang, 0 barang" })).toBeVisible()
 
