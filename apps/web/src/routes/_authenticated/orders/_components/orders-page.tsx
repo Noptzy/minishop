@@ -3,6 +3,7 @@ import { PageHeader } from "@web/components/layout"
 import { Guard, ListCard } from "@web/components/ui"
 import { PERMISSIONS } from "@web/libs/auth"
 import { m } from "@web/libs/paraglide"
+import { TOUR_TARGET, tourAnchor } from "@web/libs/tour"
 import { OrderFilters } from "@web/routes/_authenticated/orders/_components/order-filters"
 import { OrdersPagination } from "@web/routes/_authenticated/orders/_components/orders-pagination"
 import { OrdersTable } from "@web/routes/_authenticated/orders/_components/orders-table"
@@ -17,10 +18,16 @@ export function OrdersPage(): ReactElement {
 					title={m.orders_list_title()}
 					icon={RiShoppingBag3Line}
 					description={m.orders_list_description()}
-					filters={<OrderFilters />}
+					filters={
+						<div {...tourAnchor(TOUR_TARGET.orderFilters)}>
+							<OrderFilters />
+						</div>
+					}
 					footer={<OrdersPagination />}
 				>
-					<OrdersTable />
+					<div {...tourAnchor(TOUR_TARGET.orderList)}>
+						<OrdersTable />
+					</div>
 				</ListCard>
 			</div>
 		</Guard>
