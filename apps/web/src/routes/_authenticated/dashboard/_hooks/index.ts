@@ -12,6 +12,7 @@ export type { TStatView } from "@web/routes/_authenticated/dashboard/_hooks/to-s
 export { useCategoryShare } from "@web/routes/_authenticated/dashboard/_hooks/use-category-share"
 export { useDashboardRange } from "@web/routes/_authenticated/dashboard/_hooks/use-dashboard-range"
 export { useInventory } from "@web/routes/_authenticated/dashboard/_hooks/use-inventory"
+export { useOrderCalendar } from "@web/routes/_authenticated/dashboard/_hooks/use-order-calendar"
 export { useOrderHeatmap } from "@web/routes/_authenticated/dashboard/_hooks/use-order-heatmap"
 export { useProductFunnel } from "@web/routes/_authenticated/dashboard/_hooks/use-product-funnel"
 export { useRecentChanges } from "@web/routes/_authenticated/dashboard/_hooks/use-recent-changes"

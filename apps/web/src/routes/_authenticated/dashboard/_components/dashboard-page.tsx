@@ -4,6 +4,7 @@ import { PERMISSIONS } from "@web/libs/auth"
 import { m } from "@web/libs/paraglide"
 import { CategoryShareCard } from "@web/routes/_authenticated/dashboard/_components/category-share-card"
 import { InventoryCard } from "@web/routes/_authenticated/dashboard/_components/inventory-card"
+import { OrderCalendarCard } from "@web/routes/_authenticated/dashboard/_components/order-calendar-card"
 import { OrderHeatmapCard } from "@web/routes/_authenticated/dashboard/_components/order-heatmap-card"
 import { ProductFunnelCard } from "@web/routes/_authenticated/dashboard/_components/product-funnel-card"
 import { QuickActionsCard } from "@web/routes/_authenticated/dashboard/_components/quick-actions-card"
@@ -39,6 +40,9 @@ export function DashboardPage(): ReactElement {
 						<CategoryShareCard />
 					</SectionBoundary>
 				</div>
+				<SectionBoundary>
+					<OrderCalendarCard />
+				</SectionBoundary>
 				<div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-3">
 					<div className="xl:col-span-2">
 						<SectionBoundary>

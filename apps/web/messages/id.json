@@ -486,5 +486,13 @@
 	"dashboard_flow_label": "Aliran pendapatan dari kategori ke produk",
 	"dashboard_flow_link": "{from} ke {to}: {revenue}",
 	"dashboard_flow_node": "{label}: {revenue}",
-	"store_zoom_hint": "Arahkan kursor ke foto untuk memperbesar"
+	"store_zoom_hint": "Arahkan kursor ke foto untuk memperbesar",
+	"store_review_sort_label": "Urutkan ulasan",
+	"store_review_sort_newest": "Terbaru",
+	"store_review_sort_highest": "Bintang tertinggi",
+	"store_review_sort_lowest": "Bintang terendah",
+	"dashboard_calendar_title": "Kalender pesanan",
+	"dashboard_calendar_description": "Pesanan per hari, hari yang paling ramai tampil paling gelap",
+	"dashboard_calendar_cell": "{date}: {count} pesanan",
+	"dashboard_calendar_label": "Peta panas pesanan per hari dalam kalender"
 }
