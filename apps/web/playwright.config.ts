@@ -17,6 +17,11 @@ export default defineConfig({
 	use: {
 		baseURL: BASE_URL,
 		channel: process.env.E2E_CHANNEL,
+		launchOptions: {
+			args: process.env.E2E_SECURE_ORIGIN
+				? [`--unsafely-treat-insecure-origin-as-secure=${process.env.E2E_SECURE_ORIGIN}`]
+				: [],
+		},
 		trace: "retain-on-failure",
 		screenshot: "only-on-failure",
 		video: "retain-on-failure",

@@ -35,7 +35,7 @@ test("detail produk: galeri bergeser, ulasan divalidasi lalu terkirim dan rata-r
 	await page.getByRole("button", { name: "Kirim ulasan" }).click()
 
 	await expect(page.getByText("Terima kasih atas ulasanmu")).toBeVisible()
-	await expect(page.getByText(author)).toBeVisible()
+	await expect(page.getByText(author, { exact: true })).toBeVisible()
 	await expect(page.getByRole("paragraph").filter({ hasText: comment })).toBeVisible()
 	await expect(page.getByLabel("Nama", { exact: true })).toHaveValue("")
 	await expect(page.getByLabel("Ulasan (opsional)")).toHaveValue("")

@@ -1,4 +1,5 @@
 import { expect, test } from "./admin-fixture"
+import { apiPath } from "./api"
 import { pngPhoto } from "./photo-fixture"
 
 const LARGE_PHOTO = pngPhoto("foto-besar.png", 2400, 1800, [200, 60, 40])
@@ -55,7 +56,9 @@ test("admin menambah, mengubah (dengan tinjau perubahan), mengatur stok, menghap
 	await expect(admin.getByText("Produk berhasil ditambahkan")).toBeVisible()
 	await expect(dialog).toBeHidden()
 
-	const created = await request.get(`/api/v1/products?q=${encodeURIComponent(name)}&pageSize=10`)
+	const created = await request.get(
+		apiPath(`/api/v1/products?q=${encodeURIComponent(name)}&pageSize=10`),
+	)
 	const createdBody: { data: { id: string; imageUrls: string[]; stock: number }[] } =
 		await created.json()
 	expect(createdBody.data).toHaveLength(1)
@@ -105,7 +108,9 @@ test("admin menambah, mengubah (dengan tinjau perubahan), mengatur stok, menghap
 	await expect(admin.getByText("Perubahan produk disimpan")).toBeVisible()
 	await expect(row).toContainText("150.000")
 
-	const afterEdit = await request.get(`/api/v1/products?q=${encodeURIComponent(name)}&pageSize=10`)
+	const afterEdit = await request.get(
+		apiPath(`/api/v1/products?q=${encodeURIComponent(name)}&pageSize=10`),
+	)
 	const afterEditBody: { data: { id: string; imageUrls: string[] }[] } = await afterEdit.json()
 	expect(afterEditBody.data[0]?.imageUrls).toEqual([reorderedUrls[0]])
 
@@ -124,7 +129,9 @@ test("admin menambah, mengubah (dengan tinjau perubahan), mengatur stok, menghap
 	await expect(admin.getByText("Produk dihapus")).toBeVisible()
 	await expect(row).toHaveCount(0)
 
-	const hidden = await request.get(`/api/v1/products?q=${encodeURIComponent(name)}&pageSize=10`)
+	const hidden = await request.get(
+		apiPath(`/api/v1/products?q=${encodeURIComponent(name)}&pageSize=10`),
+	)
 	const hiddenBody: { data: unknown[] } = await hidden.json()
 	expect(hiddenBody.data).toHaveLength(0)
 
@@ -134,7 +141,9 @@ test("admin menambah, mengubah (dengan tinjau perubahan), mengatur stok, menghap
 	await admin.getByRole("button", { name: "Pulihkan", exact: true }).last().click()
 	await expect(admin.getByText("Produk dipulihkan")).toBeVisible()
 
-	const restored = await request.get(`/api/v1/products?q=${encodeURIComponent(name)}&pageSize=10`)
+	const restored = await request.get(
+		apiPath(`/api/v1/products?q=${encodeURIComponent(name)}&pageSize=10`),
+	)
 	const restoredBody: { data: unknown[] } = await restored.json()
 	expect(restoredBody.data).toHaveLength(1)
 })

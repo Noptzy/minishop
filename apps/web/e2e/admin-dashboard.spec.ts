@@ -1,4 +1,6 @@
 import { expect, test } from "./admin-fixture"
+import { readAdminToken } from "./admin-session"
+import { apiPath } from "./api"
 
 test("dasbor admin menampilkan statistik, grafik yang bisa disorot, dan rentang waktu di URL", async ({
 	admin,
@@ -32,4 +34,59 @@ test("dasbor admin menampilkan statistik, grafik yang bisa disorot, dan rentang 
 	await admin.getByRole("link", { name: /Rp/ }).first().click()
 	await expect(admin).toHaveURL(/\/orders\/[0-9a-z]+/)
 	await expect(admin.getByRole("heading", { name: "Barang yang dipesan" })).toBeVisible()
+})
+
+type TInsights = {
+	heatmap: { weekday: number; slot: number; orders: number }[]
+	funnel: { stage: string; count: number }[]
+	ratings: {
+		total: number
+		average: number | null
+		distribution: { stars: number; count: number }[]
+	}
+}
+
+test("grafik peta panas, corong produk, dan sebaran bintang cocok dengan data API", async ({
+	admin,
+	request,
+}) => {
+	const response = await request.get(apiPath("/api/v1/admin/dashboard?range=30d"), {
+		headers: { Authorization: `Bearer ${readAdminToken()}` },
+	})
+	expect(response.status()).toBe(200)
+	const { data }: { data: TInsights } = await response.json()
+
+	await admin.goto("/dashboard")
+	await expect(admin.getByRole("heading", { name: "Jam ramai pesanan" })).toBeVisible()
+
+	const heatmap = admin.getByRole("group", { name: "Peta panas pesanan menurut hari dan jam" })
+	await heatmap.scrollIntoViewIfNeeded()
+	await expect(heatmap.getByRole("img")).toHaveCount(42)
+	const busiest = Math.max(...data.heatmap.map((cell) => cell.orders))
+	expect(busiest).toBeGreaterThan(0)
+	await expect(
+		heatmap.getByRole("img", { name: new RegExp(`: ${busiest} pesanan$`) }).first(),
+	).toBeVisible()
+	const peak = admin.getByText("Paling ramai:")
+	await expect(peak).toBeVisible()
+	await expect(peak).toContainText(`(${busiest} pesanan)`)
+
+	const funnel = admin.getByRole("list", { name: "Corong produk dari aktif sampai diulas" })
+	await expect(funnel.getByRole("listitem")).toHaveCount(4)
+	for (const stage of data.funnel) {
+		expect(stage.count).toBeGreaterThanOrEqual(0)
+	}
+	await expect(funnel.getByRole("listitem").first()).toContainText(String(data.funnel[0]?.count))
+	await expect(funnel.getByRole("listitem").nth(1)).toContainText("dari tahap sebelumnya")
+
+	const ratings = admin.getByRole("list", { name: "Jumlah ulasan untuk tiap bintang" })
+	await ratings.scrollIntoViewIfNeeded()
+	await expect(ratings.getByRole("img")).toHaveCount(5)
+	for (const item of data.ratings.distribution) {
+		await expect(
+			ratings.getByRole("img", { name: `${item.stars} bintang: ${item.count} ulasan` }),
+		).toBeVisible()
+	}
+	expect(data.ratings.total).toBeGreaterThan(0)
+	await expect(admin.getByText(/ulasan dari seluruh produk/)).toBeVisible()
 })
