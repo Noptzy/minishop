@@ -1,7 +1,6 @@
-import { RiShareForwardLine } from "@remixicon/react"
-import { ListCard, TYPOGRAPHY_VARIANT, Typography } from "@web/components/ui"
+import { RiFlowChart } from "@remixicon/react"
+import { CardEmpty, CardHeadline, ChartCard } from "@web/components/ui"
 import { FlowChart } from "@web/components/ui/charts"
-import { m } from "@web/libs/paraglide"
 import { useRevenueFlow } from "@web/routes/_authenticated/dashboard/_hooks"
 import type { ReactElement } from "react"
 
@@ -9,24 +8,22 @@ export function RevenueFlowCard(): ReactElement {
 	const view = useRevenueFlow()
 
 	return (
-		<ListCard
-			title={m.dashboard_flow_title()}
-			description={m.dashboard_flow_description()}
-			icon={RiShareForwardLine}
+		<ChartCard
+			icon={RiFlowChart}
+			label={view.title}
+			caption={view.caption}
+			bodyClassName="mt-5"
+			headline={<CardHeadline value={view.headline} suffix={view.suffix} />}
 		>
-			<div className="p-4">
-				{view.isEmpty && (
-					<Typography variant={TYPOGRAPHY_VARIANT.paragraph}>{view.emptyLabel}</Typography>
-				)}
-				{!view.isEmpty && (
-					<FlowChart
-						layout={view.layout}
-						label={view.chartLabel}
-						linkTitle={view.linkTitle}
-						nodeTitle={view.nodeTitle}
-					/>
-				)}
-			</div>
-		</ListCard>
+			{view.isEmpty && <CardEmpty description={view.emptyDescription} />}
+			{!view.isEmpty && (
+				<FlowChart
+					view={view.view}
+					label={view.chartLabel}
+					sourceHeading={view.sourceHeading}
+					targetHeading={view.targetHeading}
+				/>
+			)}
+		</ChartCard>
 	)
 }
