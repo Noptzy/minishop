@@ -1,4 +1,5 @@
 import { RiDeleteBinLine, RiImageLine } from "@remixicon/react"
+import { Link } from "@tanstack/react-router"
 import { TYPOGRAPHY_VARIANT, Typography } from "@web/components/ui"
 import { m } from "@web/libs/paraglide"
 import type { TProductRow } from "@web/routes/_authenticated/products/_hooks"
@@ -27,9 +28,13 @@ export function ProductCell(props: TProductCellProps): ReactElement {
 				)}
 			</span>
 			<div className="flex min-w-0 flex-col">
-				<Typography variant={TYPOGRAPHY_VARIANT.label} className="truncate">
+				<Link
+					to="/products/$productId"
+					params={{ productId: props.row.id }}
+					className="truncate rounded-sm text-body-medium text-text-primary outline-none underline-offset-2 hover:underline focus-visible:ring-2 focus-visible:ring-border-focus-ring"
+				>
 					{props.row.name}
-				</Typography>
+				</Link>
 				<Typography variant={TYPOGRAPHY_VARIANT.caption} className="truncate">
 					{props.row.categoryName}
 				</Typography>

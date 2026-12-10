@@ -8,7 +8,7 @@ test("admin menyeret foto ke kotak foto, dikecilkan otomatis, dipratinjau, lalu 
 	admin,
 }, testInfo) => {
 	await admin.goto("/products")
-	await admin.getByRole("button", { name: "Tambah produk" }).click()
+	await admin.getByRole("main").getByRole("button", { name: "Tambah produk" }).click()
 	const dialog = admin.getByRole("dialog")
 	await expect(dialog.getByText("Seret foto ke sini")).toBeVisible()
 	await expect(dialog.getByText("0 dari 10 foto")).toBeVisible()
@@ -33,7 +33,7 @@ test("foto yang tidak bisa dipakai ditolak dengan alasan yang jelas dan bisa dib
 	admin,
 }) => {
 	await admin.goto("/products")
-	await admin.getByRole("button", { name: "Tambah produk" }).click()
+	await admin.getByRole("main").getByRole("button", { name: "Tambah produk" }).click()
 	const dialog = admin.getByRole("dialog")
 	const input = dialog.locator('input[type="file"]')
 
