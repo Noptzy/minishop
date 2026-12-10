@@ -7,6 +7,7 @@ import { ErrorBoundary } from "react-error-boundary"
 type TSectionBoundaryProps = {
 	children: ReactNode
 	fallback?: ReactNode
+	errorClassName?: string
 }
 
 function SectionSkeleton(): ReactElement {
@@ -26,7 +27,9 @@ export function SectionBoundary(props: TSectionBoundaryProps): ReactElement {
 				<ErrorBoundary
 					onReset={reset}
 					fallbackRender={({ error, resetErrorBoundary }) => (
-						<ErrorMessage error={error} onRetry={resetErrorBoundary} />
+						<div className={props.errorClassName}>
+							<ErrorMessage error={error} onRetry={resetErrorBoundary} />
+						</div>
 					)}
 				>
 					<Suspense fallback={props.fallback ?? <SectionSkeleton />}>{props.children}</Suspense>
