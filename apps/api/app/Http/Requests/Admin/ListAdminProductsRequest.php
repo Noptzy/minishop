@@ -15,6 +15,7 @@ final class ListAdminProductsRequest extends ListRequest
             'name' => 'name',
             'price' => 'price',
             'stock' => 'stock',
+            'sold' => 'sold_count',
         ];
     }
 

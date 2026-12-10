@@ -19,6 +19,13 @@ class ProductResource extends JsonResource
             'description' => $this->description,
             'price' => $this->price,
             'stock' => $this->stock,
+            'soldCount' => $this->sold_count,
+            'ratingAverage' => $this->ratingAverage(),
+            'ratingCount' => $this->rating_count,
+            'ratingBreakdown' => $this->when(
+                array_key_exists('rating_breakdown', $this->getAttributes()),
+                fn () => RatingBreakdownResource::collection($this->rating_breakdown),
+            ),
             'imageUrls' => $this->imageUrls(),
             'category' => $this->whenLoaded('category', fn (): CategoryResource => CategoryResource::make($this->category)),
             'version' => $this->when($isAdminView, $this->version),
