@@ -8,6 +8,9 @@ import type { ReactElement } from "react"
 type TFieldPasswordProps = {
 	label: string
 	autoComplete: "current-password" | "new-password"
+	placeholder?: string
+	isLabelHidden?: boolean
+	fieldClassName?: string
 }
 
 export function FieldPassword(props: TFieldPasswordProps): ReactElement {
@@ -19,6 +22,9 @@ export function FieldPassword(props: TFieldPasswordProps): ReactElement {
 			key={submissionAttempts}
 			label={props.label}
 			autoComplete={props.autoComplete}
+			placeholder={props.placeholder}
+			isLabelHidden={props.isLabelHidden}
+			fieldClassName={props.fieldClassName}
 			value={field.state.value}
 			errorMessage={visibleFieldError(field.state.meta) ?? undefined}
 			onChange={field.handleChange}

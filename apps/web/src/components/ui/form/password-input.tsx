@@ -11,6 +11,9 @@ type TPasswordInputProps = {
 	errorMessage?: string
 	onChange: (value: string) => void
 	onBlur: () => void
+	placeholder?: string
+	isLabelHidden?: boolean
+	fieldClassName?: string
 }
 
 export function PasswordInput(props: TPasswordInputProps): ReactElement {
@@ -18,7 +21,10 @@ export function PasswordInput(props: TPasswordInputProps): ReactElement {
 
 	return (
 		<Input
-			label={props.label}
+			label={props.isLabelHidden ? undefined : props.label}
+			aria-label={props.isLabelHidden ? props.label : undefined}
+			placeholder={props.placeholder}
+			fieldClassName={props.fieldClassName}
 			type={isRevealed ? "text" : "password"}
 			autoComplete={props.autoComplete}
 			leadingIcon={RiLockPasswordLine}

@@ -9,6 +9,7 @@ type TSortSelectProps = {
 	options: TSortOption[]
 	value: string
 	onChange: (optionId: string) => void
+	triggerClassName?: string
 }
 
 export function SortSelect(props: TSortSelectProps): ReactElement {
@@ -16,6 +17,7 @@ export function SortSelect(props: TSortSelectProps): ReactElement {
 		<Select
 			aria-label={m.list_sort_label()}
 			size="sm"
+			triggerClassName={props.triggerClassName}
 			value={props.value}
 			onChange={(key) => props.onChange(String(key))}
 			renderValue={() => (
