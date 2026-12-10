@@ -24,6 +24,7 @@ export function StoreSearch(props: TStoreSearchProps): ReactElement {
 					if (event.key === "Escape") view.close()
 				}}
 				aria-label={m.store_search_label()}
+				value={view.draft}
 				placeholder={m.store_search_placeholder()}
 				fieldClassName="h-12 bg-background-primary-default shadow-sm ring-1 ring-inset ring-separator-border"
 				onChange={view.onChange}
@@ -34,6 +35,11 @@ export function StoreSearch(props: TStoreSearchProps): ReactElement {
 			/>
 			<div className="absolute inset-x-0 top-full z-40 hidden pt-2 group-focus-within/search:block">
 				<div className="store-fade-in flex flex-col gap-5 rounded-[2rem] border border-separator-border bg-background-primary-default p-5 shadow-dropdown">
+					{view.isTooShort && (
+						<p role="status" className="text-body-regular text-text-secondary">
+							{m.store_search_too_short()}
+						</p>
+					)}
 					{!view.isSearching && view.recent.length > 0 && (
 						<section className="flex flex-col gap-3">
 							<h3 className={SECTION_TITLE}>{m.store_search_recent()}</h3>
