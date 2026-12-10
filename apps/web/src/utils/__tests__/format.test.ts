@@ -1,8 +1,12 @@
 import {
+	calendarDayOf,
 	formatDate,
 	formatDateTime,
+	formatFullDate,
+	formatMonth,
 	formatNumber,
 	formatRupiah,
+	formatTime,
 	formatWeekday,
 	shortId,
 } from "@web/utils/format"
@@ -76,5 +80,30 @@ describe("formatWeekday", () => {
 	it("has a short form", () => {
 		expect(formatWeekday(1, "short")).toBe("Sen")
 		expect(formatWeekday(7, "short")).toBe("Min")
+	})
+})
+
+describe("dashboard dates", () => {
+	it("writes the full date in Indonesian for Jakarta", () => {
+		expect(formatFullDate(new Date("2026-12-09T17:30:00Z"))).toBe("Kamis, 10 Desember 2026")
+		expect(formatFullDate(new Date("bukan tanggal"))).toBe("")
+	})
+
+	it("writes the 24 hour Jakarta time with a dot", () => {
+		expect(formatTime("2026-12-09T23:21:00Z")).toBe("06.21")
+		expect(formatTime("2026-12-10T17:00:00Z")).toBe("00.00")
+		expect(formatTime(null)).toBe("")
+		expect(formatTime("rusak")).toBe("")
+	})
+
+	it("names the short month of a calendar day", () => {
+		expect(formatMonth("2026-11-30")).toBe("Nov")
+		expect(formatMonth("2026-12-01")).toBe("Des")
+	})
+
+	it("finds the Jakarta calendar day of a moment", () => {
+		expect(calendarDayOf(new Date("2026-12-09T17:00:00Z"))).toBe("2026-12-10")
+		expect(calendarDayOf(new Date("2026-12-09T16:59:59Z"))).toBe("2026-12-09")
+		expect(calendarDayOf(new Date("rusak"))).toBe("")
 	})
 })
