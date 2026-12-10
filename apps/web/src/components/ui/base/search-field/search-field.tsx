@@ -12,6 +12,7 @@ import type { InputSize } from "@web/components/ui/base/input/input";
 import { Label } from "@web/components/ui/base/input/label";
 import { SpinnerGlyph } from "@web/components/ui/base/spinner/spinner";
 import { useTemplateCopy } from "@web/components/ui/foundations/template-copy/template-copy";
+import { m } from "@web/libs/paraglide";
 import { cx } from "@web/utils/cx";
 
 /**
@@ -59,7 +60,7 @@ export function SearchField({
   shape = "pill",
   isLoading = false,
   icon: Icon = RiSearchLine,
-  clearLabel = "Clear search",
+  clearLabel = m.list_search_clear(),
   value: controlledValue,
   defaultValue = "",
   onChange,

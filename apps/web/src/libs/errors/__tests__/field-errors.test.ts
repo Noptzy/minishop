@@ -32,6 +32,13 @@ describe("fieldErrorMessage", () => {
 		expect(fieldErrorMessage(code).length).toBeGreaterThan(5)
 	})
 
+	it("explains a stock change that would go below zero instead of the generic message", () => {
+		const message = fieldErrorMessage(FIELD_ERROR_CODE.insufficientStock)
+
+		expect(message).toMatch(/Stok tidak cukup/)
+		expect(message).not.toBe(fieldErrorMessage("SOMETHING_NEW"))
+	})
+
 	it("uses a generic message for an unknown code", () => {
 		expect(fieldErrorMessage("SOMETHING_NEW")).toBe(fieldErrorMessage("ANOTHER_NEW"))
 	})

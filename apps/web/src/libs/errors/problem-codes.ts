@@ -25,4 +25,5 @@ export const FIELD_ERROR_CODE = {
 	array: "ARRAY",
 	mimetypes: "MIMETYPES",
 	dimensions: "DIMENSIONS",
+	insufficientStock: "INSUFFICIENT_STOCK",
 } as const

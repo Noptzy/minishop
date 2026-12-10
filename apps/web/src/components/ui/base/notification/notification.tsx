@@ -26,6 +26,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Avatar, type AvatarProps } from "@web/components/ui/base/avatar/avatar";
 import { Button, type ButtonProps } from "@web/components/ui/base/buttons/button";
 import { CloseButton } from "@web/components/ui/base/buttons/close-button";
+import { m } from "@web/libs/paraglide";
 import { cx, sortCx } from "@web/utils/cx";
 
 export type NotificationStatus = "neutral" | "information" | "success" | "error";
@@ -203,7 +204,7 @@ export function Notification({
   avatar,
   actions,
   dismissible = true,
-  closeLabel = "Dismiss notification",
+  closeLabel = m.toast_close(),
   onDismiss,
   autoDismissDuration,
   paused = false,
@@ -354,7 +355,7 @@ export function NotificationViewport({
   position,
   placement,
   className,
-  "aria-label": ariaLabel = "Notifications",
+  "aria-label": ariaLabel = m.toast_region(),
   ...props
 }: NotificationViewportProps) {
   const direction = useDirection();

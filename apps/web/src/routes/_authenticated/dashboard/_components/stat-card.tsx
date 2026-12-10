@@ -4,6 +4,7 @@ import type { TStatView } from "@web/routes/_authenticated/dashboard/_hooks"
 import type { TStatTone } from "@web/routes/_authenticated/dashboard/_hooks/to-stats"
 import { cx } from "@web/utils/cx"
 import type { CSSProperties, ReactElement } from "react"
+import { Focusable } from "react-aria-components"
 
 type TStatCardProps = {
 	stat: TStatView
@@ -46,13 +47,15 @@ export function StatCard(props: TStatCardProps): ReactElement {
 					{props.stat.label}
 				</h2>
 				<TooltipTrigger delay={200}>
-					<button
-						type="button"
-						aria-label={props.stat.hintLabel}
-						className="flex size-6 shrink-0 items-center justify-center rounded-full text-foreground-icon-tertiary outline-none transition-colors duration-150 hover:text-foreground-icon-primary focus-visible:ring-2 focus-visible:ring-border-focus-ring"
-					>
-						<RiInformationFill className="size-[18px]" aria-hidden />
-					</button>
+					<Focusable>
+						<button
+							type="button"
+							aria-label={props.stat.hintLabel}
+							className="flex size-6 shrink-0 items-center justify-center rounded-full text-foreground-icon-tertiary outline-none transition-colors duration-150 hover:text-foreground-icon-primary focus-visible:ring-2 focus-visible:ring-border-focus-ring"
+						>
+							<RiInformationFill className="size-[18px]" aria-hidden />
+						</button>
+					</Focusable>
 					<Tooltip>{props.stat.hint}</Tooltip>
 				</TooltipTrigger>
 			</div>

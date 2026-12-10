@@ -19,6 +19,7 @@ export function fieldErrorMessage(code: string): string {
 		.with(FIELD_ERROR_CODE.exists, () => m.field_exists())
 		.with(FIELD_ERROR_CODE.isIn, () => m.field_in())
 		.with(FIELD_ERROR_CODE.array, () => m.field_array())
+		.with(FIELD_ERROR_CODE.insufficientStock, () => m.field_insufficient_stock())
 		.otherwise(() => m.field_invalid())
 }
 

@@ -116,6 +116,21 @@ final class ListProductsTest extends TestCase
         $this->getJson('/api/v1/products')->assertJsonCount(2, 'data');
     }
 
+    public function test_in_stock_also_accepts_the_words_true_and_false_as_the_published_contract_says_boolean(): void
+    {
+        $this->product(['name' => 'Ada', 'stock' => 1]);
+        $this->product(['name' => 'Habis', 'stock' => 0]);
+
+        $this->getJson('/api/v1/products?inStock=true')
+            ->assertOk()
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.name', 'Ada');
+        $this->getJson('/api/v1/products?inStock=TRUE')->assertOk()->assertJsonCount(1, 'data');
+        $this->getJson('/api/v1/products?inStock=false')->assertOk()->assertJsonCount(2, 'data');
+        $this->getJson('/api/v1/products?inStock[]=true')->assertStatus(422);
+        $this->getJson('/api/v1/products?inStock=yes')->assertStatus(422);
+    }
+
     public function test_filters_combine_with_search_category_and_paging_and_the_page_meta_follows_them(): void
     {
         for ($number = 1; $number <= 12; $number++) {
