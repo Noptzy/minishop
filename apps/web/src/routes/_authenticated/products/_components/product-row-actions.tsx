@@ -1,9 +1,18 @@
-import { RiArrowGoBackLine, RiDeleteBinLine, RiEditLine, RiStackLine } from "@remixicon/react"
+import {
+	RiArrowGoBackLine,
+	RiDeleteBinLine,
+	RiEditLine,
+	RiEyeLine,
+	RiStackLine,
+} from "@remixicon/react"
+import { Link } from "@tanstack/react-router"
 import { Button, Guard } from "@web/components/ui"
+import { buttonStyles } from "@web/components/ui/base/buttons/button"
 import { RowActions } from "@web/components/ui/data-table"
 import { PERMISSIONS } from "@web/libs/auth"
 import { m } from "@web/libs/paraglide"
 import type { TProductRow } from "@web/routes/_authenticated/products/_hooks"
+import { cx } from "@web/utils/cx"
 import type { ReactElement } from "react"
 
 type TProductRowActionsProps = {
@@ -17,6 +26,19 @@ type TProductRowActionsProps = {
 export function ProductRowActions(props: TProductRowActionsProps): ReactElement {
 	return (
 		<RowActions>
+			<Link
+				to="/products/$productId"
+				params={{ productId: props.row.id }}
+				aria-label={m.product_open({ name: props.row.name })}
+				className={cx(
+					buttonStyles.base,
+					buttonStyles.size.small,
+					buttonStyles.variant.ghost,
+					buttonStyles.iconOnlySize.small,
+				)}
+			>
+				<RiEyeLine className={buttonStyles.icon.small} aria-hidden />
+			</Link>
 			{!props.row.isDeleted && (
 				<>
 					<Guard permissions={[PERMISSIONS.products.adjustStock]}>
