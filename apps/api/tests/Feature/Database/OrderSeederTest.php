@@ -50,7 +50,7 @@ final class OrderSeederTest extends TestCase
         $this->seedShop();
 
         $seededStock = collect((new \ReflectionClass(ProductSeeder::class))->getConstant('PRODUCTS'))
-            ->mapWithKeys(fn (array $row): array => [$row[1] => $row[4]]);
+            ->mapWithKeys(fn (array $row): array => [$row[1] => $row[3]]);
 
         foreach (Product::query()->get() as $product) {
             $sold = (int) OrderItem::query()->where('product_id', $product->id)->sum('quantity');

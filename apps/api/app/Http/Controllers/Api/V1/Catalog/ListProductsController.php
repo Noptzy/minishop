@@ -14,7 +14,7 @@ final class ListProductsController
     #[Response(200, type: 'array{data: list<ProductResource>, meta: '.PageResponse::META_SHAPE.'}')]
     public function __invoke(ListProductsRequest $request, ListProducts $listProducts): JsonResponse
     {
-        $page = $listProducts->execute($request->listQuery(), $request->validated('category'));
+        $page = $listProducts->execute($request->listQuery(), $request->validated('category'), filters: $request->productFilters());
 
         return PageResponse::make($page, ProductResource::class, $request);
     }

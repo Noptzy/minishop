@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Actions\Products\SyncProductImages;
 use App\Models\Category;
 use App\Models\Product;
+use Database\Seeders\Data\ProductDescriptions;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
 
@@ -13,28 +14,28 @@ class ProductSeeder extends Seeder
     private const IMAGES_PER_PRODUCT = 3;
 
     private const PRODUCTS = [
-        ['elektronik', 'Headphone Nirkabel Bass Pro', 'Headphone bluetooth dengan noise cancelling dan baterai 30 jam.', 349000, 25],
-        ['elektronik', 'Power Bank 20.000 mAh', 'Power bank fast charging 22,5 W dengan dua port USB dan satu USB-C.', 275000, 40],
-        ['elektronik', 'Smartwatch Fit Series 3', 'Jam pintar pemantau detak jantung, tidur, dan 20 mode olahraga.', 899000, 12],
-        ['fashion', 'Kaos Katun Premium Polos', 'Kaos katun combed 30s yang adem, tidak mudah melar, tersedia banyak warna.', 89000, 120],
-        ['fashion', 'Jaket Bomber Waterproof', 'Jaket bomber tahan air dengan lapisan dalam fleece yang hangat.', 459000, 30],
-        ['fashion', 'Sepatu Sneakers Canvas', 'Sneakers kanvas ringan dengan sol karet yang nyaman untuk harian.', 329000, 8],
-        ['rumah-tangga', 'Blender Portable 600 ml', 'Blender mini USB isi ulang untuk jus dan smoothie, mudah dibawa.', 199000, 50],
-        ['rumah-tangga', 'Set Pisau Dapur Stainless 5 Pcs', 'Lima pisau stainless tajam lengkap dengan balok penyimpan kayu.', 249000, 20],
-        ['olahraga', 'Matras Yoga Anti Slip 8 mm', 'Matras yoga tebal 8 mm dengan permukaan anti selip dan tali pengikat.', 159000, 35],
-        ['olahraga', 'Dumbbell Adjustable 10 kg', 'Dumbbell dengan beban yang dapat diatur dari 2 sampai 10 kg.', 379000, 5],
+        ['elektronik', 'Headphone Nirkabel Bass Pro', 349000, 25],
+        ['elektronik', 'Power Bank 20.000 mAh', 275000, 40],
+        ['elektronik', 'Smartwatch Fit Series 3', 899000, 12],
+        ['fashion', 'Kaos Katun Premium Polos', 89000, 120],
+        ['fashion', 'Jaket Bomber Waterproof', 459000, 30],
+        ['fashion', 'Sepatu Sneakers Canvas', 329000, 8],
+        ['rumah-tangga', 'Blender Portable 600 ml', 199000, 50],
+        ['rumah-tangga', 'Set Pisau Dapur Stainless 5 Pcs', 249000, 20],
+        ['olahraga', 'Matras Yoga Anti Slip 8 mm', 159000, 35],
+        ['olahraga', 'Dumbbell Adjustable 10 kg', 379000, 5],
     ];
 
     public function run(): void
     {
         $images = app(SyncProductImages::class);
 
-        foreach (self::PRODUCTS as [$categorySlug, $name, $description, $price, $stock]) {
+        foreach (self::PRODUCTS as [$categorySlug, $name, $price, $stock]) {
             $category = Category::query()->where('slug', $categorySlug)->firstOrFail();
 
             $product = Product::query()->firstOrCreate(['name' => $name], [
                 'category_id' => $category->id,
-                'description' => $description,
+                'description' => ProductDescriptions::for($name),
                 'price' => $price,
                 'stock' => $stock,
                 'version' => 1,
@@ -42,8 +43,23 @@ class ProductSeeder extends Seeder
 
             if ($product->wasRecentlyCreated) {
                 $images->execute($product, $this->imageUrls($name));
+
+                continue;
             }
+
+            $this->upgradeUntouchedDescription($product);
         }
+    }
+
+    private function upgradeUntouchedDescription(Product $product): void
+    {
+        if (! ProductDescriptions::isUntouched($product->name, $product->description)) {
+            return;
+        }
+
+        Product::query()->whereKey($product->id)->update([
+            'description' => ProductDescriptions::for($product->name),
+        ]);
     }
 
     private function imageUrls(string $name): array
