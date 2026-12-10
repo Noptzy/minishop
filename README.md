@@ -118,6 +118,7 @@ Prefix `/api/v1`. Sukses: `{ "data": ... }`, list: `{ "data": [...], "meta": {..
 | GET | `/admin/me` | admin | Profil admin |
 | GET | `/admin/products` | admin | Seperti publik, plus `trashed=without\|only\|with` |
 | POST | `/admin/products` | admin, `Idempotency-Key` | Tambah produk; `imageUrls` berisi 0 sampai 10 link foto, urutannya menjadi urutan tampil |
+| POST | `/admin/product-images` | admin | Unggah satu foto (`multipart/form-data`, field `image`; WebP, JPEG, atau PNG, sisi 200 sampai 4096 piksel, maksimal 5 MB). Nama berkas berasal dari SHA-256 isinya, jadi foto yang sama menghasilkan URL yang sama; dibatasi 30 per menit per admin. Pakai `url` hasilnya di `imageUrls` |
 | GET | `/admin/products/{id}` | admin | Termasuk produk terhapus, `version` |
 | PUT | `/admin/products/{id}` | admin | Wajib kirim `version`; stok tidak bisa diubah di sini |
 | DELETE | `/admin/products/{id}` | admin | Soft delete |
@@ -190,6 +191,7 @@ Kode error: `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, `BAD_REQUEST`, `VALIDATION
 - **Harga selalu dari database**, tidak dari klien. Order menyimpan snapshot nama dan harga.
 - **Produk:** soft delete, `version` untuk optimistic lock, dan `audit_logs` untuk riwayat perubahan admin.
 - **Banyak foto per produk:** tabel `product_images` (urutan lewat `position`, maksimal 10 per produk, tanpa duplikat). Respons produk memuat `imageUrls` berurutan, foto pertama dipakai sebagai sampul. Mengubah galeri satu transaksi dengan perubahan produk dan tercatat di riwayat audit.
+- **Unggah foto:** browser mengecilkan foto (maksimal 1600 piksel, WebP) di Web Worker lalu mengirimnya satu per satu dengan progres; server memeriksa isi berkas yang sebenarnya (bukan nama atau tipe kiriman klien), menyimpannya di volume `uploads` dengan nama dari hash isinya, dan mengembalikan URL. Jaringan putus diulang sampai 3 kali, kegagalan lain ditampilkan per foto dengan tombol coba lagi.
 - **ULID** untuk semua id, tanpa integer berurutan.
 - **Database gagal tidak berarti 500:** database mati, koneksi putus, timeout, lock, dan deadlock dipetakan lewat SQLSTATE ke `503 UNAVAILABLE` dengan `Retry-After`. Koneksi punya batas waktu 3 detik, query 5 detik. Liveness tetap hidup, readiness melaporkan 503, dan API pulih sendiri begitu database kembali tanpa restart.
 - **Koneksi mati di tengah checkout** membatalkan semuanya (order, item, stok, dan baris idempotency), sehingga retry dengan key yang sama membuat tepat satu order. Dibuktikan dengan test yang membunuh koneksi sungguhan dengan `pg_terminate_backend`.
@@ -197,12 +199,13 @@ Kode error: `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, `BAD_REQUEST`, `VALIDATION
 
 ## Known limitations
 
-- Frontend belum dikerjakan; cart masih akan disimpan di sisi klien.
+- Keranjang disimpan di `localStorage` peramban, jadi tidak ikut berpindah perangkat.
+- Bundel JavaScript awal web sekitar 348 KB gzip, di atas anggaran 200 KB; halaman produk admin memuat sekitar 29 KB gzip tambahan hanya saat dibuka.
 - Satu admin dari seeder; tidak ada register, reset password, atau role.
 - `Idempotency-Key` berlaku 10 menit; retry setelah itu dianggap order baru.
 - Satu replika saja: migrate saat boot dan rate limit (cache database) tidak dirancang untuk banyak replika.
 - Role database demo adalah superuser dan password default tertulis; ganti keduanya di lingkungan sungguhan, dan set `API_DOCS_ENABLED=false`.
-- Foto produk berupa link `http(s)` (boleh `.webp` atau link biasa); belum ada unggah file lewat API. `PUT /admin/products/{id}` mengganti seluruh galeri, dan tanpa `imageUrls` berarti galeri dikosongkan.
+- Foto produk disimpan sebagai link `http(s)`; foto yang diunggah lewat `/admin/product-images` tidak otomatis dihapus bila akhirnya tidak dipakai produk (tidak ada pembersihan berkala). `PUT /admin/products/{id}` mengganti seluruh galeri, dan tanpa `imageUrls` berarti galeri dikosongkan.
 - Link foto seed memakai `APP_URL` saat produk pertama kali dibuat; ubah `APP_URL` pada instalasi yang sudah berjalan tidak mengubah link yang sudah tersimpan.
 - Tidak ada payment, pengiriman, atau status order, sesuai batasan soal.
 - Server menagih harga produk saat checkout. Bila admin mengubah harga setelah pembeli melihatnya, pembeli tidak diberi tahu oleh API; frontend harus memvalidasi ulang harga, stok, dan keberadaan produk di keranjang sebelum checkout.
