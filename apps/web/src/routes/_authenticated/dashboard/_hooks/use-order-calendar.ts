@@ -7,9 +7,10 @@ export function useOrderCalendar() {
 
 	return {
 		...toOrderCalendar(summary.dashboard),
+		title: m.dashboard_calendar_title(),
 		chartLabel: m.dashboard_calendar_label(),
 		lessLabel: m.dashboard_heatmap_less(),
 		moreLabel: m.dashboard_heatmap_more(),
-		emptyLabel: m.dashboard_heatmap_empty(),
+		emptyDescription: m.dashboard_calendar_empty(),
 	}
 }

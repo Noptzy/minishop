@@ -3,7 +3,7 @@ import { api, unwrap, unwrapPage } from "@web/libs/api"
 import { QUERY_STALE_TIME_MS } from "@web/libs/constant"
 import { m } from "@web/libs/paraglide"
 import {
-	DASHBOARD_LIST_ROWS,
+	DASHBOARD_LIMIT,
 	type TDashboardRange,
 } from "@web/routes/_authenticated/dashboard/_constants"
 import type {
@@ -12,8 +12,6 @@ import type {
 	TDashboardOrder,
 	TDashboardStockProduct,
 } from "@web/routes/_authenticated/dashboard/_schema"
-
-const LIST_PAGE_SIZE = "10"
 
 export const dashboardKeys = {
 	all: ["dashboard"] as const,
@@ -45,7 +43,7 @@ export function dashboardRecentOrdersQueryOptions() {
 					params: {
 						query: {
 							page: 1,
-							pageSize: LIST_PAGE_SIZE,
+							pageSize: DASHBOARD_LIMIT.fetchPageSize,
 							sort: "createdAt",
 							order: "desc",
 							range: "all",
@@ -54,7 +52,7 @@ export function dashboardRecentOrdersQueryOptions() {
 				}),
 				m.orders_load_failed(),
 			),
-		select: (page) => page.rows.slice(0, DASHBOARD_LIST_ROWS),
+		select: (page) => page.rows.slice(0, DASHBOARD_LIMIT.recentOrders),
 		throwOnError: true,
 		staleTime: QUERY_STALE_TIME_MS,
 	})
@@ -69,7 +67,7 @@ export function dashboardLowStockQueryOptions() {
 					params: {
 						query: {
 							page: 1,
-							pageSize: LIST_PAGE_SIZE,
+							pageSize: DASHBOARD_LIMIT.fetchPageSize,
 							sort: "stock",
 							order: "asc",
 							trashed: "without",
@@ -78,7 +76,7 @@ export function dashboardLowStockQueryOptions() {
 				}),
 				m.products_load_failed(),
 			),
-		select: (page) => page.rows.slice(0, DASHBOARD_LIST_ROWS),
+		select: (page) => page.rows,
 		throwOnError: true,
 		staleTime: QUERY_STALE_TIME_MS,
 	})
@@ -90,11 +88,22 @@ export function dashboardRecentChangesQueryOptions() {
 		queryFn: async () =>
 			unwrapPage<TDashboardAuditLog>(
 				await api.GET("/v1/admin/audit-logs", {
-					params: { query: { page: 1, pageSize: LIST_PAGE_SIZE, order: "desc", range: "30d" } },
+					params: {
+						query: {
+							page: 1,
+							pageSize: DASHBOARD_LIMIT.fetchPageSize,
+							order: "desc",
+							range: "30d",
+						},
+					},
 				}),
 				m.audit_load_failed(),
 			),
-		select: (page) => page.rows.slice(0, DASHBOARD_LIST_ROWS),
+		select: (page) => ({
+			rows: page.rows.slice(0, DASHBOARD_LIMIT.recentChanges),
+			total: page.rows.length,
+			hasMore: page.meta.hasNext,
+		}),
 		throwOnError: true,
 		staleTime: QUERY_STALE_TIME_MS,
 	})

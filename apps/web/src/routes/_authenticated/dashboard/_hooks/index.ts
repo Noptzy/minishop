@@ -2,14 +2,15 @@ export type { TCategoryRow } from "@web/routes/_authenticated/dashboard/_hooks/t
 export type {
 	TInventory,
 	TInventoryLegend,
-	TLowStockItem,
 } from "@web/routes/_authenticated/dashboard/_hooks/to-inventory"
 export type {
 	TRecentChange,
 	TRecentOrder,
 } from "@web/routes/_authenticated/dashboard/_hooks/to-recent"
 export type { TStatView } from "@web/routes/_authenticated/dashboard/_hooks/to-stats"
+export { useAttention } from "@web/routes/_authenticated/dashboard/_hooks/use-attention"
 export { useCategoryShare } from "@web/routes/_authenticated/dashboard/_hooks/use-category-share"
+export { useDashboardHeader } from "@web/routes/_authenticated/dashboard/_hooks/use-dashboard-header"
 export { useDashboardRange } from "@web/routes/_authenticated/dashboard/_hooks/use-dashboard-range"
 export { useInventory } from "@web/routes/_authenticated/dashboard/_hooks/use-inventory"
 export { useOrderCalendar } from "@web/routes/_authenticated/dashboard/_hooks/use-order-calendar"

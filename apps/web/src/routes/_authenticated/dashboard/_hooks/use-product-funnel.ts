@@ -7,7 +7,11 @@ export function useProductFunnel() {
 
 	return {
 		...toProductFunnel(summary.dashboard),
+		title: m.dashboard_funnel_title(),
+		suffix: m.dashboard_funnel_suffix(),
+		caption: m.dashboard_funnel_caption(),
 		chartLabel: m.dashboard_funnel_label(),
-		emptyLabel: m.dashboard_funnel_empty(),
+		emptyDescription: m.dashboard_funnel_empty(),
+		emptyAction: m.dashboard_empty_add_product(),
 	}
 }

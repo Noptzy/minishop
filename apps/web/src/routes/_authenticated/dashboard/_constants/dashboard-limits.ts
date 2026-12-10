@@ -1,6 +1,6 @@
 export const DASHBOARD_LIMIT = {
-	orderWindowPageSize: "100",
-	stockWindowPageSize: "50",
-	listRows: 5,
-	lowStock: 5,
+	fetchPageSize: "10",
+	attention: 8,
+	recentOrders: 6,
+	recentChanges: 4,
 } as const

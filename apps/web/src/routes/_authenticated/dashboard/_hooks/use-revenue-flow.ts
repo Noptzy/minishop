@@ -7,7 +7,11 @@ export function useRevenueFlow() {
 
 	return {
 		...toRevenueFlow(summary.dashboard),
+		title: m.dashboard_flow_title(),
+		caption: m.dashboard_flow_caption(),
 		chartLabel: m.dashboard_flow_label(),
-		emptyLabel: m.dashboard_flow_empty(),
+		sourceHeading: m.dashboard_flow_sources(),
+		targetHeading: m.dashboard_flow_targets(),
+		emptyDescription: m.dashboard_flow_empty(),
 	}
 }

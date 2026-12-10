@@ -6,8 +6,8 @@ export {
 	HOURS_PER_SLOT,
 	RATING_STARS,
 } from "@web/routes/_authenticated/dashboard/_constants/dashboard-insights"
+export { DASHBOARD_LIMIT } from "@web/routes/_authenticated/dashboard/_constants/dashboard-limits"
 export {
-	DASHBOARD_LIST_ROWS,
 	DASHBOARD_RANGE,
 	DASHBOARD_RANGE_DAYS,
 	type TDashboardRange,

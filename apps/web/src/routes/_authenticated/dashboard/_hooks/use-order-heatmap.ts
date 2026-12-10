@@ -7,9 +7,10 @@ export function useOrderHeatmap() {
 
 	return {
 		...toOrderHeatmap(summary.dashboard),
+		title: m.dashboard_heatmap_title(),
 		chartLabel: m.dashboard_heatmap_label(),
 		lessLabel: m.dashboard_heatmap_less(),
 		moreLabel: m.dashboard_heatmap_more(),
-		emptyLabel: m.dashboard_heatmap_empty(),
+		emptyDescription: m.dashboard_heatmap_empty(),
 	}
 }

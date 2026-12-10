@@ -12,5 +12,4 @@ export const DASHBOARD_RANGE_DAYS: Record<TDashboardRange, number> = {
 	[DASHBOARD_RANGE.quarter]: 90,
 }
 
-export const DASHBOARD_LIST_ROWS = 5
 export const X_LABEL_SLOTS = 6
