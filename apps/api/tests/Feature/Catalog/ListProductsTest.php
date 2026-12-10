@@ -69,6 +69,72 @@ final class ListProductsTest extends TestCase
             ->assertJsonPath('data.0.name', 'Kemeja');
     }
 
+    public function test_it_filters_by_price_range_with_both_ends_included(): void
+    {
+        $this->product(['name' => 'Murah', 'price' => 50000]);
+        $this->product(['name' => 'Batas bawah', 'price' => 100000]);
+        $this->product(['name' => 'Tengah', 'price' => 250000]);
+        $this->product(['name' => 'Batas atas', 'price' => 500000]);
+        $this->product(['name' => 'Mahal', 'price' => 900000]);
+
+        $names = fn (string $query): array => collect($this->getJson("/api/v1/products?{$query}&sort=price&order=asc")->assertOk()->json('data'))->pluck('name')->all();
+
+        $this->assertSame(['Batas bawah', 'Tengah', 'Batas atas'], $names('minPrice=100000&maxPrice=500000'));
+        $this->assertSame(['Murah', 'Batas bawah'], $names('maxPrice=100000'));
+        $this->assertSame(['Batas atas', 'Mahal'], $names('minPrice=500000'));
+        $this->assertSame([], $names('minPrice=250001&maxPrice=499999'));
+    }
+
+    public function test_it_filters_by_minimum_average_rating_and_leaves_out_unrated_products(): void
+    {
+        foreach (['Bagus' => [5, 5], 'Pas empat' => [4, 4, 4], 'Hampir empat' => [4, 4, 3]] as $name => $ratings) {
+            $product = $this->product(['name' => $name]);
+
+            foreach ($ratings as $rating) {
+                $this->review($product, $rating);
+            }
+        }
+
+        $this->product(['name' => 'Belum ada ulasan']);
+
+        $names = fn (string $query): array => collect($this->getJson("/api/v1/products?{$query}&sort=name&order=asc")->assertOk()->json('data'))->pluck('name')->all();
+
+        $this->assertSame(['Bagus', 'Pas empat'], $names('minRating=4'));
+        $this->assertSame(['Bagus', 'Hampir empat', 'Pas empat'], $names('minRating=3'));
+        $this->assertSame(['Bagus'], $names('minRating=5'));
+    }
+
+    public function test_it_can_show_only_products_that_are_in_stock(): void
+    {
+        $this->product(['name' => 'Ada', 'stock' => 1]);
+        $this->product(['name' => 'Habis', 'stock' => 0]);
+
+        $this->getJson('/api/v1/products?inStock=1')
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.name', 'Ada');
+        $this->getJson('/api/v1/products?inStock=0')->assertJsonCount(2, 'data');
+        $this->getJson('/api/v1/products')->assertJsonCount(2, 'data');
+    }
+
+    public function test_filters_combine_with_search_category_and_paging_and_the_page_meta_follows_them(): void
+    {
+        for ($number = 1; $number <= 12; $number++) {
+            $this->product(['name' => "Kaos {$number}", 'price' => 100000 + $number, 'stock' => 5]);
+        }
+        $this->product(['name' => 'Kaos mahal', 'price' => 900000, 'stock' => 5]);
+        $this->product(['name' => 'Kaos habis', 'price' => 100500, 'stock' => 0]);
+
+        $this->getJson('/api/v1/products?q=kaos&category=elektronik&maxPrice=200000&inStock=1&pageSize=10')
+            ->assertOk()
+            ->assertJsonCount(10, 'data')
+            ->assertJsonPath('meta.hasNext', true)
+            ->assertJsonPath('meta.totalPages', 2);
+
+        $this->getJson('/api/v1/products?q=kaos&maxPrice=200000&inStock=1&pageSize=10&page=2')
+            ->assertJsonCount(2, 'data')
+            ->assertJsonPath('meta.hasNext', false);
+    }
+
     public function test_it_sorts_by_price_in_both_directions(): void
     {
         $this->product(['name' => 'Mahal', 'price' => 300]);
@@ -113,6 +179,16 @@ final class ListProductsTest extends TestCase
             'page zero' => ['page=0', 'query.page', 'MIN'],
             'page not a number' => ['page=abc', 'query.page', 'INTEGER'],
             'unknown category' => ['category=tidak-ada', 'query.category', 'EXISTS'],
+            'negative minimum price' => ['minPrice=-1', 'query.minPrice', 'MIN'],
+            'minimum price not a number' => ['minPrice=abc', 'query.minPrice', 'INTEGER'],
+            'minimum price with sql in it' => ['minPrice='.urlencode('1;DROP TABLE products'), 'query.minPrice', 'INTEGER'],
+            'minimum price above the cap' => ['minPrice=1000000001', 'query.minPrice', 'MAX'],
+            'maximum price below the minimum' => ['minPrice=500&maxPrice=499', 'query.maxPrice', 'GTE'],
+            'maximum price negative' => ['maxPrice=-5', 'query.maxPrice', 'MIN'],
+            'rating of zero' => ['minRating=0', 'query.minRating', 'MIN'],
+            'rating above five' => ['minRating=6', 'query.minRating', 'MAX'],
+            'rating not a number' => ['minRating=bagus', 'query.minRating', 'INTEGER'],
+            'in stock that is not a boolean' => ['inStock=mungkin', 'query.inStock', 'BOOLEAN'],
             'offset beyond the cap' => ['page=1002&pageSize=10', 'query.page', 'OFFSET_TOO_LARGE'],
         ];
     }
