@@ -15,7 +15,7 @@ test("admin masuk dengan benar, melihat dasbor, lalu keluar", async ({ page }) =
 	await page.getByRole("button", { name: "Masuk" }).click()
 
 	await expect(page).toHaveURL(/\/dashboard/)
-	await expect(page.getByRole("heading", { name: "Ringkasan", level: 1 })).toBeVisible()
+	await expect(page.getByRole("heading", { name: /Begini kabar tokomu/, level: 1 })).toBeVisible()
 	await expect(page.getByRole("heading", { name: "Pendapatan harian" })).toBeVisible()
 	await expect(page.getByRole("heading", { name: "Produk terlaris" })).toBeVisible()
 
