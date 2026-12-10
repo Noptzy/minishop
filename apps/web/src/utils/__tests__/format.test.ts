@@ -1,4 +1,11 @@
-import { formatDate, formatDateTime, formatNumber, formatRupiah, shortId } from "@web/utils/format"
+import {
+	formatDate,
+	formatDateTime,
+	formatNumber,
+	formatRupiah,
+	formatWeekday,
+	shortId,
+} from "@web/utils/format"
 import { describe, expect, it } from "vitest"
 
 const NBSP = /\s/g
@@ -50,5 +57,24 @@ describe("shortId", () => {
 	it("returns short ids whole and empty ids empty", () => {
 		expect(shortId("abc")).toBe("ABC")
 		expect(shortId("")).toBe("")
+	})
+})
+
+describe("formatWeekday", () => {
+	it("starts the week on Monday and ends it on Sunday in Indonesian", () => {
+		expect([1, 2, 3, 4, 5, 6, 7].map((day) => formatWeekday(day, "long"))).toEqual([
+			"Senin",
+			"Selasa",
+			"Rabu",
+			"Kamis",
+			"Jumat",
+			"Sabtu",
+			"Minggu",
+		])
+	})
+
+	it("has a short form", () => {
+		expect(formatWeekday(1, "short")).toBe("Sen")
+		expect(formatWeekday(7, "short")).toBe("Min")
 	})
 })
