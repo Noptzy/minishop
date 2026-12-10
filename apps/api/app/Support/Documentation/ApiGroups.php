@@ -31,7 +31,7 @@ final class ApiGroups
             'routes' => ['admin.dashboard.'],
         ],
         'Admin: Products' => [
-            'description' => 'Create, edit, delete and restore products, and adjust stock. Edits must send the current version.',
+            'description' => 'Create, edit, delete and restore products, adjust stock, and see one product\'s sales per day against the period before. Edits must send the current version.',
             'routes' => ['admin.products.'],
         ],
         'Admin: Product Images' => [

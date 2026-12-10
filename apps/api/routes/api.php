@@ -13,6 +13,7 @@ use App\Http\Controllers\Api\V1\Admin\Products\DeleteProductController;
 use App\Http\Controllers\Api\V1\Admin\Products\ListAdminProductsController;
 use App\Http\Controllers\Api\V1\Admin\Products\RestoreProductController;
 use App\Http\Controllers\Api\V1\Admin\Products\ShowAdminProductController;
+use App\Http\Controllers\Api\V1\Admin\Products\ShowProductInsightsController;
 use App\Http\Controllers\Api\V1\Admin\Products\UpdateProductController;
 use App\Http\Controllers\Api\V1\Catalog\ListCategoriesController;
 use App\Http\Controllers\Api\V1\Catalog\ListProductsController;
@@ -51,6 +52,7 @@ Route::prefix('v1')->middleware('throttle:api')->group(function (): void {
             Route::get('products/{product}', ShowAdminProductController::class)->name('products.show');
             Route::put('products/{product}', UpdateProductController::class)->name('products.update');
             Route::delete('products/{product}', DeleteProductController::class)->name('products.destroy');
+            Route::get('products/{product}/insights', ShowProductInsightsController::class)->name('products.insights');
             Route::post('products/{product}/restore', RestoreProductController::class)->name('products.restore');
             Route::post('products/{product}/stock-adjustments', AdjustProductStockController::class)
                 ->name('products.stock-adjustments.store');
