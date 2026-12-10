@@ -76,7 +76,7 @@ export function HeroSlide(props: THeroSlideProps): ReactElement {
 				animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
 				transition={{ duration: 0.6, ease: EASE, delay: 0.1 }}
 				className={cx(
-					"absolute bottom-24 start-6 text-[clamp(3rem,9vw,6.5rem)] font-semibold leading-none tracking-tighter text-text-white sm:start-10",
+					"absolute end-6 bottom-32 start-6 text-[clamp(3rem,9vw,6.5rem)] font-semibold leading-none tracking-tighter text-text-white sm:end-10 sm:bottom-24 sm:start-10",
 					!isBanner && "md:start-auto md:end-10 md:text-end md:text-[clamp(3rem,6vw,6.5rem)]",
 				)}
 			>
