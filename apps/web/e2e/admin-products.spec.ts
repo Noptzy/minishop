@@ -13,7 +13,7 @@ test("admin menambah, mengubah (dengan tinjau perubahan), mengatur stok, menghap
 	await admin.goto("/products")
 	await expect(admin.getByRole("heading", { name: "Produk", level: 1 })).toBeVisible()
 
-	await admin.getByRole("button", { name: "Tambah produk" }).click()
+	await admin.getByRole("main").getByRole("button", { name: "Tambah produk" }).click()
 	const dialog = admin.getByRole("dialog")
 	await expect(dialog.getByRole("heading", { name: "Tambah produk" })).toBeVisible()
 	await expect(admin.getByRole("dialog")).toHaveCount(1)
@@ -102,7 +102,7 @@ test("admin menambah, mengubah (dengan tinjau perubahan), mengatur stok, menghap
 	await expect(editDialog.getByText("2 foto")).toBeVisible()
 	await expect(editDialog.getByText("1 foto")).toBeVisible()
 	await editDialog.getByRole("button", { name: "Periksa lagi" }).click()
-	await expect(editDialog.getByLabel("Harga (Rp)")).toHaveValue("150000")
+	await expect(editDialog.getByLabel("Harga (Rp)")).toHaveValue("150.000")
 	await editDialog.getByRole("button", { name: "Periksa perubahan" }).click()
 	await editDialog.getByRole("button", { name: "Ya, simpan" }).click()
 	await expect(admin.getByText("Perubahan produk disimpan")).toBeVisible()
