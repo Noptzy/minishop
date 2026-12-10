@@ -35,7 +35,10 @@ function placeNodes(
 	options: TFlowOptions,
 	scale: number,
 ): TFlowNode[] {
-	let cursor = 0
+	const span =
+		nodes.reduce((sum, node) => sum + (values.get(node.id) ?? 0) * scale, 0) +
+		Math.max(0, nodes.length - 1) * options.gap
+	let cursor = Math.max(0, (options.height - span) / 2)
 	return nodes.map((node, index) => {
 		const value = values.get(node.id) ?? 0
 		const height = value * scale

@@ -3,7 +3,12 @@ import { describe, expect, it } from "vitest"
 
 const options = { size: 144, stroke: 12, gap: 6 }
 const segments = (...values: number[]) =>
-	values.map((value, index) => ({ id: `s${index}`, value, tone: "primary" as const }))
+	values.map((value, index) => ({
+		id: `s${index}`,
+		value,
+		tone: "primary" as const,
+		tip: { title: `s${index}`, value: String(value) },
+	}))
 
 describe("buildRings", () => {
 	it("places the rings inside each other, outermost first, without leaving the box", () => {
