@@ -18,6 +18,7 @@ import { Route as AuthenticatedDashboardIndexRouteImport } from "./routes/_authe
 import { Route as AuthenticatedOrdersIndexRouteImport } from "./routes/_authenticated/orders/index"
 import { Route as AuthenticatedOrdersOrderIdRouteImport } from "./routes/_authenticated/orders/$orderId"
 import { Route as AuthenticatedProductsIndexRouteImport } from "./routes/_authenticated/products/index"
+import { Route as AuthenticatedProductsProductIdRouteImport } from "./routes/_authenticated/products/$productId"
 import { Route as StoreKeranjangIndexRouteImport } from "./routes/_store/keranjang/index"
 import { Route as StorePesananOrderIdRouteImport } from "./routes/_store/pesanan/$orderId"
 import { Route as StoreProdukIndexRouteImport } from "./routes/_store/produk/index"
@@ -70,6 +71,12 @@ const AuthenticatedProductsIndexRoute =
     path: "/products/",
     getParentRoute: () => AuthenticatedRoute,
   } as any)
+const AuthenticatedProductsProductIdRoute =
+  AuthenticatedProductsProductIdRouteImport.update({
+    id: "/products/$productId",
+    path: "/products/$productId",
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 const StoreKeranjangIndexRoute = StoreKeranjangIndexRouteImport.update({
   id: "/keranjang/",
   path: "/keranjang/",
@@ -99,6 +106,7 @@ const PublicAuthLoginIndexRoute = PublicAuthLoginIndexRouteImport.update({
 export interface FileRoutesByFullPath {
   "/": typeof StoreIndexRoute
   "/orders/$orderId": typeof AuthenticatedOrdersOrderIdRoute
+  "/products/$productId": typeof AuthenticatedProductsProductIdRoute
   "/pesanan/$orderId": typeof StorePesananOrderIdRoute
   "/produk/$productId": typeof StoreProdukProductIdRoute
   "/audit/": typeof AuthenticatedAuditIndexRoute
@@ -112,6 +120,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   "/": typeof StoreIndexRoute
   "/orders/$orderId": typeof AuthenticatedOrdersOrderIdRoute
+  "/products/$productId": typeof AuthenticatedProductsProductIdRoute
   "/pesanan/$orderId": typeof StorePesananOrderIdRoute
   "/produk/$productId": typeof StoreProdukProductIdRoute
   "/audit": typeof AuthenticatedAuditIndexRoute
@@ -129,6 +138,7 @@ export interface FileRoutesById {
   "/_store": typeof StoreRouteWithChildren
   "/_store/": typeof StoreIndexRoute
   "/_authenticated/orders/$orderId": typeof AuthenticatedOrdersOrderIdRoute
+  "/_authenticated/products/$productId": typeof AuthenticatedProductsProductIdRoute
   "/_store/pesanan/$orderId": typeof StorePesananOrderIdRoute
   "/_store/produk/$productId": typeof StoreProdukProductIdRoute
   "/_authenticated/audit/": typeof AuthenticatedAuditIndexRoute
@@ -144,6 +154,7 @@ export interface FileRouteTypes {
   fullPaths:
     | "/"
     | "/orders/$orderId"
+    | "/products/$productId"
     | "/pesanan/$orderId"
     | "/produk/$productId"
     | "/audit/"
@@ -157,6 +168,7 @@ export interface FileRouteTypes {
   to:
     | "/"
     | "/orders/$orderId"
+    | "/products/$productId"
     | "/pesanan/$orderId"
     | "/produk/$productId"
     | "/audit"
@@ -173,6 +185,7 @@ export interface FileRouteTypes {
     | "/_store"
     | "/_store/"
     | "/_authenticated/orders/$orderId"
+    | "/_authenticated/products/$productId"
     | "/_store/pesanan/$orderId"
     | "/_store/produk/$productId"
     | "/_authenticated/audit/"
@@ -255,6 +268,13 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof AuthenticatedProductsIndexRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    "/_authenticated/products/$productId": {
+      id: "/_authenticated/products/$productId"
+      path: "/products/$productId"
+      fullPath: "/products/$productId"
+      preLoaderRoute: typeof AuthenticatedProductsProductIdRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     "/_store/keranjang/": {
       id: "/_store/keranjang/"
       path: "/keranjang"
@@ -295,6 +315,7 @@ declare module "@tanstack/react-router" {
 
 interface AuthenticatedRouteChildren {
   AuthenticatedOrdersOrderIdRoute: typeof AuthenticatedOrdersOrderIdRoute
+  AuthenticatedProductsProductIdRoute: typeof AuthenticatedProductsProductIdRoute
   AuthenticatedAuditIndexRoute: typeof AuthenticatedAuditIndexRoute
   AuthenticatedDashboardIndexRoute: typeof AuthenticatedDashboardIndexRoute
   AuthenticatedOrdersIndexRoute: typeof AuthenticatedOrdersIndexRoute
@@ -303,6 +324,7 @@ interface AuthenticatedRouteChildren {
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedOrdersOrderIdRoute: AuthenticatedOrdersOrderIdRoute,
+  AuthenticatedProductsProductIdRoute: AuthenticatedProductsProductIdRoute,
   AuthenticatedAuditIndexRoute: AuthenticatedAuditIndexRoute,
   AuthenticatedDashboardIndexRoute: AuthenticatedDashboardIndexRoute,
   AuthenticatedOrdersIndexRoute: AuthenticatedOrdersIndexRoute,
