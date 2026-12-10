@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router"
 import { RatingStars } from "@web/components/store"
-import { TYPOGRAPHY_VARIANT, Typography } from "@web/components/ui"
 import { m } from "@web/libs/paraglide"
 import { useProductDetail } from "@web/routes/_store/produk/_hooks"
 import type { ReactElement } from "react"
@@ -11,55 +10,36 @@ export function ProductSummary(): ReactElement {
 	const hasRating = detail.ratingValue !== null
 
 	return (
-		<div className="flex flex-col gap-5">
-			<div className="flex flex-col gap-2">
-				<Link
-					to="/produk"
-					search={{ page: 1, q: "", category: detail.categorySlug, sort: "createdAt:desc" }}
-					className="self-start text-body-medium text-accent-700 hover:underline dark:text-accent-300"
-				>
-					{detail.categoryName}
-				</Link>
-				<Typography as="h1" variant={TYPOGRAPHY_VARIANT.title} className="text-3xl">
-					{detail.name}
-				</Typography>
-			</div>
-			<div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-				{hasRating && (
-					<a
-						href="#ulasan"
-						className="flex items-center gap-2 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring"
-					>
+		<div className="flex flex-col gap-4">
+			<Link
+				to="/produk"
+				search={{ page: 1, q: "", category: detail.categorySlug, sort: "createdAt:desc" }}
+				className="store-ring self-start rounded-md text-body-medium text-text-secondary outline-none hover:text-text-primary"
+			>
+				{detail.categoryName}
+			</Link>
+			<h1 className="text-title-1-semibold tracking-tight text-text-primary">{detail.name}</h1>
+			<div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+				{hasRating ? (
+					<a href="#ulasan" className="store-ring flex items-center gap-2 rounded-md outline-none">
 						<RatingStars
 							value={detail.ratingValue}
 							label={m.store_rating_label({ rating: detail.ratingLabel })}
 						/>
-						<Typography as="span" variant={TYPOGRAPHY_VARIANT.label} className="tabular-nums">
-							{detail.ratingLabel}
-						</Typography>
-						<Typography as="span" variant={TYPOGRAPHY_VARIANT.caption}>
-							({detail.ratingCountLabel})
-						</Typography>
+						<span className="text-body-medium tabular-nums text-text-primary underline underline-offset-2">
+							{detail.ratingCountLabel}
+						</span>
 					</a>
-				)}
-				{!hasRating && (
-					<Typography variant={TYPOGRAPHY_VARIANT.caption}>{m.store_no_reviews()}</Typography>
+				) : (
+					<span className="text-caption-1-regular text-text-tertiary">{m.store_no_reviews()}</span>
 				)}
 				{detail.hasSales && (
-					<Typography variant={TYPOGRAPHY_VARIANT.paragraph} className="tabular-nums">
-						· {detail.soldLabel}
-					</Typography>
+					<span className="rounded-full bg-background-secondary-default px-3 py-1 text-caption-1-medium tabular-nums text-text-primary">
+						{detail.soldLabel}
+					</span>
 				)}
 			</div>
-			<Typography variant={TYPOGRAPHY_VARIANT.title} className="text-4xl tabular-nums">
-				{detail.priceLabel}
-			</Typography>
-			<Typography
-				variant={TYPOGRAPHY_VARIANT.paragraph}
-				className="whitespace-pre-line text-text-primary"
-			>
-				{detail.description}
-			</Typography>
+			<p className="text-title-1-semibold tabular-nums text-text-primary">{detail.priceLabel}</p>
 		</div>
 	)
 }
