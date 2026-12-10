@@ -73,7 +73,7 @@ export function FlowChart(props: TFlowChartProps): ReactElement {
 					<svg
 						viewBox="0 0 100 100"
 						preserveAspectRatio="none"
-						className="absolute inset-y-0 start-[128px] h-full w-[calc(100%-326px)] overflow-visible [&:has(path:hover)_path]:opacity-35 [&_path:hover]:opacity-100"
+						className="absolute inset-y-0 start-[128px] h-full w-[calc(100%-326px)] overflow-visible [&:has(path:hover)_path:not(:hover)]:opacity-25"
 						aria-hidden
 					>
 						{props.view.links.map((link) => (
