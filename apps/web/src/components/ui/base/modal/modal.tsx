@@ -10,6 +10,7 @@ import {
   useState,
 } from "react";
 import type { ComponentType, ReactElement, ReactNode } from "react";
+import { m } from "@web/libs/paraglide";
 import {
   Dialog as AriaDialog,
   DialogTrigger as AriaDialogTrigger,
@@ -236,7 +237,7 @@ export function ModalHeader({
   icon: Icon,
   tone = "default",
   showCloseButton = true,
-  closeLabel = "Close",
+  closeLabel = m.common_close(),
   className,
   children,
 }: ModalHeaderProps) {

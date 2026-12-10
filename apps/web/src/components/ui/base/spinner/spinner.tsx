@@ -2,6 +2,7 @@
 
 import type { CSSProperties } from "react";
 import { ProgressBar as AriaProgressBar } from "react-aria-components";
+import { m } from "@web/libs/paraglide";
 import { cx } from "@web/utils/cx";
 
 /**
@@ -119,7 +120,7 @@ export function SpinnerGlyph({ size = "md", track = true, className }: Omit<Spin
   );
 }
 
-export function Spinner({ size = "md", track = true, "aria-label": ariaLabel = "Loading", "aria-hidden": ariaHidden, className }: SpinnerProps) {
+export function Spinner({ size = "md", track = true, "aria-label": ariaLabel = m.common_loading(), "aria-hidden": ariaHidden, className }: SpinnerProps) {
   if (ariaHidden) return <SpinnerGlyph size={size} track={track} className={className} />;
   return (
     <AriaProgressBar isIndeterminate aria-label={ariaLabel} className="inline-flex shrink-0">

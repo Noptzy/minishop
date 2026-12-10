@@ -1,6 +1,7 @@
 import { Children, Fragment, isValidElement } from "react";
 import type { ComponentType, ReactNode, Ref } from "react";
 import { ChevronRightSmall } from "@web/components/ui/foundations/icons/chevrons";
+import { m } from "@web/libs/paraglide";
 import { cx } from "@web/utils/cx";
 
 /**
@@ -32,7 +33,7 @@ export interface BreadcrumbProps {
 
 export function Breadcrumb({
   children,
-  "aria-label": ariaLabel = "Breadcrumb",
+  "aria-label": ariaLabel = m.layout_breadcrumb(),
   className,
   ref,
 }: BreadcrumbProps) {

@@ -10,6 +10,7 @@ import {
   type NotificationPosition,
   type NotificationStatus,
 } from "@web/components/ui/base/notification/notification";
+import { m } from "@web/libs/paraglide";
 import { cx } from "@web/utils/cx";
 
 /**
@@ -148,7 +149,7 @@ export function Toaster({
   position = "bottom-end",
   limit = 3,
   duration = 5000,
-  "aria-label": ariaLabel = "Notifications",
+  "aria-label": ariaLabel = m.toast_region(),
   closeLabel,
   className,
 }: ToasterProps) {
