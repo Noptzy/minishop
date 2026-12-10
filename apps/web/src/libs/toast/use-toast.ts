@@ -1,6 +1,8 @@
 import { toast } from "@web/components/ui/base/toast/toast"
 import { TOAST_TONE, type TToastTone } from "@web/libs/toast/tone"
 
+export const ERROR_TOAST_DURATION_MS = 10_000
+
 type TToastAction = { label: string; onClick: () => void }
 
 type TToastInput = {
@@ -18,7 +20,7 @@ function show(input: TToastInput) {
 		description: input.description,
 		status: tone,
 		actions: input.actions,
-		duration: tone === TOAST_TONE.error ? Number.POSITIVE_INFINITY : undefined,
+		duration: tone === TOAST_TONE.error ? ERROR_TOAST_DURATION_MS : undefined,
 	})
 }
 

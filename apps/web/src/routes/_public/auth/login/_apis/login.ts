@@ -11,6 +11,8 @@ type TLoginResponse =
 
 export type TLoginToken = TLoginResponse["data"]
 
+const LOGIN_ERROR_TOAST_ID = "login-error"
+
 export function useLogin() {
 	const queryClient = useQueryClient()
 	const toast = useToast()
@@ -19,10 +21,17 @@ export function useLogin() {
 		mutationKey: authKeys.signIn(),
 		mutationFn: async (input: TLoginValues) =>
 			unwrap<TLoginToken>(await api.POST("/v1/admin/login", { body: input }), m.login_failed()),
+		onMutate: () => toast.dismiss(LOGIN_ERROR_TOAST_ID),
 		onSuccess: (data) => {
+			toast.dismiss(LOGIN_ERROR_TOAST_ID)
 			saveToken(data.token)
 			queryClient.removeQueries({ queryKey: authKeys.me() })
 		},
-		onError: (error) => toast.show({ title: loginErrorMessage(error), tone: TOAST_TONE.error }),
+		onError: (error) =>
+			toast.show({
+				id: LOGIN_ERROR_TOAST_ID,
+				title: loginErrorMessage(error),
+				tone: TOAST_TONE.error,
+			}),
 	})
 }
