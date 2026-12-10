@@ -59,7 +59,7 @@ test("grafik peta panas, corong produk, dan sebaran bintang cocok dengan data AP
 	await admin.goto("/dashboard")
 	await expect(admin.getByRole("heading", { name: "Jam ramai pesanan" })).toBeVisible()
 
-	const heatmap = admin.getByRole("group", { name: "Peta panas pesanan menurut hari dan jam" })
+	const heatmap = admin.getByRole("figure", { name: "Peta panas pesanan menurut hari dan jam" })
 	await heatmap.scrollIntoViewIfNeeded()
 	await expect(heatmap.getByRole("img")).toHaveCount(42)
 	const busiest = Math.max(...data.heatmap.map((cell) => cell.orders))
@@ -87,6 +87,16 @@ test("grafik peta panas, corong produk, dan sebaran bintang cocok dengan data AP
 			ratings.getByRole("img", { name: `${item.stars} bintang: ${item.count} ulasan` }),
 		).toBeVisible()
 	}
+	const flow = admin.getByRole("img", { name: "Aliran pendapatan dari kategori ke produk" })
+	await flow.scrollIntoViewIfNeeded()
+	await expect(flow).toBeVisible()
+	expect(await flow.locator("path").count()).toBeGreaterThanOrEqual(2)
+	await expect(flow.locator("title").first()).toBeAttached()
+
+	const rings = admin.getByRole("img", { name: "Perbandingan stok aman, menipis, dan habis" })
+	await rings.scrollIntoViewIfNeeded()
+	expect(await rings.locator("circle").count()).toBeGreaterThanOrEqual(3)
+	await expect(rings).toContainText("%")
 	expect(data.ratings.total).toBeGreaterThan(0)
 	await expect(admin.getByText(/ulasan dari seluruh produk/)).toBeVisible()
 })

@@ -7,6 +7,8 @@
 			"playwright.config.ts",
 			"*.ts",
 			"*.json",
+			"!e2e/.results",
+			"!e2e/.auth",
 			"!src/route-tree.gen.ts",
 			"!src/libs/api/schema.d.ts",
 			"!src/libs/paraglide/generated",
