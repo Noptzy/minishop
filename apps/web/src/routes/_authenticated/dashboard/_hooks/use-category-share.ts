@@ -7,8 +7,11 @@ export function useCategoryShare() {
 
 	return {
 		...toCategoryShare(summary.dashboard),
+		title: m.dashboard_category_title(),
+		topSuffix: m.dashboard_category_top(),
+		caption: m.dashboard_category_caption(),
 		chartLabel: m.dashboard_category_label(),
 		centerCaption: m.dashboard_category_center(),
-		emptyTitle: m.dashboard_category_empty(),
+		emptyDescription: m.dashboard_category_empty(),
 	}
 }
