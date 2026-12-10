@@ -49,6 +49,9 @@ export function StoreFooter(): ReactElement {
 					<Link to="/keranjang" className={LINK_CLASS}>
 						{m.store_footer_cart()}
 					</Link>
+					<Link to="/pesanan" className={LINK_CLASS}>
+						{m.store_footer_lookup()}
+					</Link>
 				</nav>
 				{view.categories.length > 0 && (
 					<nav aria-label={m.store_footer_categories()} className="flex flex-col gap-3">
