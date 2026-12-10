@@ -12,6 +12,7 @@ import {
 	SEARCH_ITEM_KIND,
 	toAdminSearchGroups,
 	toItemId,
+	toLookupPath,
 } from "@web/components/layout/to-admin-search-items"
 import { useAdminSearchShortcut } from "@web/components/layout/use-admin-search-shortcut"
 import { useAuth } from "@web/libs/auth"
@@ -31,7 +32,11 @@ export function useAdminSearch() {
 	const goTo = (path: string) => router.history.push(path)
 
 	const choose = async (itemId: string) => {
+		const term = query
 		closeAdminSearch()
+
+		const lookupPath = toLookupPath(itemId, term)
+		if (lookupPath !== undefined) return goTo(lookupPath)
 
 		const page = NAV_ITEMS.find((item) => toItemId(SEARCH_ITEM_KIND.page, item.id) === itemId)
 		if (page !== undefined) return goTo(page.to)
@@ -50,6 +55,7 @@ export function useAdminSearch() {
 			navItems: NAV_ITEMS,
 			tours: TOURS,
 			hasPermission: auth.hasPermission,
+			query,
 		}),
 		open: openAdminSearch,
 		setOpen: setAdminSearchOpen,
