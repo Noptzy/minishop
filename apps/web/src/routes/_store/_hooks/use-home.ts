@@ -7,7 +7,12 @@ import {
 	storeReviewsQueryOptions,
 	toProductCard,
 } from "@web/libs/storefront"
-import { toCategoryTiles, toHeroCards, toReviewCards } from "@web/routes/_store/_hooks/to-home"
+import {
+	toCategoryTiles,
+	toHeroSlides,
+	toMarqueeWords,
+	toReviewCards,
+} from "@web/routes/_store/_hooks/to-home"
 
 export const HOME_BEST_SELLING_SEARCH = {
 	page: 1,
@@ -29,11 +34,13 @@ export function useHome() {
 	const categories = useSuspenseQuery(storeCategoriesQueryOptions())
 	const reviews = useSuspenseQuery(homeReviewsQuery())
 	const rows = products.data.rows
+	const categoryTiles = toCategoryTiles(categories.data, rows)
 
 	return {
-		heroCards: toHeroCards(rows),
+		marqueeWords: toMarqueeWords(categoryTiles),
+		heroSlides: toHeroSlides(categories.data, rows),
 		bestSellers: rows.slice(0, 10).map(toProductCard),
-		categoryTiles: toCategoryTiles(categories.data, rows),
+		categoryTiles,
 		reviewCards: toReviewCards(reviews.data.rows),
 		hasProducts: rows.length > 0,
 		bestSellingSearch: HOME_BEST_SELLING_SEARCH,

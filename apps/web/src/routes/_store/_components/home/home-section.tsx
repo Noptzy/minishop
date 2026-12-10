@@ -15,7 +15,7 @@ export function HomeSection(props: THomeSectionProps): ReactElement {
 		<section id={props.id} className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-12 sm:px-6">
 			<Reveal className="flex flex-wrap items-end justify-between gap-4">
 				<div className="flex max-w-2xl flex-col gap-2">
-					<Typography as="h2" variant={TYPOGRAPHY_VARIANT.title}>
+					<Typography as="h2" variant={TYPOGRAPHY_VARIANT.title} className="tracking-tight">
 						{props.title}
 					</Typography>
 					{props.description && (
