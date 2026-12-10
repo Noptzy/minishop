@@ -62,17 +62,28 @@ describe("AdjustStockDialog", () => {
 		expect(await screen.findByText("Kolom ini wajib diisi")).toBeInTheDocument()
 	})
 
-	it.each(["0", "abc", "1.5", "-", "100001", "-100001"])(
-		"rejects %s as a stock change",
-		async (value) => {
-			renderDialog()
+	it.each([
+		["0", /tidak boleh 0/],
+		["abc", /Tulis angkanya saja/],
+		["1.5", /Tulis angkanya saja/],
+		["-", /Tulis angkanya saja/],
+		["100001", /paling banyak 100\.000 barang/],
+		["-8", /Stok sekarang cuma 7 pcs/],
+	])("rejects %s as a stock change and says why in plain words", async (value, message) => {
+		renderDialog()
 
-			await userEvent.type(screen.getByLabelText("Tambah atau kurangi stok"), value)
-			await userEvent.click(screen.getByRole("button", { name: "Simpan stok" }))
+		await userEvent.type(screen.getByLabelText("Tambah atau kurangi stok"), value)
+		await userEvent.click(screen.getByRole("button", { name: "Simpan stok" }))
 
-			expect(
-				await screen.findAllByText(/wajib diisi|bilangan bulat|terlalu panjang/),
-			).not.toHaveLength(0)
-		},
-	)
+		expect((await screen.findAllByText(message)).length).toBeGreaterThan(0)
+	})
+
+	it.each(["10", "+10", "-7", " 3 "])("accepts %s without any error", async (value) => {
+		renderDialog()
+
+		await userEvent.type(screen.getByLabelText("Tambah atau kurangi stok"), value)
+		await userEvent.tab()
+
+		expect(screen.queryByText(/Tulis angkanya saja|tidak boleh 0|Stok sekarang cuma/)).toBeNull()
+	})
 })

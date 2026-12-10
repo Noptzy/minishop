@@ -50,8 +50,8 @@ export type {
 	TUpdateProductPayload,
 } from "@web/routes/_authenticated/products/_schema/product-types"
 export {
+	createStockAdjustSchema,
 	EMPTY_STOCK_ADJUST,
-	stockAdjustSchema,
 	type TStockAdjustValues,
 	toAdjustPayload,
 } from "@web/routes/_authenticated/products/_schema/stock-adjust-schema"
