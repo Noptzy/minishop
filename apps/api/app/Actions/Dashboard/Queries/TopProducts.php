@@ -14,7 +14,7 @@ final class TopProducts
             ->join('products', 'products.id', '=', 'order_items.product_id')
             ->whereBetween('orders.created_at', [$from->utc(), $to->utc()])
             ->groupBy('order_items.product_id')
-            ->selectRaw('order_items.product_id as product_id, max(order_items.product_name) as name, max(products.category_id) as category_id, sum(order_items.quantity) as quantity, sum(order_items.subtotal) as revenue')
+            ->selectRaw('order_items.product_id as product_id, max(order_items.product_name) as name, max(products.category_id) as category_id, sum(order_items.quantity) as quantity, sum(order_items.subtotal) as revenue, (select product_images.url from product_images where product_images.product_id = order_items.product_id order by product_images.position limit 1) as image_url')
             ->orderByDesc('revenue')
             ->orderBy('product_id')
             ->limit($limit)
@@ -25,6 +25,7 @@ final class TopProducts
                 'categoryId' => $row->category_id,
                 'quantity' => (int) $row->quantity,
                 'revenue' => (int) $row->revenue,
+                'imageUrl' => $row->image_url,
             ])
             ->all();
     }

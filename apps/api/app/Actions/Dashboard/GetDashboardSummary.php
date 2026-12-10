@@ -31,6 +31,7 @@ final class GetDashboardSummary
             totals: $this->totals->between($period->from, $period->to),
             previousTotals: $this->totals->between($period->previousFrom, $period->from->subSecond()),
             daily: $this->daily->over($period),
+            previousDaily: $this->daily->over($period->previous()),
             topProducts: $this->topProducts->between(
                 $period->from,
                 $period->to,

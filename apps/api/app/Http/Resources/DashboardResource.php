@@ -18,6 +18,7 @@ class DashboardResource extends JsonResource
             'totals' => $this->totalsOf($this->totals),
             'previousTotals' => $this->totalsOf($this->previousTotals),
             'daily' => DashboardDayResource::collection($this->daily),
+            'previousDaily' => DashboardDayResource::collection($this->previousDaily),
             'topProducts' => DashboardProductResource::collection($this->topProducts),
             'categories' => DashboardCategoryResource::collection($this->categories),
             'inventory' => [

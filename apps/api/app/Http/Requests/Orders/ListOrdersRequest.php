@@ -13,7 +13,7 @@ final class ListOrdersRequest extends ListRequest
 
     protected function filterRules(): array
     {
-        return [];
+        return ['productId' => ['sometimes', 'string', 'ulid']];
     }
 
     protected function defaultRange(): ?string

@@ -9,6 +9,7 @@ final readonly class DashboardSummary
         public array $totals,
         public array $previousTotals,
         public array $daily,
+        public array $previousDaily,
         public array $topProducts,
         public array $categories,
         public array $inventory,

@@ -13,20 +13,6 @@ final class DashboardTest extends TestCase
 {
     use Fixtures, RefreshDatabase, SalesFixtures;
 
-    protected function setUp(): void
-    {
-        parent::setUp();
-
-        $this->freezeAtNoonInJakarta();
-    }
-
-    protected function tearDown(): void
-    {
-        Carbon::setTestNow();
-
-        parent::tearDown();
-    }
-
     public function test_it_requires_an_admin_token(): void
     {
         $this->getJson('/api/v1/admin/dashboard')->assertStatus(401)->assertJsonPath('code', 'UNAUTHORIZED');
@@ -76,6 +62,49 @@ final class DashboardTest extends TestCase
             ->assertJsonPath('data.previousTotals.orders', 2)
             ->assertJsonPath('data.previousTotals.revenue', 600000)
             ->assertJsonPath('data.previousTotals.itemsSold', 6);
+    }
+
+    public function test_the_previous_daily_series_covers_the_days_right_before_the_period(): void
+    {
+        $product = $this->product(['price' => 100000, 'stock' => 50]);
+        $this->orderOf([[$product, 1]], $this->daysAgo(6));
+        $this->orderOf([[$product, 2]], $this->daysAgo(7));
+        $this->orderOf([[$product, 3]], $this->daysAgo(13));
+        $this->orderOf([[$product, 4]], $this->daysAgo(14));
+
+        $response = $this->getJson('/api/v1/admin/dashboard?range=7d', $this->adminHeaders())->assertOk();
+        $previous = collect($response->json('data.previousDaily'))->keyBy('date');
+
+        $response->assertJsonCount(7, 'data.previousDaily')
+            ->assertJsonPath('data.previousDaily.0.date', '2026-11-27')
+            ->assertJsonPath('data.previousDaily.6.date', '2026-12-03');
+        $this->assertSame(200000, $previous['2026-12-03']['revenue']);
+        $this->assertSame(300000, $previous['2026-11-27']['revenue']);
+        $this->assertSame(500000, $previous->sum('revenue'));
+        $this->assertSame($response->json('data.previousTotals.revenue'), $previous->sum('revenue'));
+    }
+
+    public function test_an_empty_previous_period_is_zero_filled(): void
+    {
+        $response = $this->getJson('/api/v1/admin/dashboard?range=90d', $this->adminHeaders())->assertOk();
+
+        $response->assertJsonCount(90, 'data.previousDaily');
+        $this->assertSame(0, collect($response->json('data.previousDaily'))->sum('orders'));
+    }
+
+    public function test_best_sellers_carry_their_cover_photo_or_null(): void
+    {
+        $withPhotos = $this->gallery(
+            $this->product(['name' => 'Berfoto', 'price' => 200000, 'stock' => 10]),
+            ['https://cdn.example.com/sampul.webp', 'https://cdn.example.com/kedua.webp'],
+        );
+        $withoutPhotos = $this->product(['name' => 'Tanpa foto', 'price' => 100000, 'stock' => 10]);
+        $this->orderOf([[$withPhotos, 1], [$withoutPhotos, 1]], $this->daysAgo(1));
+
+        $top = collect($this->getJson('/api/v1/admin/dashboard', $this->adminHeaders())->assertOk()->json('data.topProducts'))->keyBy('name');
+
+        $this->assertSame('https://cdn.example.com/sampul.webp', $top['Berfoto']['imageUrl']);
+        $this->assertNull($top['Tanpa foto']['imageUrl']);
     }
 
     public function test_orders_are_bucketed_by_the_jakarta_day_not_the_utc_day(): void
@@ -133,13 +162,7 @@ final class DashboardTest extends TestCase
 
         $this->getJson('/api/v1/admin/dashboard', $this->adminHeaders())
             ->assertOk()
-            ->assertJsonPath('data.inventory', [
-                'activeProducts' => 5,
-                'outOfStock' => 1,
-                'lowStock' => 2,
-                'healthy' => 2,
-                'lowStockThreshold' => 5,
-            ]);
+            ->assertJsonPath('data.inventory', ['activeProducts' => 5, 'outOfStock' => 1, 'lowStock' => 2, 'healthy' => 2, 'lowStockThreshold' => 5]);
     }
 
     public function test_a_deleted_product_still_counts_in_the_history_of_its_sales(): void

@@ -9,6 +9,16 @@ trait SalesFixtures
 {
     private const TIMEZONE = 'Asia/Jakarta';
 
+    protected function setUpSalesFixtures(): void
+    {
+        Carbon::setTestNow(Carbon::parse('2026-12-10 12:00:00', self::TIMEZONE));
+    }
+
+    protected function tearDownSalesFixtures(): void
+    {
+        Carbon::setTestNow();
+    }
+
     private function orderOf(array $lines, Carbon $at): Order
     {
         $order = new Order([
@@ -36,10 +46,5 @@ trait SalesFixtures
     private function daysAgo(int $days, string $time = '10:00:00'): Carbon
     {
         return Carbon::now(self::TIMEZONE)->subDays($days)->setTimeFromTimeString($time);
-    }
-
-    private function freezeAtNoonInJakarta(): void
-    {
-        Carbon::setTestNow(Carbon::parse('2026-12-10 12:00:00', self::TIMEZONE));
     }
 }
