@@ -34,9 +34,38 @@ test("katalog: cari, saring kategori, urutkan, dan URL memulihkan tampilan", asy
 	)
 	await expect(page).toHaveURL(/category=fashion/)
 
-	await page.getByRole("searchbox", { name: "Cari produk" }).last().fill("zzzzzz-tidak-ada")
+	const search = page.getByRole("searchbox", { name: "Cari produk" }).first()
+	await search.fill("zzzzzz-tidak-ada")
+	await search.press("Enter")
 	await expect(page.getByText("Produk tidak ditemukan")).toBeVisible()
 	await page.getByRole("button", { name: "Hapus filter" }).click()
 	await expect(cards.first()).toBeVisible()
 	await expect(page).not.toHaveURL(/category=fashion/)
+})
+
+test("the filter bar narrows the list by price, rating and stock", async ({ page }) => {
+	await page.goto("/produk")
+	const cards = page.locator("article")
+	await expect(cards.first()).toBeVisible()
+
+	await page.getByRole("button", { name: "Harga", exact: true }).click()
+	await page.getByRole("button", { name: /^Di bawah/ }).click()
+	await expect(page).toHaveURL(/maxPrice=100000/)
+	await expect(page.getByRole("button", { name: /^Di bawah/ })).toBeVisible()
+	await page.keyboard.press("Escape")
+
+	await page.getByRole("button", { name: "Rating", exact: true }).click()
+	await page.getByRole("radio", { name: "4 bintang ke atas" }).check()
+	await expect(page).toHaveURL(/minRating=4/)
+	await page.keyboard.press("Escape")
+
+	await page.getByRole("button", { name: "Stok tersedia" }).click()
+	await expect(page).toHaveURL(/inStock=true/)
+	await expect(page.getByRole("button", { name: "Stok tersedia" })).toHaveAttribute(
+		"aria-pressed",
+		"true",
+	)
+
+	await page.getByRole("button", { name: "Hapus filter" }).click()
+	await expect(page).not.toHaveURL(/maxPrice|minRating|inStock/)
 })
