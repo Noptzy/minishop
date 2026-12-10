@@ -6,6 +6,7 @@ import {
 	setSearchDraft,
 	setSearchTerm,
 } from "@web/components/store/search-store"
+import { useSyncSearchFromUrl } from "@web/components/store/use-sync-search-from-url"
 import { useDebouncedCallback } from "@web/components/ui/data-table/use-debounced-callback"
 import { SEARCH_DEBOUNCE_MS } from "@web/libs/constant"
 import {
@@ -21,9 +22,12 @@ const RESULT_LIMIT = 6
 
 export function useStoreSearch() {
 	const term = useSelector(searchStore, (state) => state.term)
+	const draft = useSelector(searchStore, (state) => state.draft)
+	useSyncSearchFromUrl()
 	const recent = useSelector(recentStore, (state) => state.items)
 	const categories = useQuery({ ...storeCategoriesQueryOptions(), throwOnError: false })
 	const isSearching = term.length >= MIN_TERM_LENGTH
+	const typed = draft.trim().length
 	const results = useQuery({
 		...storeProductListQueryOptions(
 			{ page: 1, q: term, category: ALL_CATEGORIES, sort: CATALOG_SORT.newest },
@@ -43,6 +47,8 @@ export function useStoreSearch() {
 			: [],
 		isLoading: isSearching && results.isFetching,
 		isSearching,
+		isTooShort: typed > 0 && typed < MIN_TERM_LENGTH,
+		draft,
 		onChange: (value: string) => {
 			setSearchDraft(value)
 			updateTerm(value)

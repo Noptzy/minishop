@@ -59,3 +59,27 @@ describe("toApiSort", () => {
 		expect(toApiSort(CATALOG_SORT.bestSelling)).toEqual({ sort: "sold", order: "desc" })
 	})
 })
+
+describe("catalogSearchSchema q", () => {
+	it("keeps a normal word and trims the spaces around it", () => {
+		expect(catalogSearchSchema.parse({ q: "  kaos polos " }).q).toBe("kaos polos")
+	})
+
+	it.each(["a", " a ", " ", "", "\n"])(
+		"drops %j because the server needs at least two letters and would answer with an error page",
+		(q) => {
+			expect(catalogSearchSchema.parse({ q }).q).toBe("")
+		},
+	)
+
+	it("keeps exactly two letters", () => {
+		expect(catalogSearchSchema.parse({ q: "ka" }).q).toBe("ka")
+	})
+
+	it("falls back to nothing for a missing, huge or wrongly typed value", () => {
+		expect(catalogSearchSchema.parse({}).q).toBe("")
+		expect(catalogSearchSchema.parse({ q: "x".repeat(101) }).q).toBe("")
+		expect(catalogSearchSchema.parse({ q: 5 }).q).toBe("")
+		expect(catalogSearchSchema.parse({ q: ["a", "b"] }).q).toBe("")
+	})
+})

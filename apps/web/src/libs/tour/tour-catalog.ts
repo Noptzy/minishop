@@ -79,6 +79,28 @@ export const TOURS: TTour[] = [
 		],
 	},
 	{
+		id: "edit-product",
+		route: "/products",
+		permission: PERMISSIONS.products.update,
+		title: () => m.tour_edit_title(),
+		description: () => m.tour_edit_description(),
+		keywords: () => m.tour_edit_keywords(),
+		steps: [
+			{
+				target: tourSelector(TOUR_TARGET.productFilters),
+				title: () => m.tour_edit_filters_title(),
+				description: () => m.tour_edit_filters_description(),
+				side: "bottom",
+			},
+			{
+				target: tourSelector(TOUR_TARGET.productList),
+				title: () => m.tour_edit_list_title(),
+				description: () => m.tour_edit_list_description(),
+				side: "top",
+			},
+		],
+	},
+	{
 		id: "orders",
 		route: "/orders",
 		permission: PERMISSIONS.orders.list,

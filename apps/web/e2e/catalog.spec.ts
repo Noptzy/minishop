@@ -55,7 +55,7 @@ test("the filter bar narrows the list by price, rating and stock", async ({ page
 	await page.keyboard.press("Escape")
 
 	await page.getByRole("button", { name: "Rating", exact: true }).click()
-	await page.getByRole("radio", { name: "4 bintang ke atas" }).check()
+	await page.getByText("4 bintang ke atas").click()
 	await expect(page).toHaveURL(/minRating=4/)
 	await page.keyboard.press("Escape")
 

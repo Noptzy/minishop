@@ -98,6 +98,15 @@ describe("FlowChart", () => {
 		expect(screen.queryByRole("tooltip")).not.toBeInTheDocument()
 	})
 
+	it("dims only the other ribbons while one is hovered, so the hovered one stands out", () => {
+		const { container } = render(<FlowChart {...props} />)
+		const classes = container.querySelector("svg")?.getAttribute("class") ?? ""
+
+		expect(classes).toContain("[&:has(path:hover)_path:not(:hover)]:opacity-25")
+		expect(classes).not.toMatch(/\[&:has\(path:hover\)_path\]/)
+		expect(classes).not.toContain("[&_path:hover]:opacity-100")
+	})
+
 	it("labels both columns and keeps a long product name whole for truncation", () => {
 		render(<FlowChart {...props} />)
 
