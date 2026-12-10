@@ -17,6 +17,7 @@ class DashboardProductResource extends JsonResource
             'categoryId' => (string) $this['categoryId'],
             'quantity' => (int) $this['quantity'],
             'revenue' => (int) $this['revenue'],
+            'imageUrl' => $this['imageUrl'] === null ? null : (string) $this['imageUrl'],
         ];
     }
 }
