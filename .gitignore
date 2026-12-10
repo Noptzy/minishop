@@ -9,3 +9,8 @@ apps/api/openapi.json
 !.env.example
 apps/*/.env
 apps/*/.env.*
+
+apps/web/e2e/.auth
+apps/web/e2e/.results
+apps/web/src/libs/paraglide/generated
+apps/web/.tanstack
