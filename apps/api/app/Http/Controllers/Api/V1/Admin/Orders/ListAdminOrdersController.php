@@ -14,6 +14,10 @@ final class ListAdminOrdersController
     #[Response(200, type: 'array{data: list<OrderResource>, meta: '.PageResponse::META_SHAPE.'}')]
     public function __invoke(ListOrdersRequest $request, ListOrders $listOrders): JsonResponse
     {
-        return PageResponse::make($listOrders->execute($request->listQuery()), OrderResource::class, $request);
+        return PageResponse::make(
+            $listOrders->execute($request->listQuery(), $request->validated('productId')),
+            OrderResource::class,
+            $request,
+        );
     }
 }

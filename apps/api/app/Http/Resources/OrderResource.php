@@ -21,6 +21,8 @@ class OrderResource extends JsonResource
             'total' => $this->total,
             'itemCount' => $this->whenCounted('items'),
             'items' => $this->whenLoaded('items', fn () => OrderItemResource::collection($this->items)),
+            'firstItemName' => $this->whenHas('first_item_name', fn (): ?string => $this->first_item_name),
+            'firstItemImageUrl' => $this->whenHas('first_item_image_url', fn (): ?string => $this->first_item_image_url),
             'createdAt' => $this->created_at?->toIso8601String(),
         ];
     }
