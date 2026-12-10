@@ -24,6 +24,17 @@ final readonly class DashboardPeriod
         return new self($label, $days, $from, $today->endOfDay(), $from->subDays($days));
     }
 
+    public function previous(): self
+    {
+        return new self(
+            $this->label,
+            $this->days,
+            $this->previousFrom,
+            $this->from->subDay()->endOfDay(),
+            $this->previousFrom->subDays($this->days),
+        );
+    }
+
     public function dates(): array
     {
         return array_map(

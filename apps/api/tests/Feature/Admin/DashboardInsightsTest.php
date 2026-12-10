@@ -13,18 +13,6 @@ final class DashboardInsightsTest extends TestCase
 {
     use Fixtures, RefreshDatabase, SalesFixtures;
 
-    protected function setUp(): void
-    {
-        parent::setUp();
-        $this->freezeAtNoonInJakarta();
-    }
-
-    protected function tearDown(): void
-    {
-        Carbon::setTestNow();
-        parent::tearDown();
-    }
-
     private function dashboard(string $range = '30d'): array
     {
         return $this->getJson("/api/v1/admin/dashboard?range={$range}", $this->adminHeaders())
