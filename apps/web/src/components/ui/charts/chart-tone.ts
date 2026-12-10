@@ -1,16 +1,22 @@
-export type TChartTone = "primary" | "muted" | "danger"
-export type TChartSegment = { id: string; value: number; tone: TChartTone }
+import type { TChartTip } from "@web/components/ui/charts/chart-tip"
+
+export type TChartTone = "primary" | "muted" | "success" | "warning" | "danger"
+export type TChartSegment = { id: string; value: number; tone: TChartTone; tip: TChartTip }
 
 const TONE_FILL: Record<TChartTone, string> = {
-	primary: "bg-accent-600",
-	muted: "bg-accent-300",
-	danger: "bg-text-error-primary",
+	primary: "bg-chart-6",
+	muted: "bg-chart-neutral",
+	success: "bg-chart-7",
+	warning: "bg-chart-8",
+	danger: "bg-(--color-chart-negative)",
 }
 
 const TONE_STROKE: Record<TChartTone, string> = {
-	primary: "stroke-accent-600",
-	muted: "stroke-accent-300",
-	danger: "stroke-text-error-primary",
+	primary: "stroke-chart-6",
+	muted: "stroke-chart-neutral",
+	success: "stroke-chart-7",
+	warning: "stroke-chart-8",
+	danger: "stroke-(--color-chart-negative)",
 }
 
 export function toneFill(tone: TChartTone): string {

@@ -1,4 +1,4 @@
-const STEP_FACTORS = [1, 2, 2.5, 5, 10]
+const STEP_FACTORS = [1, 1.5, 2, 2.5, 5, 10]
 const PERCENT_TOTAL = 100
 const DELTA_DECIMALS = 10
 

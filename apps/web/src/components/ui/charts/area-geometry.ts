@@ -9,6 +9,7 @@ export type TAreaGeometry = {
 	points: TAreaPoint[]
 	linePath: string
 	areaPath: string
+	comparePath: string
 	ticks: TAreaTick[]
 }
 
@@ -95,12 +96,23 @@ function buildLine(points: TAreaPoint[], size: TChartSize): string {
 	return `M${first.x} ${first.y} ${segments.join(" ")}`
 }
 
-export function buildAreaGeometry(values: number[], size: TChartSize): TAreaGeometry {
-	const finite = values.map((value) => (Number.isFinite(value) ? value : 0))
-	const scale = niceScale(Math.max(0, ...finite), TICK_STEPS)
+function toFinite(values: number[]): number[] {
+	return values.map((value) => (Number.isFinite(value) ? value : 0))
+}
+
+export function buildAreaGeometry(
+	values: number[],
+	size: TChartSize,
+	compare: number[] = [],
+): TAreaGeometry {
+	const finite = toFinite(values)
+	const finiteCompare = toFinite(compare)
+	const scale = niceScale(Math.max(0, ...finite, ...finiteCompare), TICK_STEPS)
 	const ceiling = scale.ceiling
 	const points = buildPoints(finite, size, ceiling)
 	const linePath = buildLine(points, size)
+	const comparePath =
+		finiteCompare.length === 0 ? "" : buildLine(buildPoints(finiteCompare, size, ceiling), size)
 	const last = points.at(-1)
 	const first = points[0]
 	const baseline = `L${points.length === 1 ? size.width : last?.x} ${size.height} L${points.length === 1 ? 0 : first?.x} ${size.height} Z`
@@ -110,6 +122,7 @@ export function buildAreaGeometry(values: number[], size: TChartSize): TAreaGeom
 		points,
 		linePath,
 		areaPath: linePath === "" ? "" : `${linePath} ${baseline}`,
+		comparePath,
 		ticks: buildTicks(scale, size.height),
 	}
 }
