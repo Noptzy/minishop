@@ -14,6 +14,15 @@ final class ListProductsRequest extends ListRequest
         return ['createdAt' => 'created_at', 'name' => 'name', 'price' => 'price', 'sold' => 'sold_count'];
     }
 
+    protected function prepareForValidation(): void
+    {
+        $inStock = $this->query('inStock');
+
+        if (is_string($inStock) && in_array(strtolower($inStock), ['true', 'false'], true)) {
+            $this->query->set('inStock', strtolower($inStock) === 'true' ? '1' : '0');
+        }
+    }
+
     protected function filterRules(): array
     {
         return [
