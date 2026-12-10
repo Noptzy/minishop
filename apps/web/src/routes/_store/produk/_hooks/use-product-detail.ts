@@ -3,13 +3,14 @@ import { getRouteApi, useRouter } from "@tanstack/react-router"
 import { useSelector } from "@tanstack/react-store"
 import { useAddToCart } from "@web/components/store"
 import { CART_LIMITS } from "@web/libs/cart"
-import { STOCK_STATE, storeProductQueryOptions } from "@web/libs/storefront"
+import { pushRecent, STOCK_STATE, storeProductQueryOptions } from "@web/libs/storefront"
 import { toProductDetail } from "@web/routes/_store/produk/_hooks/to-product-detail"
 import {
 	detailStore,
 	selectDetailQuantity,
 	setDetailQuantity,
 } from "@web/routes/_store/produk/_stores"
+import { useEffect } from "react"
 
 const detailRoute = getRouteApi("/_store/produk/$productId")
 
@@ -23,6 +24,15 @@ export function useProductDetail() {
 	})
 	const quantity = useSelector(detailStore, (state) => selectDetailQuantity(state, productId))
 	const detail = product.data
+
+	useEffect(() => {
+		pushRecent({
+			id: detail.id,
+			name: detail.name,
+			priceLabel: detail.priceLabel,
+			imageUrl: detail.images[0],
+		})
+	}, [detail.id, detail.name, detail.priceLabel, detail.images])
 	const maxQuantity = Math.min(detail.stock, CART_LIMITS.maxQuantity)
 	const addable = { id: detail.id, name: detail.name, stock: detail.stock }
 
