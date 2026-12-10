@@ -1,0 +1,93 @@
+.driver-popover.minishop-tour {
+	max-width: 22rem;
+	padding: 1.25rem;
+	border: 1px solid var(--color-border-button-default);
+	border-radius: 1.5rem;
+	background: var(--color-background-primary-default);
+	color: var(--color-text-primary);
+	box-shadow: var(--shadow-dropdown);
+	font-family: inherit;
+}
+
+.driver-popover.minishop-tour .driver-popover-title {
+	font-size: 1.125rem;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	color: var(--color-text-primary);
+}
+
+.driver-popover.minishop-tour .driver-popover-description {
+	margin-top: 0.5rem;
+	font-size: 0.9375rem;
+	line-height: 1.5;
+	color: var(--color-text-secondary);
+}
+
+.driver-popover.minishop-tour .driver-popover-progress-text {
+	font-size: 0.8125rem;
+	color: var(--color-text-secondary);
+}
+
+.driver-popover.minishop-tour .driver-popover-footer {
+	margin-top: 1rem;
+	align-items: center;
+}
+
+.driver-popover.minishop-tour .driver-popover-footer-btn {
+	padding: 0.5rem 1rem;
+	border: 1px solid var(--color-border-button-default);
+	border-radius: 9999px;
+	background: var(--color-background-primary-default);
+	color: var(--color-text-primary);
+	font-family: inherit;
+	font-size: 0.875rem;
+	font-weight: 500;
+	text-shadow: none;
+	transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.driver-popover.minishop-tour .driver-popover-footer-btn:hover {
+	background: var(--color-background-secondary-hover);
+}
+
+.driver-popover.minishop-tour .driver-popover-next-btn,
+.driver-popover.minishop-tour .driver-popover-done-btn {
+	border-color: var(--color-accent-600);
+	background: var(--color-accent-600);
+	color: var(--color-text-white);
+}
+
+.driver-popover.minishop-tour .driver-popover-next-btn:hover,
+.driver-popover.minishop-tour .driver-popover-done-btn:hover {
+	background: var(--color-accent-700);
+}
+
+.driver-popover.minishop-tour .driver-popover-close-btn {
+	color: var(--color-text-secondary);
+}
+
+.driver-popover.minishop-tour .driver-popover-close-btn:hover {
+	color: var(--color-text-primary);
+}
+
+.driver-popover.minishop-tour .driver-popover-arrow-side-top.driver-popover-arrow {
+	border-top-color: var(--color-background-primary-default);
+}
+
+.driver-popover.minishop-tour .driver-popover-arrow-side-bottom.driver-popover-arrow {
+	border-bottom-color: var(--color-background-primary-default);
+}
+
+.driver-popover.minishop-tour .driver-popover-arrow-side-left.driver-popover-arrow {
+	border-left-color: var(--color-background-primary-default);
+}
+
+.driver-popover.minishop-tour .driver-popover-arrow-side-right.driver-popover-arrow {
+	border-right-color: var(--color-background-primary-default);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.driver-popover.minishop-tour .driver-popover-footer-btn {
+		transition: none;
+	}
+}

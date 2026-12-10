@@ -1,0 +1,38 @@
+@keyframes dashboard-card-in {
+	from {
+		opacity: 0;
+		transform: scale(0.97);
+		filter: blur(2px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+		filter: none;
+	}
+}
+
+@keyframes dashboard-bar-grow {
+	from {
+		transform: scaleX(0);
+	}
+	to {
+		transform: scaleX(1);
+	}
+}
+
+.dashboard-card-in {
+	animation: dashboard-card-in 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+	animation-delay: calc(var(--stagger, 0) * 40ms);
+}
+
+.dashboard-bar-grow {
+	transform-origin: left;
+	animation: dashboard-bar-grow 400ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dashboard-card-in,
+	.dashboard-bar-grow {
+		animation: none;
+	}
+}
