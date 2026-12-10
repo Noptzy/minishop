@@ -14,6 +14,7 @@ class DashboardProductResource extends JsonResource
         return [
             'productId' => (string) $this['productId'],
             'name' => (string) $this['name'],
+            'categoryId' => (string) $this['categoryId'],
             'quantity' => (int) $this['quantity'],
             'revenue' => (int) $this['revenue'],
         ];

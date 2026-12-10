@@ -149,4 +149,17 @@ final class DashboardInsightsTest extends TestCase
         $this->assertSame([0, 0, 0, 0], array_column($this->dashboard()['funnel'], 'count'));
         $this->assertSame(0, Product::query()->count());
     }
+
+    public function test_top_products_carry_the_category_the_revenue_flows_from_even_after_the_product_is_deleted(): void
+    {
+        $fashion = $this->category('fashion');
+        $shirt = $this->product(['category_id' => $fashion->id, 'price' => 100000, 'stock' => 20]);
+        $this->orderOf([[$shirt, 2]], $this->daysAgo(1));
+        $shirt->delete();
+
+        $top = $this->dashboard()['topProducts'];
+
+        $this->assertCount(1, $top);
+        $this->assertSame($fashion->id, $top[0]['categoryId']);
+    }
 }
