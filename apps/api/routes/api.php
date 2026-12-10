@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\V1\Admin\Auth\LogoutController;
 use App\Http\Controllers\Api\V1\Admin\Auth\MeController;
 use App\Http\Controllers\Api\V1\Admin\Dashboard\ShowDashboardController;
 use App\Http\Controllers\Api\V1\Admin\Orders\ListAdminOrdersController;
+use App\Http\Controllers\Api\V1\Admin\ProductImages\StoreProductImageController;
 use App\Http\Controllers\Api\V1\Admin\Products\AdjustProductStockController;
 use App\Http\Controllers\Api\V1\Admin\Products\CreateProductController;
 use App\Http\Controllers\Api\V1\Admin\Products\DeleteProductController;
@@ -53,6 +54,10 @@ Route::prefix('v1')->middleware('throttle:api')->group(function (): void {
             Route::post('products/{product}/restore', RestoreProductController::class)->name('products.restore');
             Route::post('products/{product}/stock-adjustments', AdjustProductStockController::class)
                 ->name('products.stock-adjustments.store');
+
+            Route::post('product-images', StoreProductImageController::class)
+                ->middleware('throttle:uploads')
+                ->name('product-images.store');
 
             Route::get('orders', ListAdminOrdersController::class)->name('orders.index');
             Route::get('orders/{order}', ShowOrderController::class)->name('orders.show');

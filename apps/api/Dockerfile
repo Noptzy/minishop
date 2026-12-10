@@ -17,8 +17,9 @@ COPY --from=vendor /app/vendor ./vendor
 COPY . .
 COPY --chmod=0755 docker/entrypoint.sh /usr/local/bin/minishop-entrypoint
 RUN composer dump-autoload --no-dev --optimize --classmap-authoritative --no-interaction \
-    && mkdir -p storage/framework/cache/data storage/framework/views storage/logs bootstrap/cache \
-    && chown -R ${APP_USER}:${APP_USER} storage bootstrap/cache
+    && mkdir -p storage/framework/cache/data storage/framework/views storage/logs bootstrap/cache public/images/uploads \
+    && chown -R ${APP_USER}:${APP_USER} storage bootstrap/cache public/images/uploads \
+    && printf 'upload_max_filesize=6M\npost_max_size=7M\n' > "$PHP_INI_DIR/conf.d/zz-uploads.ini"
 ENV SERVER_NAME=:8000
 USER ${APP_USER}
 ENTRYPOINT ["minishop-entrypoint"]

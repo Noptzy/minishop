@@ -34,6 +34,10 @@ final class ApiGroups
             'description' => 'Create, edit, delete and restore products, and adjust stock. Edits must send the current version.',
             'routes' => ['admin.products.'],
         ],
+        'Admin: Product Images' => [
+            'description' => 'Upload a product photo (WebP, JPEG or PNG, up to 5 MB) and get back the URL to use in imageUrls.',
+            'routes' => ['admin.product-images.'],
+        ],
         'Admin: Orders' => [
             'description' => 'Browse and inspect the orders that buyers placed.',
             'routes' => ['admin.orders.'],

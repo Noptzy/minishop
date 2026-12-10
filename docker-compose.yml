@@ -51,6 +51,7 @@ services:
       API_DOCS_ENABLED: ${API_DOCS_ENABLED:-true}
     volumes:
       - appkey:/var/lib/minishop
+      - uploads:/app/public/images/uploads
 
   web:
     build:
@@ -92,3 +93,4 @@ services:
 volumes:
   pgdata:
   appkey:
+  uploads:

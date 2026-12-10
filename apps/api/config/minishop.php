@@ -13,6 +13,10 @@ return [
     'api_requests_per_minute' => 300,
     'report_timezone' => 'Asia/Jakarta',
     'reviews_per_minute' => 6,
+    'uploads_per_minute' => 30,
+    'body_limit_overrides' => [
+        'api/v1/admin/product-images' => 6291456,
+    ],
     'limits' => [
         'request_body_bytes' => 1048576,
         'list_offset_rows' => 10000,
@@ -26,5 +30,8 @@ return [
         'low_stock_threshold' => 5,
         'dashboard_top_products' => 5,
         'review_comment_max' => 1000,
+        'product_image_max_kilobytes' => 5120,
+        'product_image_min_pixels' => 200,
+        'product_image_max_pixels' => 4096,
     ],
 ];

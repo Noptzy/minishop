@@ -116,6 +116,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/product-images": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["admin.product-images.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/products": {
         parameters: {
             query?: never;
@@ -457,6 +473,13 @@ export interface components {
             createdAt: string | null;
             updatedAt: string | null;
         };
+        /** ProductImage */
+        ProductImage: {
+            url: string;
+            width: number;
+            height: number;
+            bytes: number;
+        };
         /** RatingBreakdown */
         RatingBreakdown: {
             stars: number;
@@ -471,6 +494,14 @@ export interface components {
             rating: number;
             comment: string | null;
             createdAt: string | null;
+        };
+        /** StoreProductImageRequest */
+        StoreProductImageRequest: {
+            /**
+             * Format: binary
+             * @description Maximum file size: 5120 kilobytes.
+             */
+            image: string;
         };
         /** UpdateProductRequest */
         UpdateProductRequest: {
@@ -782,6 +813,43 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    "admin.product-images.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["StoreProductImageRequest"];
+            };
+        };
+        responses: {
+            /** @description The stored image. Sending the same bytes again returns the same URL without storing a second copy. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ProductImage"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
             /** @description Too many requests */
             429: {
                 headers: {
