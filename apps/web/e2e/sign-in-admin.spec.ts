@@ -26,3 +26,17 @@ test("admin masuk dengan benar, melihat dasbor, lalu keluar", async ({ page }) =
 	await page.goto("/orders")
 	await expect(page).toHaveURL(/\/auth\/login/)
 })
+
+test("tombol Masuk di toko membuka halaman masuk tanpa menyebut admin", async ({ page }) => {
+	await page.goto("/")
+	await page.getByRole("banner").getByRole("link", { name: "Masuk", exact: true }).click()
+
+	await expect(page).toHaveURL(/\/auth\/login/)
+	await expect(page.getByRole("heading", { name: "Masuk ke MiniShop", level: 1 })).toBeVisible()
+	await expect(page.getByText("Kamu tetap bisa belanja tanpa masuk.")).toBeVisible()
+	await expect(page.getByText(/admin/i)).toHaveCount(0)
+	await expect(page.getByLabel("Email")).toHaveAttribute("placeholder", "Masukkan email")
+
+	await page.getByRole("link", { name: "Kembali ke toko" }).click()
+	await expect(page).toHaveURL(/\/$/)
+})
