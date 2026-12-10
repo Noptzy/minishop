@@ -1,7 +1,5 @@
-import { RiArrowDownLine, RiArrowRightLine, RiArrowUpLine } from "@remixicon/react"
-import { Chip } from "@web/components/ui/base/badges/chip"
+import { cx } from "@web/utils/cx"
 import type { ReactElement } from "react"
-import { match } from "ts-pattern"
 
 export type TDeltaDirection = "up" | "down" | "flat" | "new"
 
@@ -10,30 +8,22 @@ type TDeltaChipProps = {
 	label: string
 }
 
+const TONE: Record<TDeltaDirection, string> = {
+	up: "bg-status-lime-background text-status-lime-text",
+	down: "bg-status-rose-background text-status-rose-text",
+	flat: "bg-badge-neutral-background text-text-secondary",
+	new: "bg-badge-new-background text-badge-new-text",
+}
+
 export function DeltaChip(props: TDeltaChipProps): ReactElement {
-	return match(props.direction)
-		.with("up", () => (
-			<Chip color="lime" variant="caption" className="gap-0.5">
-				<RiArrowUpLine className="size-3.5" aria-hidden />
-				{props.label}
-			</Chip>
-		))
-		.with("down", () => (
-			<Chip color="rose" variant="caption" className="gap-0.5">
-				<RiArrowDownLine className="size-3.5" aria-hidden />
-				{props.label}
-			</Chip>
-		))
-		.with("flat", () => (
-			<Chip color="neutral" variant="caption" className="gap-0.5">
-				<RiArrowRightLine className="size-3.5" aria-hidden />
-				{props.label}
-			</Chip>
-		))
-		.with("new", () => (
-			<Chip color="blue" variant="caption">
-				{props.label}
-			</Chip>
-		))
-		.exhaustive()
+	return (
+		<span
+			className={cx(
+				"inline-flex shrink-0 items-center rounded-md px-1.5 py-0.5 text-caption-1-medium tabular-nums",
+				TONE[props.direction],
+			)}
+		>
+			{props.label}
+		</span>
+	)
 }

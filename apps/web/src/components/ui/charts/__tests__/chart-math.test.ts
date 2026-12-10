@@ -11,7 +11,8 @@ describe("niceScale", () => {
 		[2_400_000, 3, 1_000_000, 3_000_000],
 		[12_340_000, 3, 5_000_000, 15_000_000],
 		[85_000, 3, 50_000, 150_000],
-		[40, 3, 20, 60],
+		[40, 3, 15, 45],
+		[4_050_000, 3, 1_500_000, 4_500_000],
 		[9, 3, 5, 15],
 		[7.5, 3, 2.5, 7.5],
 		[100, 4, 25, 100],
@@ -36,7 +37,7 @@ describe("niceScale", () => {
 			expect(scale.ceiling).toBeGreaterThanOrEqual(value)
 			expect(scale.ceiling / scale.step).toBeCloseTo(3, 10)
 			expect(String(scale.step / 10 ** Math.floor(Math.log10(scale.step)))).toMatch(
-				/^(1|2|2\.5|5)$/,
+				/^(1|1\.5|2|2\.5|5)$/,
 			)
 		}
 	})
