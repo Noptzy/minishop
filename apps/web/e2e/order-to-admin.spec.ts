@@ -36,9 +36,18 @@ test("pembeli memesan lewat toko, lalu admin melihat pesanan dan stok yang berku
 	await page.getByRole("button", { name: "Pesan sekarang" }).click()
 
 	await expect(page.getByRole("heading", { name: "Pesananmu sudah kami terima" })).toBeVisible()
-	const code = ((await page.getByTestId("order-code").textContent()) ?? "").trim()
-	expect(code).toMatch(/^[0-9A-Z]{8}$/)
+	const number = ((await page.getByTestId("order-code").textContent()) ?? "").trim()
+	expect(number).toMatch(/^[0-9A-Z]{26}$/)
+	const code = number.slice(-8)
+	await expect(page.getByText("Belum ada pembayaran lewat situs ini")).toBeVisible()
 	await expect(page.getByRole("link", { name: "Keranjang, 0 barang" })).toBeVisible()
+
+	await page.getByRole("link", { name: "Cek pesanan" }).first().click()
+	await expect(page.getByRole("heading", { name: "Cek pesanan", level: 1 })).toBeVisible()
+	await page.getByLabel("Nomor pesanan").fill(number)
+	await page.getByRole("button", { name: "Lihat pesanan" }).click()
+	await expect(page.getByRole("heading", { name: "Pesananmu sudah kami terima" })).toBeVisible()
+	await expect(page.getByTestId("order-code")).toHaveText(number)
 
 	const after = await readProduct(request, product.id)
 	expect(after.stock).toBe(product.stock - 2)

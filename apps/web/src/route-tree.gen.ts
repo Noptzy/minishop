@@ -20,6 +20,7 @@ import { Route as AuthenticatedOrdersOrderIdRouteImport } from "./routes/_authen
 import { Route as AuthenticatedProductsIndexRouteImport } from "./routes/_authenticated/products/index"
 import { Route as AuthenticatedProductsProductIdRouteImport } from "./routes/_authenticated/products/$productId"
 import { Route as StoreKeranjangIndexRouteImport } from "./routes/_store/keranjang/index"
+import { Route as StorePesananIndexRouteImport } from "./routes/_store/pesanan/index"
 import { Route as StorePesananOrderIdRouteImport } from "./routes/_store/pesanan/$orderId"
 import { Route as StoreProdukIndexRouteImport } from "./routes/_store/produk/index"
 import { Route as StoreProdukProductIdRouteImport } from "./routes/_store/produk/$productId"
@@ -82,6 +83,11 @@ const StoreKeranjangIndexRoute = StoreKeranjangIndexRouteImport.update({
   path: "/keranjang/",
   getParentRoute: () => StoreRoute,
 } as any)
+const StorePesananIndexRoute = StorePesananIndexRouteImport.update({
+  id: "/pesanan/",
+  path: "/pesanan/",
+  getParentRoute: () => StoreRoute,
+} as any)
 const StorePesananOrderIdRoute = StorePesananOrderIdRouteImport.update({
   id: "/pesanan/$orderId",
   path: "/pesanan/$orderId",
@@ -114,6 +120,7 @@ export interface FileRoutesByFullPath {
   "/orders/": typeof AuthenticatedOrdersIndexRoute
   "/products/": typeof AuthenticatedProductsIndexRoute
   "/keranjang/": typeof StoreKeranjangIndexRoute
+  "/pesanan/": typeof StorePesananIndexRoute
   "/produk/": typeof StoreProdukIndexRoute
   "/auth/login/": typeof PublicAuthLoginIndexRoute
 }
@@ -128,6 +135,7 @@ export interface FileRoutesByTo {
   "/orders": typeof AuthenticatedOrdersIndexRoute
   "/products": typeof AuthenticatedProductsIndexRoute
   "/keranjang": typeof StoreKeranjangIndexRoute
+  "/pesanan": typeof StorePesananIndexRoute
   "/produk": typeof StoreProdukIndexRoute
   "/auth/login": typeof PublicAuthLoginIndexRoute
 }
@@ -146,6 +154,7 @@ export interface FileRoutesById {
   "/_authenticated/orders/": typeof AuthenticatedOrdersIndexRoute
   "/_authenticated/products/": typeof AuthenticatedProductsIndexRoute
   "/_store/keranjang/": typeof StoreKeranjangIndexRoute
+  "/_store/pesanan/": typeof StorePesananIndexRoute
   "/_store/produk/": typeof StoreProdukIndexRoute
   "/_public/auth/login/": typeof PublicAuthLoginIndexRoute
 }
@@ -162,6 +171,7 @@ export interface FileRouteTypes {
     | "/orders/"
     | "/products/"
     | "/keranjang/"
+    | "/pesanan/"
     | "/produk/"
     | "/auth/login/"
   fileRoutesByTo: FileRoutesByTo
@@ -176,6 +186,7 @@ export interface FileRouteTypes {
     | "/orders"
     | "/products"
     | "/keranjang"
+    | "/pesanan"
     | "/produk"
     | "/auth/login"
   id:
@@ -193,6 +204,7 @@ export interface FileRouteTypes {
     | "/_authenticated/orders/"
     | "/_authenticated/products/"
     | "/_store/keranjang/"
+    | "/_store/pesanan/"
     | "/_store/produk/"
     | "/_public/auth/login/"
   fileRoutesById: FileRoutesById
@@ -282,6 +294,13 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof StoreKeranjangIndexRouteImport
       parentRoute: typeof StoreRoute
     }
+    "/_store/pesanan/": {
+      id: "/_store/pesanan/"
+      path: "/pesanan"
+      fullPath: "/pesanan/"
+      preLoaderRoute: typeof StorePesananIndexRouteImport
+      parentRoute: typeof StoreRoute
+    }
     "/_store/pesanan/$orderId": {
       id: "/_store/pesanan/$orderId"
       path: "/pesanan/$orderId"
@@ -351,6 +370,7 @@ interface StoreRouteChildren {
   StorePesananOrderIdRoute: typeof StorePesananOrderIdRoute
   StoreProdukProductIdRoute: typeof StoreProdukProductIdRoute
   StoreKeranjangIndexRoute: typeof StoreKeranjangIndexRoute
+  StorePesananIndexRoute: typeof StorePesananIndexRoute
   StoreProdukIndexRoute: typeof StoreProdukIndexRoute
 }
 
@@ -359,6 +379,7 @@ const StoreRouteChildren: StoreRouteChildren = {
   StorePesananOrderIdRoute: StorePesananOrderIdRoute,
   StoreProdukProductIdRoute: StoreProdukProductIdRoute,
   StoreKeranjangIndexRoute: StoreKeranjangIndexRoute,
+  StorePesananIndexRoute: StorePesananIndexRoute,
   StoreProdukIndexRoute: StoreProdukIndexRoute,
 }
 

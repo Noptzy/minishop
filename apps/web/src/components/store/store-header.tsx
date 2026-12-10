@@ -1,4 +1,4 @@
-import { RiShoppingCartFill, RiUserLine } from "@remixicon/react"
+import { RiFileList3Line, RiShoppingCartFill, RiUserLine } from "@remixicon/react"
 import { Link } from "@tanstack/react-router"
 import { StoreSearch } from "@web/components/store/store-search"
 import { useStoreHeader } from "@web/components/store/use-store-header"
@@ -60,6 +60,13 @@ export function StoreHeader(): ReactElement {
 						>
 							{m.store_nav_products()}
 						</Link>
+						<Link
+							to="/pesanan"
+							className={NAV_CLASS}
+							activeProps={{ className: "text-text-primary" }}
+						>
+							{m.store_nav_lookup()}
+						</Link>
 					</nav>
 				</div>
 				<div className="hidden md:block">
@@ -67,6 +74,14 @@ export function StoreHeader(): ReactElement {
 				</div>
 				<div className="flex items-center justify-self-end gap-2">
 					<ThemeIconButton />
+					<Link
+						to="/pesanan"
+						aria-label={m.store_nav_lookup()}
+						className={cx(SIGN_IN_CLASS, "lg:hidden")}
+					>
+						<RiFileList3Line className="size-5 sm:hidden" aria-hidden />
+						<span className="hidden sm:inline">{m.store_nav_lookup()}</span>
+					</Link>
 					<Link to="/auth/login" aria-label={view.signInLabel} className={SIGN_IN_CLASS}>
 						<RiUserLine className="size-5 sm:hidden" aria-hidden />
 						<span className="hidden sm:inline">{view.signInLabel}</span>

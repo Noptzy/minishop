@@ -20,6 +20,7 @@ export {
 	toApiSort,
 } from "@web/libs/storefront/catalog-search"
 export { bannerFor, CATEGORY_BANNERS } from "@web/libs/storefront/category-banners"
+export { parseOrderNumber, toOrderNumber } from "@web/libs/storefront/order-number"
 export {
 	STOCK_STATE,
 	stockStateOf,
