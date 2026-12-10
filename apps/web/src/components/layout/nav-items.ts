@@ -1,4 +1,5 @@
-import { RiBox3Line, RiDashboardLine, RiHistoryLine, RiShoppingBag3Line } from "@remixicon/react"
+import { RiBox3Line, RiHistoryLine, RiLayoutGridLine, RiShoppingBag3Line } from "@remixicon/react"
+import { NAV_COUNTER, type TNavCounter } from "@web/components/layout/to-nav-counts"
 import { PERMISSIONS, type TPermission } from "@web/libs/auth"
 import { m } from "@web/libs/paraglide"
 import type { ComponentType } from "react"
@@ -20,6 +21,7 @@ export type TNavItem = {
 	label: () => string
 	icon: ComponentType<{ className?: string }>
 	permission: TPermission
+	counter?: TNavCounter
 }
 
 export const NAV_ITEMS: TNavItem[] = [
@@ -27,7 +29,7 @@ export const NAV_ITEMS: TNavItem[] = [
 		id: NAV_ID.dashboard,
 		to: "/dashboard",
 		label: () => m.nav_dashboard(),
-		icon: RiDashboardLine,
+		icon: RiLayoutGridLine,
 		permission: PERMISSIONS.dashboard.view,
 	},
 	{
@@ -36,6 +38,7 @@ export const NAV_ITEMS: TNavItem[] = [
 		label: () => m.nav_products(),
 		icon: RiBox3Line,
 		permission: PERMISSIONS.products.list,
+		counter: NAV_COUNTER.products,
 	},
 	{
 		id: NAV_ID.orders,
@@ -43,6 +46,7 @@ export const NAV_ITEMS: TNavItem[] = [
 		label: () => m.nav_orders(),
 		icon: RiShoppingBag3Line,
 		permission: PERMISSIONS.orders.list,
+		counter: NAV_COUNTER.orders,
 	},
 	{
 		id: NAV_ID.audit,

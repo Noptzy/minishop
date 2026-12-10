@@ -11,7 +11,7 @@ export function PageHeader(props: TPageHeaderProps): ReactElement {
 	return (
 		<header className="flex flex-wrap items-start justify-between gap-4">
 			<div className="flex min-w-0 flex-col gap-1">
-				<Typography as="h1" variant={TYPOGRAPHY_VARIANT.title}>
+				<Typography as="h1" variant={TYPOGRAPHY_VARIANT.title} className="tracking-tighter">
 					{props.title}
 				</Typography>
 				<Typography variant={TYPOGRAPHY_VARIANT.subTitle}>{props.description}</Typography>

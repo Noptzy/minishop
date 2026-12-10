@@ -1,4 +1,5 @@
 import { Outlet } from "@tanstack/react-router"
+import { AdminSearchDialog } from "@web/components/layout/admin-search-dialog"
 import { Sidebar } from "@web/components/layout/sidebar"
 import { Topbar } from "@web/components/layout/topbar"
 import { useSidebar } from "@web/components/layout/use-sidebar"
@@ -10,8 +11,8 @@ export function AppShell(): ReactElement {
 	const view = useSidebar()
 
 	return (
-		<div className="flex h-dvh bg-background-full">
-			<div className="hidden border-e border-separator-border lg:flex">
+		<div className="flex h-dvh overflow-hidden bg-background-full">
+			<div className="hidden shrink-0 py-3 ps-3 pe-3 lg:flex">
 				<Sidebar />
 			</div>
 			<Drawer
@@ -25,10 +26,11 @@ export function AppShell(): ReactElement {
 			</Drawer>
 			<div className="flex min-w-0 flex-1 flex-col">
 				<Topbar />
-				<main className="flex-1 overflow-y-auto p-4 sm:p-6">
+				<main className="relative flex-1 overflow-y-auto px-4 pb-12 lg:px-6">
 					<Outlet />
 				</main>
 			</div>
+			<AdminSearchDialog />
 		</div>
 	)
 }
