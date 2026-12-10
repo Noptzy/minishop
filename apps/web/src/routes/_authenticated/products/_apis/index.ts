@@ -1,3 +1,13 @@
+export {
+	nextPageOf,
+	productHistoryQueryOptions,
+	productOrdersQueryOptions,
+	productReviewsQueryOptions,
+} from "@web/routes/_authenticated/products/_apis/product-activity-queries"
+export {
+	adminProductQueryOptions,
+	productInsightsQueryOptions,
+} from "@web/routes/_authenticated/products/_apis/product-detail-queries"
 export { productKeys } from "@web/routes/_authenticated/products/_apis/product-keys"
 export {
 	useDeleteProduct,

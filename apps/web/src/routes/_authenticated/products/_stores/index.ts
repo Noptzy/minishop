@@ -27,3 +27,7 @@ export {
 	productReviewStore,
 	startProductReview,
 } from "@web/routes/_authenticated/products/_stores/product-review-store"
+export {
+	productSalesHoverStore,
+	setProductSalesHover,
+} from "@web/routes/_authenticated/products/_stores/product-sales-hover-store"
