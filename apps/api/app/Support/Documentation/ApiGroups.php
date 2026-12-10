@@ -14,6 +14,10 @@ final class ApiGroups
             'description' => 'Public product browsing: search, filter by category and see product details. No login needed.',
             'routes' => ['products.', 'categories.'],
         ],
+        'Reviews' => [
+            'description' => 'Customer ratings and comments. Anyone can read them. Posting a review needs an Idempotency-Key header so a retry never counts twice.',
+            'routes' => ['reviews.'],
+        ],
         'Orders' => [
             'description' => 'Public checkout and order lookup. Checkout needs an Idempotency-Key header so a retry never creates a second order.',
             'routes' => ['orders.'],

@@ -18,6 +18,8 @@ use App\Http\Controllers\Api\V1\Catalog\ListProductsController;
 use App\Http\Controllers\Api\V1\Catalog\ShowProductController;
 use App\Http\Controllers\Api\V1\Orders\PlaceOrderController;
 use App\Http\Controllers\Api\V1\Orders\ShowOrderController;
+use App\Http\Controllers\Api\V1\Reviews\CreateReviewController;
+use App\Http\Controllers\Api\V1\Reviews\ListReviewsController;
 use App\Http\Middleware\RequireIdempotencyKey;
 use Illuminate\Support\Facades\Route;
 
@@ -25,6 +27,10 @@ Route::prefix('v1')->middleware('throttle:api')->group(function (): void {
     Route::get('products', ListProductsController::class)->name('products.index');
     Route::get('products/{product}', ShowProductController::class)->name('products.show');
     Route::get('categories', ListCategoriesController::class)->name('categories.index');
+    Route::get('reviews', ListReviewsController::class)->name('reviews.index');
+    Route::post('products/{product}/reviews', CreateReviewController::class)
+        ->middleware(['throttle:reviews', RequireIdempotencyKey::class])
+        ->name('reviews.store');
     Route::post('orders', PlaceOrderController::class)->middleware(RequireIdempotencyKey::class)->name('orders.store');
     Route::get('orders/{order}', ShowOrderController::class)->name('orders.show');
 
