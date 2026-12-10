@@ -164,6 +164,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/products/{product}/insights": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admin.products.insights"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/products/{product}/restore": {
         parameters: {
             query?: never;
@@ -379,6 +395,7 @@ export interface components {
                 averageOrderValue: number;
             };
             daily: components["schemas"]["DashboardDay"][];
+            previousDaily: components["schemas"]["DashboardDay"][];
             topProducts: components["schemas"]["DashboardProduct"][];
             categories: components["schemas"]["DashboardCategory"][];
             inventory: {
@@ -423,6 +440,7 @@ export interface components {
             categoryId: string;
             quantity: number;
             revenue: number;
+            imageUrl: string | null;
         };
         /** DashboardRatings */
         DashboardRatings: {
@@ -441,6 +459,8 @@ export interface components {
             total: number;
             itemCount?: number;
             items?: components["schemas"]["OrderItem"][];
+            firstItemName?: string | null;
+            firstItemImageUrl?: string | null;
             createdAt: string;
         };
         /** OrderItem */
@@ -500,6 +520,32 @@ export interface components {
             width: number;
             height: number;
             bytes: number;
+        };
+        /** ProductInsightDay */
+        ProductInsightDay: {
+            date: string;
+            orders: number;
+            unitsSold: number;
+            revenue: number;
+        };
+        /** ProductInsights */
+        ProductInsights: {
+            productId: string;
+            range: string;
+            from: string;
+            to: string;
+            totals: {
+                orders: number;
+                unitsSold: number;
+                revenue: number;
+            };
+            previousTotals: {
+                orders: number;
+                unitsSold: number;
+                revenue: number;
+            };
+            daily: components["schemas"]["ProductInsightDay"][];
+            previousDaily: components["schemas"]["ProductInsightDay"][];
         };
         /** RatingBreakdown */
         RatingBreakdown: {
@@ -765,6 +811,7 @@ export interface operations {
                 range?: "1d" | "7d" | "30d" | "365d" | "all" | "custom";
                 from?: string | null;
                 to?: string | null;
+                productId?: string;
             };
             header?: never;
             path?: never;
@@ -1117,6 +1164,43 @@ export interface operations {
             };
         };
     };
+    "admin.products.insights": {
+        parameters: {
+            query?: {
+                range?: "7d" | "30d" | "90d";
+            };
+            header?: never;
+            path: {
+                product: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `ProductInsights` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ProductInsights"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     "admin.products.restore": {
         parameters: {
             query?: never;
@@ -1235,6 +1319,10 @@ export interface operations {
                 order?: "asc" | "desc";
                 q?: string | null;
                 category?: string;
+                minPrice?: number;
+                maxPrice?: number;
+                minRating?: number;
+                inStock?: boolean;
             };
             header?: never;
             path?: never;
