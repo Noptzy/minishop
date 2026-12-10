@@ -11,6 +11,7 @@ import { RangeSwitch } from "@web/routes/_authenticated/dashboard/_components/ra
 import { RecentChangesCard } from "@web/routes/_authenticated/dashboard/_components/recent-changes-card"
 import { RecentOrdersCard } from "@web/routes/_authenticated/dashboard/_components/recent-orders-card"
 import { RevenueChartCard } from "@web/routes/_authenticated/dashboard/_components/revenue-chart-card"
+import { RevenueFlowCard } from "@web/routes/_authenticated/dashboard/_components/revenue-flow-card"
 import { ReviewRatingsCard } from "@web/routes/_authenticated/dashboard/_components/review-ratings-card"
 import { StatCards } from "@web/routes/_authenticated/dashboard/_components/stat-cards"
 import { TopProductsCard } from "@web/routes/_authenticated/dashboard/_components/top-products-card"
@@ -49,6 +50,16 @@ export function DashboardPage(): ReactElement {
 					</SectionBoundary>
 				</div>
 				<div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-3">
+					<div className="xl:col-span-2">
+						<SectionBoundary>
+							<RevenueFlowCard />
+						</SectionBoundary>
+					</div>
+					<SectionBoundary>
+						<ReviewRatingsCard />
+					</SectionBoundary>
+				</div>
+				<div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-3">
 					<SectionBoundary>
 						<TopProductsCard />
 					</SectionBoundary>
@@ -60,12 +71,11 @@ export function DashboardPage(): ReactElement {
 					</SectionBoundary>
 				</div>
 				<div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-3">
-					<SectionBoundary>
-						<ReviewRatingsCard />
-					</SectionBoundary>
-					<SectionBoundary>
-						<RecentChangesCard />
-					</SectionBoundary>
+					<div className="xl:col-span-2">
+						<SectionBoundary>
+							<RecentChangesCard />
+						</SectionBoundary>
+					</div>
 					<QuickActionsCard />
 				</div>
 			</div>

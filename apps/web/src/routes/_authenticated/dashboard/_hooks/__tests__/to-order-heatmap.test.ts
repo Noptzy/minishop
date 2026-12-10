@@ -1,10 +1,10 @@
 import { m } from "@web/libs/paraglide"
+import { dashboardFixture } from "@web/routes/_authenticated/dashboard/_hooks/__tests__/fixtures"
 import {
 	slotLabel,
 	toOrderHeatmap,
 } from "@web/routes/_authenticated/dashboard/_hooks/to-order-heatmap"
 import { describe, expect, it } from "vitest"
-import { dashboardFixture } from "./fixtures"
 
 function withOrders(orders: Record<string, number>) {
 	const base = dashboardFixture()

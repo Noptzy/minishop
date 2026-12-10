@@ -478,5 +478,13 @@
 	"dashboard_ratings_average": "{average} dari 5",
 	"dashboard_ratings_empty": "Belum ada ulasan dari pembeli.",
 	"dashboard_ratings_column": "{stars} bintang: {count} ulasan",
-	"dashboard_ratings_label": "Jumlah ulasan untuk tiap bintang"
+	"dashboard_ratings_label": "Jumlah ulasan untuk tiap bintang",
+	"dashboard_flow_title": "Aliran pendapatan",
+	"dashboard_flow_description": "Dari kategori ke produk terlaris pada rentang ini",
+	"dashboard_flow_other": "Produk lain",
+	"dashboard_flow_empty": "Belum ada penjualan pada rentang ini, jadi alirannya belum terlihat.",
+	"dashboard_flow_label": "Aliran pendapatan dari kategori ke produk",
+	"dashboard_flow_link": "{from} ke {to}: {revenue}",
+	"dashboard_flow_node": "{label}: {revenue}",
+	"store_zoom_hint": "Arahkan kursor ke foto untuk memperbesar"
 }

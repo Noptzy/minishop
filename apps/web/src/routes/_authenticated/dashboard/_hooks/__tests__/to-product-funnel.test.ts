@@ -1,7 +1,7 @@
 import { m } from "@web/libs/paraglide"
+import { dashboardFixture } from "@web/routes/_authenticated/dashboard/_hooks/__tests__/fixtures"
 import { toProductFunnel } from "@web/routes/_authenticated/dashboard/_hooks/to-product-funnel"
 import { describe, expect, it } from "vitest"
-import { dashboardFixture } from "./fixtures"
 
 describe("toProductFunnel", () => {
 	it("names the four stages in plain Indonesian and keeps their order", () => {
