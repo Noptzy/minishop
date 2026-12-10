@@ -22,6 +22,22 @@ export function dashboardFixture(overrides: Partial<TDashboard> = {}): TDashboar
 			{ categoryId: "c3", name: "Olahraga", quantity: 1, revenue: 1 },
 		],
 		inventory: { activeProducts: 10, outOfStock: 1, lowStock: 2, healthy: 7, lowStockThreshold: 5 },
+		heatmap: Array.from({ length: 42 }, (_, index) => ({
+			weekday: Math.floor(index / 6) + 1,
+			slot: index % 6,
+			orders: 0,
+		})),
+		ratings: {
+			total: 0,
+			average: null,
+			distribution: [5, 4, 3, 2, 1].map((stars) => ({ stars, count: 0 })),
+		},
+		funnel: [
+			{ stage: "active", count: 10 },
+			{ stage: "available", count: 8 },
+			{ stage: "sold", count: 4 },
+			{ stage: "reviewed", count: 2 },
+		],
 		...overrides,
 	}
 }
