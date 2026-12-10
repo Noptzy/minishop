@@ -1,0 +1,27 @@
+import type { TDashboard } from "@web/routes/_authenticated/dashboard/_schema"
+
+export function dashboardFixture(overrides: Partial<TDashboard> = {}): TDashboard {
+	return {
+		range: "7d",
+		from: "2026-12-04T00:00:00+07:00",
+		to: "2026-12-10T23:59:59+07:00",
+		totals: { orders: 12, revenue: 3_600_000, itemsSold: 30, averageOrderValue: 300_000 },
+		previousTotals: { orders: 10, revenue: 3_000_000, itemsSold: 30, averageOrderValue: 300_000 },
+		daily: [
+			{ date: "2026-12-04", orders: 1, revenue: 300_000 },
+			{ date: "2026-12-05", orders: 0, revenue: 0 },
+			{ date: "2026-12-06", orders: 4, revenue: 1_200_000 },
+		],
+		topProducts: [
+			{ productId: "p1", name: "Kaos Katun Premium Polos", quantity: 14, revenue: 1_246_000 },
+			{ productId: "p2", name: "Power Bank 20.000 mAh", quantity: 3, revenue: 825_000 },
+		],
+		categories: [
+			{ categoryId: "c1", name: "Fashion", quantity: 14, revenue: 2_000_000 },
+			{ categoryId: "c2", name: "Elektronik", quantity: 3, revenue: 1_000_000 },
+			{ categoryId: "c3", name: "Olahraga", quantity: 1, revenue: 1 },
+		],
+		inventory: { activeProducts: 10, outOfStock: 1, lowStock: 2, healthy: 7, lowStockThreshold: 5 },
+		...overrides,
+	}
+}
