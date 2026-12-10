@@ -43,6 +43,9 @@ export function CheckoutForm(): ReactElement {
 					/>
 				)}
 			</view.form.AppField>
+			<Typography variant={TYPOGRAPHY_VARIANT.caption}>
+				{m.store_checkout_payment_note()}
+			</Typography>
 			<view.form.AppForm>
 				<view.form.SubmitButton
 					label={view.submitLabel}

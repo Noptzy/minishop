@@ -1,7 +1,8 @@
-import { RiCheckboxCircleFill, RiFileCopyLine } from "@remixicon/react"
+import { RiCheckboxCircleFill, RiFileCopyLine, RiLinkM } from "@remixicon/react"
 import { Link } from "@tanstack/react-router"
 import { Button, TYPOGRAPHY_VARIANT, Typography } from "@web/components/ui"
 import { m } from "@web/libs/paraglide"
+import { OrderNextSteps } from "@web/routes/_store/pesanan/_components/order-next-steps"
 import { useOrderConfirmation } from "@web/routes/_store/pesanan/_hooks/use-order-confirmation"
 import type { ReactElement } from "react"
 
@@ -16,27 +17,32 @@ export function OrderConfirmationPage(): ReactElement {
 					{m.store_order_title()}
 				</Typography>
 				<Typography variant={TYPOGRAPHY_VARIANT.subTitle}>{m.store_order_description()}</Typography>
-				<div className="flex flex-wrap items-center gap-3 rounded-2xl border border-border-button-default bg-background-primary-default px-5 py-4">
-					<div className="flex flex-col">
-						<Typography variant={TYPOGRAPHY_VARIANT.caption}>
-							{m.store_order_code_label()}
+				<div className="flex w-full flex-col gap-3 rounded-2xl border border-border-button-default bg-background-primary-default px-5 py-4">
+					<Typography variant={TYPOGRAPHY_VARIANT.caption}>{m.store_order_code_label()}</Typography>
+					<span data-testid="order-code" className="break-all">
+						<Typography
+							variant={TYPOGRAPHY_VARIANT.title}
+							className="font-mono text-xl tabular-nums"
+						>
+							{view.order.number}
 						</Typography>
-						<span data-testid="order-code">
-							<Typography variant={TYPOGRAPHY_VARIANT.title} className="tabular-nums">
-								{view.order.code}
-							</Typography>
-						</span>
+					</span>
+					<div className="flex flex-wrap gap-2">
+						<Button
+							variant="secondary"
+							size="small"
+							leadingIcon={RiFileCopyLine}
+							onClick={view.copyNumber}
+						>
+							{m.store_order_copy()}
+						</Button>
+						<Button variant="secondary" size="small" leadingIcon={RiLinkM} onClick={view.copyLink}>
+							{m.store_order_copy_link()}
+						</Button>
 					</div>
-					<Button
-						variant="secondary"
-						size="small"
-						leadingIcon={RiFileCopyLine}
-						onClick={view.copyCode}
-					>
-						{m.store_order_copy()}
-					</Button>
 				</div>
 			</div>
+			<OrderNextSteps steps={view.order.nextSteps} />
 			<section className="flex flex-col gap-4 rounded-3xl border border-border-button-default bg-background-primary-default p-6">
 				<Typography as="h2" variant={TYPOGRAPHY_VARIANT.section}>
 					{m.store_order_items()}
