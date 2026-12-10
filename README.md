@@ -98,7 +98,7 @@ Tes end-to-end Playwright berjalan di browser sungguhan terhadap web dan API yan
 E2E_BASE_URL=http://localhost:3000 E2E_ADMIN_EMAIL=... E2E_ADMIN_PASSWORD=... pnpm --filter @minishop/web e2e
 ```
 
-Bila Chrome sudah terpasang, tambahkan `E2E_CHANNEL=chrome` agar tidak perlu mengunduh browser. Tes memakai data yang ada (membuat pesanan dan ulasan), jadi jalankan terhadap lingkungan demo atau uji, bukan data sungguhan. Login admin dibatasi 5 kali per menit, jadi suite hanya login satu kali.
+Bila Chrome sudah terpasang, tambahkan `E2E_CHANNEL=chrome` agar tidak perlu mengunduh browser. Bila API tidak dilayani dari origin yang sama dengan web (stack compose menyajikan web dan API di port berbeda), isi `E2E_API_URL` dengan alamat API; bila web diakses lewat IP jaringan tanpa HTTPS, isi `E2E_SECURE_ORIGIN` dengan origin web itu agar Chrome menganggapnya aman (dibutuhkan `crypto.randomUUID` dan Web Worker). Tes memakai data yang ada (membuat pesanan dan ulasan), jadi jalankan terhadap lingkungan demo atau uji, bukan data sungguhan. Login admin dibatasi 5 kali per menit, jadi suite hanya login satu kali.
 
 ## Endpoint API
 
@@ -126,7 +126,7 @@ Prefix `/api/v1`. Sukses: `{ "data": ... }`, list: `{ "data": [...], "meta": {..
 | POST | `/admin/products/{id}/stock-adjustments` | admin | `delta` positif atau negatif, stok tidak bisa di bawah 0 |
 | GET | `/admin/orders` | admin | `range` (default `7d`), `q`, `sort` (`createdAt`/`total`) |
 | GET | `/admin/orders/{id}` | admin | Detail order termasuk alamat |
-| GET | `/admin/dashboard` | admin | Ringkasan penjualan (`range` 7d/30d/90d) dibanding periode sebelumnya, tren harian, produk terlaris, penjualan per kategori, dan kesehatan stok |
+| GET | `/admin/dashboard` | admin | Ringkasan penjualan (`range` 7d/30d/90d) dibanding periode sebelumnya, tren harian, produk terlaris, penjualan per kategori, kesehatan stok, peta panas pesanan (7 hari x 6 blok empat jam, zona Asia/Jakarta), corong produk (aktif, ada stok, terjual, diulas), dan sebaran bintang seluruh ulasan |
 | GET | `/admin/audit-logs` | admin | `entityType`, `entityId`, `range` (default `7d`) |
 
 Contoh daftar produk (`GET /api/v1/products?q=Kaos`):
