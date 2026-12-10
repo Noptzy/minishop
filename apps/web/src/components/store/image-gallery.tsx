@@ -1,4 +1,6 @@
 import { RiArrowLeftSLine, RiArrowRightSLine, RiImageLine } from "@remixicon/react"
+import { moveLens } from "@web/components/store/lens-handler"
+import { ZoomLens } from "@web/components/store/zoom-lens"
 import { Button } from "@web/components/ui"
 import { m } from "@web/libs/paraglide"
 import { cx } from "@web/utils/cx"
@@ -45,7 +47,10 @@ export function ImageGallery(props: TImageGalleryProps): ReactElement {
 
 	return (
 		<div className="flex flex-col gap-3">
-			<div className="group relative overflow-hidden rounded-2xl bg-background-secondary-default">
+			<div
+				onPointerMove={moveLens}
+				className="group/lens relative overflow-hidden rounded-2xl bg-background-secondary-default"
+			>
 				<div
 					ref={track}
 					onScroll={sync}
@@ -67,6 +72,7 @@ export function ImageGallery(props: TImageGalleryProps): ReactElement {
 						/>
 					))}
 				</div>
+				<ZoomLens src={props.images[index] ?? ""} />
 				{lastIndex > 0 && (
 					<>
 						<Button
@@ -95,6 +101,9 @@ export function ImageGallery(props: TImageGalleryProps): ReactElement {
 					</>
 				)}
 			</div>
+			<p className="hidden text-caption-1-regular text-text-tertiary [@media(hover:hover)]:block">
+				{m.store_zoom_hint()}
+			</p>
 			{lastIndex > 0 && (
 				<ul className="flex gap-2 overflow-x-auto" aria-label={m.store_gallery_thumbnails()}>
 					{props.images.map((src, position) => (
