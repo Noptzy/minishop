@@ -1,3 +1,4 @@
+import { NEUTRAL_TONE } from "@web/components/ui/charts"
 import { m } from "@web/libs/paraglide"
 import { dashboardFixture } from "@web/routes/_authenticated/dashboard/_hooks/__tests__/fixtures"
 import {
@@ -7,6 +8,8 @@ import {
 } from "@web/routes/_authenticated/dashboard/_hooks/to-revenue-flow"
 import { formatRupiah } from "@web/utils"
 import { describe, expect, it } from "vitest"
+
+const linkIds = (flow: ReturnType<typeof toRevenueFlow>) => flow.view.links.map((link) => link.id)
 
 describe("truncateLabel", () => {
 	it("keeps a short label and cuts a long one with an ellipsis", () => {
@@ -18,71 +21,104 @@ describe("truncateLabel", () => {
 
 describe("toRevenueFlow", () => {
 	it("sends each category into its own top products and the rest into other products", () => {
-		const view = toRevenueFlow(dashboardFixture())
-		const links = view.layout.links.map((link) => [link.sourceId, link.targetId, link.value])
+		const flow = toRevenueFlow(dashboardFixture())
 
-		expect(links).toContainEqual(["c1", "p1", 1_246_000])
-		expect(links).toContainEqual(["c1", OTHER_PRODUCTS_ID, 2_000_000 - 1_246_000])
-		expect(links).toContainEqual(["c2", "p2", 825_000])
-		expect(links).toContainEqual(["c2", OTHER_PRODUCTS_ID, 1_000_000 - 825_000])
+		expect(linkIds(flow)).toEqual([
+			"c1-p1",
+			`c1-${OTHER_PRODUCTS_ID}`,
+			"c2-p2",
+			`c2-${OTHER_PRODUCTS_ID}`,
+			`c3-${OTHER_PRODUCTS_ID}`,
+		])
 	})
 
-	it("leaves out a category that has no top product", () => {
-		const view = toRevenueFlow(dashboardFixture())
+	it("keeps a category without a best seller as a source that flows into other products", () => {
+		const flow = toRevenueFlow(dashboardFixture())
 
-		expect(view.layout.sources.map((node) => node.id)).toEqual(["c1", "c2"])
+		expect(flow.view.sources.map((node) => node.id)).toEqual(["c1", "c2", "c3"])
+		expect(flow.view.groups[2]?.items.map((item) => item.label)).toEqual([m.dashboard_flow_other()])
+	})
+
+	it("orders products under their category so ribbons never cross and other products last", () => {
+		const flow = toRevenueFlow(dashboardFixture())
+
+		expect(flow.view.targets.map((node) => node.id)).toEqual(["p1", "p2", OTHER_PRODUCTS_ID])
+	})
+
+	it("colors every ribbon and node by its category and other products in neutral", () => {
+		const flow = toRevenueFlow(dashboardFixture())
+
+		expect(flow.view.sources.map((node) => node.tone)).toEqual([0, 1, 2])
+		expect(flow.view.links.map((link) => link.tone)).toEqual([0, 0, 1, 1, 2])
+		expect(flow.view.targets.map((node) => node.tone)).toEqual([0, 1, NEUTRAL_TONE])
+	})
+
+	it("states the best sellers total and their count in the headline", () => {
+		const flow = toRevenueFlow(dashboardFixture())
+
+		expect(flow.headline.replace(/\s/g, " ")).toBe("Rp 2,1 jt")
+		expect(flow.suffix).toBe("dari 2 produk terlaris")
+	})
+
+	it("puts the full name, rupiah and share in each tooltip", () => {
+		const flow = toRevenueFlow(dashboardFixture())
+		const first = flow.view.links[0]
+
+		expect(first?.tip.title).toBe(
+			m.dashboard_flow_link({ from: "Fashion", to: "Kaos Katun Premium Polos" }),
+		)
+		expect(first?.tip.value).toBe(`${formatRupiah(1_246_000)} (42%)`)
+		expect(flow.view.targets[0]?.tip).toEqual({
+			title: "Kaos Katun Premium Polos",
+			value: formatRupiah(1_246_000),
+		})
 	})
 
 	it("is empty when nothing was sold", () => {
-		const view = toRevenueFlow(dashboardFixture({ categories: [], topProducts: [] }))
+		const flow = toRevenueFlow(dashboardFixture({ categories: [], topProducts: [] }))
 
-		expect(view.isEmpty).toBe(true)
+		expect(flow.isEmpty).toBe(true)
+		expect(flow.view.groups).toEqual([])
 	})
 
 	it("never produces a negative flow when top products add up to more than the category", () => {
-		const view = toRevenueFlow(
+		const flow = toRevenueFlow(
 			dashboardFixture({
 				categories: [{ categoryId: "c1", name: "Fashion", quantity: 1, revenue: 100 }],
 				topProducts: [
-					{ productId: "p1", name: "Kaos", categoryId: "c1", quantity: 1, revenue: 500 },
-				],
-			}),
-		)
-
-		expect(view.layout.links.every((link) => link.value > 0)).toBe(true)
-		expect(view.layout.links).toHaveLength(1)
-	})
-
-	it("names a flow in plain words with full names and rupiah", () => {
-		const view = toRevenueFlow(dashboardFixture())
-
-		expect(view.linkTitle("c1", "p1", 1_246_000)).toBe(
-			m.dashboard_flow_link({
-				from: "Fashion",
-				to: "Kaos Katun Premium Polos",
-				revenue: formatRupiah(1_246_000),
-			}),
-		)
-		expect(view.linkTitle("c1", OTHER_PRODUCTS_ID, 5)).toContain(m.dashboard_flow_other())
-	})
-
-	it("shortens long product names on the chart but not in the tooltip", () => {
-		const view = toRevenueFlow(
-			dashboardFixture({
-				categories: [{ categoryId: "c1", name: "Fashion", quantity: 1, revenue: 900 }],
-				topProducts: [
 					{
 						productId: "p1",
-						name: "Nama produk yang sangat panjang sekali",
+						name: "Kaos",
 						categoryId: "c1",
 						quantity: 1,
-						revenue: 900,
+						revenue: 500,
+						imageUrl: null,
 					},
 				],
 			}),
 		)
 
-		expect(view.layout.targets[0]?.label.endsWith("…")).toBe(true)
-		expect(view.linkTitle("c1", "p1", 900)).toContain("Nama produk yang sangat panjang sekali")
+		expect(linkIds(flow)).toEqual(["c1-p1"])
+	})
+
+	it("shortens a long category name on the chart but keeps it whole in the tooltip", () => {
+		const name = "Kategori dengan nama yang sangat panjang"
+		const flow = toRevenueFlow(
+			dashboardFixture({
+				categories: [{ categoryId: "c1", name, quantity: 1, revenue: 900 }],
+				topProducts: [],
+			}),
+		)
+
+		expect(flow.view.sources[0]?.label.endsWith("…")).toBe(true)
+		expect(flow.view.sources[0]?.tip.title).toBe(name)
+	})
+
+	it("fills each mobile group bar by the product share of its category", () => {
+		const flow = toRevenueFlow(dashboardFixture())
+
+		expect(flow.view.groups[0]?.items.map((item) => Math.round(item.widthPercent))).toEqual([
+			62, 38,
+		])
 	})
 })

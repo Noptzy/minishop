@@ -12,6 +12,11 @@ export function dashboardFixture(overrides: Partial<TDashboard> = {}): TDashboar
 			{ date: "2026-12-05", orders: 0, revenue: 0 },
 			{ date: "2026-12-06", orders: 4, revenue: 1_200_000 },
 		],
+		previousDaily: [
+			{ date: "2026-11-27", orders: 2, revenue: 600_000 },
+			{ date: "2026-11-28", orders: 1, revenue: 0 },
+			{ date: "2026-11-29", orders: 3, revenue: 900_000 },
+		],
 		topProducts: [
 			{
 				productId: "p1",
@@ -19,6 +24,7 @@ export function dashboardFixture(overrides: Partial<TDashboard> = {}): TDashboar
 				categoryId: "c1",
 				quantity: 14,
 				revenue: 1_246_000,
+				imageUrl: "https://cdn.example.com/kaos-1.webp",
 			},
 			{
 				productId: "p2",
@@ -26,6 +32,7 @@ export function dashboardFixture(overrides: Partial<TDashboard> = {}): TDashboar
 				categoryId: "c2",
 				quantity: 3,
 				revenue: 825_000,
+				imageUrl: null,
 			},
 		],
 		categories: [

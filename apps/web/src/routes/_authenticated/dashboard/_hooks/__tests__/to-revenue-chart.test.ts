@@ -47,8 +47,35 @@ describe("toRevenueChart", () => {
 		])
 	})
 
-	it("states the total for the period", () => {
-		expect(toRevenueChart(dashboardFixture(), 30).totalLabel).toContain("30 hari")
+	it("leads with the period total against the period before", () => {
+		const chart = toRevenueChart(dashboardFixture(), 30)
+
+		expect(chart.total.label).toBe("Pendapatan harian")
+		expect(chart.total.value.replace(/\s/g, " ")).toBe("Rp 3.600.000")
+		expect(chart.total.deltaDirection).toBe("up")
+		expect(chart.total.deltaLabel).toBe("+20%")
+		expect(chart.total.compare).toContain("30 hari sebelumnya")
+	})
+
+	it("gives every day its own headline compared with the same day before", () => {
+		const chart = toRevenueChart(dashboardFixture(), 7)
+
+		expect(chart.days).toHaveLength(3)
+		expect(chart.days[0]?.deltaLabel).toBe("-50%")
+		expect(chart.days[1]?.deltaDirection).toBe("flat")
+		expect(chart.days[2]?.deltaLabel).toBe("+33,3%")
+		expect(chart.days[2]?.compare).toContain("hari yang sama")
+	})
+
+	it("draws the period before as a dashed comparison line", () => {
+		expect(toRevenueChart(dashboardFixture(), 7).view.comparePath).toMatch(/^M0 /)
+	})
+
+	it("treats a missing earlier day as zero and calls a jump from zero new", () => {
+		const chart = toRevenueChart(dashboardFixture({ previousDaily: [] }), 7)
+
+		expect(chart.days[0]?.deltaDirection).toBe("new")
+		expect(chart.view.comparePath).toMatch(/^M0 /)
 	})
 
 	it("flags a shop without orders as empty", () => {

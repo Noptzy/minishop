@@ -34,6 +34,15 @@ function stockDetail(after: TSnapshot): string {
 	return m.audit_detail_stock({ delta: `${sign}${delta}`, stock: Number(after.stock ?? 0) })
 }
 
+export function auditChangedFields(log: TAuditLog): string[] {
+	return changedFieldLabels(asSnapshot(log.before), asSnapshot(log.after))
+}
+
+export function auditStockDelta(log: TAuditLog): number {
+	const delta = Number(asSnapshot(log.after).delta ?? 0)
+	return Number.isFinite(delta) ? delta : 0
+}
+
 export function auditDetail(log: TAuditLog): string {
 	const before = asSnapshot(log.before)
 	const after = asSnapshot(log.after)

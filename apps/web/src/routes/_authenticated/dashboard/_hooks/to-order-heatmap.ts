@@ -19,7 +19,23 @@ export type TOrderHeatmap = {
 	rows: THeatmapRow[]
 	columns: THeatmapColumn[]
 	peakLabel: string | null
+	headline: string | null
+	peakSlotLabel: string | null
+	peakCaption: string | null
 	isEmpty: boolean
+}
+
+const DAYPARTS = [
+	() => m.dashboard_daypart_0(),
+	() => m.dashboard_daypart_1(),
+	() => m.dashboard_daypart_2(),
+	() => m.dashboard_daypart_3(),
+	() => m.dashboard_daypart_4(),
+	() => m.dashboard_daypart_5(),
+] as const
+
+export function daypartLabel(slot: number): string {
+	return DAYPARTS[slot]?.() ?? ""
 }
 
 const HOUR_DIGITS = 2
@@ -60,6 +76,13 @@ export function toOrderHeatmap(dashboard: TDashboard): TOrderHeatmap {
 							slot: slotLabel(slot),
 							count: formatNumber(orders),
 						}),
+						tip: {
+							title: m.dashboard_heatmap_tip_title({
+								day: formatWeekday(weekday, "long"),
+								slot: slotLabel(slot),
+							}),
+							value: m.dashboard_orders_count({ count: formatNumber(orders) }),
+						},
 					}
 				}),
 			}
@@ -72,6 +95,16 @@ export function toOrderHeatmap(dashboard: TDashboard): TOrderHeatmap {
 						slot: slotLabel(peak.slot),
 						count: formatNumber(peak.orders),
 					}),
+		headline:
+			peak === null
+				? null
+				: m.dashboard_heatmap_headline({
+						day: formatWeekday(peak.weekday, "long"),
+						part: daypartLabel(peak.slot),
+					}),
+		peakSlotLabel: peak === null ? null : slotLabel(peak.slot),
+		peakCaption:
+			peak === null ? null : m.dashboard_heatmap_caption({ count: formatNumber(peak.orders) }),
 		isEmpty: highest === 0,
 	}
 }

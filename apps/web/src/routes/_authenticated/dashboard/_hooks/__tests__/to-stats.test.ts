@@ -31,7 +31,15 @@ describe("toStats", () => {
 		const stats = toStats(dashboardFixture(), 7)
 
 		expect(stats.map((stat) => stat.id)).toEqual(["revenue", "orders", "average", "items"])
-		expect(stats.every((stat) => stat.caption === "dibanding 7 hari sebelumnya")).toBe(true)
+		expect(stats.every((stat) => stat.caption === "vs 7 hari sebelumnya")).toBe(true)
+	})
+
+	it("gives every stat its own tile color, plain-words hint and hint label", () => {
+		const stats = toStats(dashboardFixture(), 7)
+
+		expect(stats.map((stat) => stat.tone)).toEqual(["emerald", "blue", "purple", "orange"])
+		expect(stats.every((stat) => stat.hint.length > 20)).toBe(true)
+		expect(stats[0]?.hintLabel).toBe("Tentang Pendapatan")
 	})
 
 	it("formats money in rupiah and counts with grouping", () => {

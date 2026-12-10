@@ -12,8 +12,13 @@ describe("toCategoryShare", () => {
 		expect(percents[0]).toBeGreaterThan(percents[1] ?? 0)
 	})
 
-	it("keeps colours stable by order", () => {
-		expect(toCategoryShare(dashboardFixture()).rows.map((row) => row.colorIndex)).toEqual([0, 1, 2])
+	it("keeps colours stable by order and names the biggest category", () => {
+		const share = toCategoryShare(dashboardFixture())
+
+		expect(share.rows.map((row) => row.tone)).toEqual([0, 1, 2])
+		expect(share.topName).toBe("Fashion")
+		expect(share.tips[0]?.title).toBe("Fashion")
+		expect(share.tips[0]?.value).toContain("(67%)")
 	})
 
 	it("reports empty when nothing sold", () => {
@@ -31,6 +36,7 @@ describe("toCategoryShare", () => {
 		)
 
 		expect(share.rows[0]?.percentLabel).toBe("0%")
+		expect(share.isEmpty).toBe(true)
 	})
 
 	it("keeps very long category names intact for truncation in the UI", () => {
