@@ -102,6 +102,48 @@ export function formatCompact(value: number): string {
 	return compactFormat.format(value)
 }
 
+const fullDateFormat = new Intl.DateTimeFormat(LOCALE, {
+	weekday: "long",
+	day: "numeric",
+	month: "long",
+	year: "numeric",
+	timeZone: TIME_ZONE,
+})
+
+const timeFormat = new Intl.DateTimeFormat(LOCALE, {
+	hour: "2-digit",
+	minute: "2-digit",
+	hourCycle: "h23",
+	timeZone: TIME_ZONE,
+})
+
+const monthFormat = new Intl.DateTimeFormat(LOCALE, { month: "short", timeZone: TIME_ZONE })
+
+const calendarDayFormat = new Intl.DateTimeFormat("en-CA", {
+	year: "numeric",
+	month: "2-digit",
+	day: "2-digit",
+	timeZone: TIME_ZONE,
+})
+
+export function formatFullDate(date: Date): string {
+	return Number.isNaN(date.getTime()) ? "" : fullDateFormat.format(date)
+}
+
+export function formatTime(isoDate: string | null | undefined): string {
+	if (!isoDate) return ""
+	const date = new Date(isoDate)
+	return Number.isNaN(date.getTime()) ? "" : timeFormat.format(date)
+}
+
+export function formatMonth(calendarDay: string): string {
+	return monthFormat.format(new Date(`${calendarDay}${CALENDAR_DAY_NOON}`))
+}
+
+export function calendarDayOf(date: Date): string {
+	return Number.isNaN(date.getTime()) ? "" : calendarDayFormat.format(date)
+}
+
 const REFERENCE_MONDAY_UTC = Date.UTC(2026, 11, 7)
 const MS_PER_DAY = 24 * 60 * 60 * 1000
 
