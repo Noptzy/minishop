@@ -1,33 +1,46 @@
 import { type TChartSegment, toneStroke } from "@web/components/ui/charts/chart-tone"
+import { ChartTooltip } from "@web/components/ui/charts/chart-tooltip"
 import { buildRings } from "@web/components/ui/charts/ring-geometry"
+import { useChartTooltip } from "@web/components/ui/charts/use-chart-tooltip"
+import { cx } from "@web/utils/cx"
 import type { ReactElement, ReactNode } from "react"
 
 type TRingChartProps = {
 	segments: TChartSegment[]
 	label: string
 	children?: ReactNode
+	className?: string
 }
 
-const SIZE = 144
-const STROKE = 12
-const GAP = 6
+const SIZE = 120
+const STROKE = 11
+const GAP = 5
 const CENTER = SIZE / 2
 
 export function RingChart(props: TRingChartProps): ReactElement {
 	const rings = buildRings(props.segments, { size: SIZE, stroke: STROKE, gap: GAP })
+	const tooltip = useChartTooltip()
 
 	return (
-		<div className="relative mx-auto size-36" role="img" aria-label={props.label}>
+		<div
+			className={cx("relative size-36 shrink-0", props.className)}
+			role="img"
+			aria-label={props.label}
+		>
 			<svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="size-full -rotate-90" aria-hidden>
-				{rings.map((ring) => (
-					<g key={ring.id}>
+				{rings.map((ring, index) => (
+					<g
+						key={ring.id}
+						className="cursor-pointer"
+						{...(props.segments[index] ? tooltip.bind(props.segments[index].tip) : {})}
+					>
 						<circle
 							cx={CENTER}
 							cy={CENTER}
 							r={ring.radius}
 							fill="none"
 							strokeWidth={STROKE}
-							className="stroke-background-tertiary-default"
+							className="stroke-chart-track"
 						/>
 						{ring.dash > 0 && (
 							<circle
@@ -44,9 +57,12 @@ export function RingChart(props: TRingChartProps): ReactElement {
 					</g>
 				))}
 			</svg>
-			<div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-				{props.children}
-			</div>
+			{props.children && (
+				<div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
+					{props.children}
+				</div>
+			)}
+			<ChartTooltip placed={tooltip.placed} />
 		</div>
 	)
 }

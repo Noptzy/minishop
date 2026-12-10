@@ -1,102 +1,148 @@
-import type { TFlowLayout } from "@web/components/ui/charts/flow-geometry"
+import { categoryBand, categoryFill, categoryTint } from "@web/components/ui/charts/chart-palette"
+import type { TChartTip } from "@web/components/ui/charts/chart-tip"
+import { ChartTooltip } from "@web/components/ui/charts/chart-tooltip"
+import { useChartTooltip } from "@web/components/ui/charts/use-chart-tooltip"
 import { cx } from "@web/utils/cx"
 import type { ReactElement } from "react"
 
-export const FLOW_SIZE = { width: 480, height: 240, nodeWidth: 10, gap: 10 } as const
+export const FLOW_SIZE = { width: 100, height: 100, nodeWidth: 0, gap: 3.2 } as const
+
+export type TFlowNodeView = {
+	id: string
+	label: string
+	caption: string
+	top: number
+	height: number
+	tone: number
+	tip: TChartTip
+}
+
+export type TFlowLinkView = { id: string; path: string; tone: number; tip: TChartTip }
+
+export type TFlowGroupView = {
+	id: string
+	label: string
+	amountLabel: string
+	tone: number
+	items: { id: string; label: string; amountLabel: string; widthPercent: number }[]
+}
+
+export type TFlowView = {
+	sources: TFlowNodeView[]
+	targets: TFlowNodeView[]
+	links: TFlowLinkView[]
+	groups: TFlowGroupView[]
+}
 
 type TFlowChartProps = {
-	layout: TFlowLayout
+	view: TFlowView
 	label: string
-	linkTitle: (sourceId: string, targetId: string, value: number) => string
-	nodeTitle: (label: string, value: number) => string
+	sourceHeading: string
+	targetHeading: string
 }
-
-const SOURCE_FILL = [
-	"fill-accent-600",
-	"fill-accent-400",
-	"fill-accent-300",
-	"fill-neutral-500",
-	"fill-neutral-400",
-] as const
-const RIBBON_FILL = [
-	"fill-accent-600/25",
-	"fill-accent-400/25",
-	"fill-accent-300/30",
-	"fill-neutral-500/20",
-	"fill-neutral-400/20",
-] as const
-
-function pick<T>(items: readonly T[], index: number): T {
-	return items[index % items.length] as T
-}
-
-const LABEL_GAP = 8
-const LABEL_RESERVE = 150
 
 export function FlowChart(props: TFlowChartProps): ReactElement {
-	const sourceIndex = new Map(props.layout.sources.map((node) => [node.id, node.index]))
+	const tooltip = useChartTooltip()
 
 	return (
-		<svg
-			role="img"
-			aria-label={props.label}
-			viewBox={`${-LABEL_RESERVE} -4 ${FLOW_SIZE.width + LABEL_RESERVE * 2} ${FLOW_SIZE.height + 8}`}
-			className="h-auto w-full"
-		>
-			{props.layout.links.map((link) => (
-				<path
-					key={`${link.sourceId}-${link.targetId}`}
-					d={link.path}
-					className={pick(RIBBON_FILL, sourceIndex.get(link.sourceId) ?? 0)}
-				>
-					<title>{props.linkTitle(link.sourceId, link.targetId, link.value)}</title>
-				</path>
-			))}
-			{props.layout.sources.map((node) => (
-				<g key={node.id}>
-					<rect
-						x={node.x}
-						y={node.y}
-						width={node.width}
-						height={node.height}
-						rx={2}
-						className={pick(SOURCE_FILL, node.index)}
+		<>
+			<div className="hidden flex-1 flex-col sm:flex">
+				<div className="flex justify-between px-1 text-caption-1-medium text-text-secondary">
+					<span>{props.sourceHeading}</span>
+					<span>{props.targetHeading}</span>
+				</div>
+				<div className="relative mt-2 min-h-[300px] flex-1" role="img" aria-label={props.label}>
+					{props.view.sources.map((node) => (
+						<div key={node.id}>
+							<div
+								className="absolute end-[calc(100%-112px)] flex -translate-y-1/2 flex-col items-end text-end"
+								style={{ top: `${node.top + node.height / 2}%` }}
+							>
+								<span className="text-body-2-medium text-text-primary">{node.label}</span>
+								<span className="text-caption-1-regular tabular-nums text-text-secondary">
+									{node.caption}
+								</span>
+							</div>
+							<div
+								{...tooltip.bind(node.tip)}
+								className={cx("absolute start-[118px] w-2.5 rounded-full", categoryFill(node.tone))}
+								style={{ top: `${node.top}%`, height: `${node.height}%` }}
+							/>
+						</div>
+					))}
+					<svg
+						viewBox="0 0 100 100"
+						preserveAspectRatio="none"
+						className="absolute inset-y-0 start-[128px] h-full w-[calc(100%-326px)] overflow-visible [&:has(path:hover)_path]:opacity-35 [&_path:hover]:opacity-100"
+						aria-hidden
 					>
-						<title>{props.nodeTitle(node.label, node.value)}</title>
-					</rect>
-					<text
-						x={node.x - LABEL_GAP}
-						y={node.y + node.height / 2}
-						textAnchor="end"
-						dominantBaseline="middle"
-						className="fill-text-secondary text-caption-1-medium"
-					>
-						{node.label}
-					</text>
-				</g>
-			))}
-			{props.layout.targets.map((node) => (
-				<g key={node.id}>
-					<rect
-						x={node.x}
-						y={node.y}
-						width={node.width}
-						height={node.height}
-						rx={2}
-						className={cx("fill-neutral-500")}
-					>
-						<title>{props.nodeTitle(node.label, node.value)}</title>
-					</rect>
-					<text
-						x={node.x + node.width + LABEL_GAP}
-						y={node.y + node.height / 2}
-						dominantBaseline="middle"
-						className="fill-text-secondary text-caption-1-medium"
-					>
-						{node.label}
-					</text>
-				</g>
-			))}
-		</svg>
+						{props.view.links.map((link) => (
+							<path
+								key={link.id}
+								d={link.path}
+								{...tooltip.bind(link.tip)}
+								className={cx(
+									"cursor-pointer transition-opacity duration-150",
+									categoryBand(link.tone),
+								)}
+							/>
+						))}
+					</svg>
+					{props.view.targets.map((node) => (
+						<div key={node.id}>
+							<div
+								{...tooltip.bind(node.tip)}
+								className={cx("absolute end-[188px] w-2.5 rounded-full", categoryFill(node.tone))}
+								style={{ top: `${node.top}%`, height: `${node.height}%` }}
+							/>
+							<div
+								className="absolute end-0 flex w-[176px] -translate-y-1/2 flex-col"
+								style={{ top: `${node.top + node.height / 2}%` }}
+							>
+								<span className="truncate text-body-2-medium text-text-primary">{node.label}</span>
+								<span className="text-caption-1-regular tabular-nums text-text-secondary">
+									{node.caption}
+								</span>
+							</div>
+						</div>
+					))}
+				</div>
+			</div>
+			<ul className="flex flex-col gap-3 sm:hidden" aria-label={props.label}>
+				{props.view.groups.map((group) => (
+					<li key={group.id} className="rounded-2xl bg-background-primary-default p-3 shadow-card">
+						<div className="flex items-center gap-2">
+							<span className={cx("size-2.5 shrink-0 rounded-full", categoryFill(group.tone))} />
+							<span className="min-w-0 flex-1 truncate text-body-medium text-text-primary">
+								{group.label}
+							</span>
+							<span className="shrink-0 text-body-medium tabular-nums text-text-primary">
+								{group.amountLabel}
+							</span>
+						</div>
+						<ul className="mt-2 flex flex-col gap-1.5">
+							{group.items.map((item) => (
+								<li key={item.id} className="relative overflow-hidden rounded-lg px-2 py-1">
+									<span
+										className={cx(
+											"absolute inset-y-0 start-0 rounded-lg",
+											categoryTint(group.tone),
+										)}
+										style={{ width: `${item.widthPercent}%` }}
+									/>
+									<span className="relative flex justify-between gap-2 text-body-2-regular">
+										<span className="truncate text-text-primary">{item.label}</span>
+										<span className="shrink-0 whitespace-nowrap tabular-nums text-text-secondary">
+											{item.amountLabel}
+										</span>
+									</span>
+								</li>
+							))}
+						</ul>
+					</li>
+				))}
+			</ul>
+			<ChartTooltip placed={tooltip.placed} />
+		</>
 	)
 }

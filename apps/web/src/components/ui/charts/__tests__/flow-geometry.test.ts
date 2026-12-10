@@ -36,10 +36,20 @@ describe("layoutFlow", () => {
 		const layout = layoutFlow(input, options)
 		const [first, second] = layout.sources
 
-		expect(first?.y).toBe(0)
-		expect(second?.y).toBe((first?.height ?? 0) + 10)
+		expect(first?.y).toBeGreaterThanOrEqual(0)
+		expect(second?.y).toBeCloseTo((first?.y ?? 0) + (first?.height ?? 0) + 10, 6)
 		const last = layout.targets[2]
 		expect((last?.y ?? 0) + (last?.height ?? 0)).toBeLessThanOrEqual(200 + 0.0001)
+	})
+
+	it("centres the shorter column so both sides share the same middle", () => {
+		const layout = layoutFlow(input, options)
+		const span = (nodes: typeof layout.sources) =>
+			(nodes.at(-1)?.y ?? 0) + (nodes.at(-1)?.height ?? 0) - (nodes[0]?.y ?? 0)
+		const middle = (nodes: typeof layout.sources) => (nodes[0]?.y ?? 0) + span(nodes) / 2
+
+		expect(middle(layout.sources)).toBeCloseTo(100, 6)
+		expect(middle(layout.targets)).toBeCloseTo(100, 6)
 	})
 
 	it("puts sources on the left edge and targets on the right edge", () => {

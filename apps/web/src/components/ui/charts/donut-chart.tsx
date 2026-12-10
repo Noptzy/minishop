@@ -1,19 +1,25 @@
-import { seriesStroke } from "@web/components/ui/charts/chart-palette"
+import { categoryStroke } from "@web/components/ui/charts/chart-palette"
+import type { TChartTip } from "@web/components/ui/charts/chart-tip"
+import { ChartTooltip } from "@web/components/ui/charts/chart-tooltip"
 import { buildDonutSlices, DONUT_RADIUS } from "@web/components/ui/charts/donut-geometry"
+import { useChartTooltip } from "@web/components/ui/charts/use-chart-tooltip"
+import { cx } from "@web/utils/cx"
 import type { ReactElement, ReactNode } from "react"
 
 type TDonutChartProps = {
 	values: number[]
+	tips: TChartTip[]
 	label: string
 	center?: ReactNode
 }
 
 const VIEWBOX = 100
 const CENTER = VIEWBOX / 2
-const STROKE_WIDTH = 14
+const STROKE_WIDTH = 12
 
 export function DonutChart(props: TDonutChartProps): ReactElement {
 	const slices = buildDonutSlices(props.values)
+	const tooltip = useChartTooltip()
 
 	return (
 		<div className="relative mx-auto size-44">
@@ -28,7 +34,7 @@ export function DonutChart(props: TDonutChartProps): ReactElement {
 					cy={CENTER}
 					r={DONUT_RADIUS}
 					fill="none"
-					className="stroke-background-tertiary-default"
+					className="stroke-chart-track"
 					strokeWidth={STROKE_WIDTH}
 				/>
 				{slices.map((slice) => (
@@ -38,7 +44,11 @@ export function DonutChart(props: TDonutChartProps): ReactElement {
 						cy={CENTER}
 						r={DONUT_RADIUS}
 						fill="none"
-						className={seriesStroke(slice.index)}
+						{...(props.tips[slice.index] ? tooltip.bind(props.tips[slice.index] as TChartTip) : {})}
+						className={cx(
+							"cursor-pointer transition-[stroke-width] duration-150 hover:[stroke-width:15px]",
+							categoryStroke(slice.index),
+						)}
 						strokeWidth={STROKE_WIDTH}
 						strokeDasharray={slice.dashArray}
 						strokeDashoffset={slice.dashOffset}
@@ -50,6 +60,7 @@ export function DonutChart(props: TDonutChartProps): ReactElement {
 					{props.center}
 				</div>
 			)}
+			<ChartTooltip placed={tooltip.placed} />
 		</div>
 	)
 }
