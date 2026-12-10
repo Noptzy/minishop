@@ -62,6 +62,14 @@ describe("useCatalogFilters", () => {
 		})
 	})
 
+	it("keeps the scroll position so the list does not jump to the top", () => {
+		const { result } = renderHook(() => useCatalogFilters())
+
+		act(() => result.current.setInStock(true))
+
+		expect(state.navigate.mock.calls.at(-1)?.[0]).toMatchObject({ resetScroll: false })
+	})
+
 	it("ignores a rating value that is not offered", () => {
 		const { result } = renderHook(() => useCatalogFilters())
 

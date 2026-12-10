@@ -25,7 +25,10 @@ export function useCatalogFilters() {
 	const price: TPriceRange = { min: search.minPrice, max: search.maxPrice }
 
 	const apply = (patch: Partial<TCatalogFilters>) =>
-		navigate({ search: (current) => ({ ...current, ...patch, page: FIRST_PAGE }) })
+		navigate({
+			search: (current) => ({ ...current, ...patch, page: FIRST_PAGE }),
+			resetScroll: false,
+		})
 
 	return {
 		isInStock: search.inStock === true,

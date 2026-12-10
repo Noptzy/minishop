@@ -14,10 +14,13 @@ import {
 } from "@web/libs/storefront"
 import { toCategoryTiles } from "@web/routes/_store/_hooks/to-home"
 import { homeProductsQuery } from "@web/routes/_store/_hooks/use-home"
+import { toResultLabel } from "@web/routes/_store/produk/_hooks/to-result-label"
 
 const catalogRoute = getRouteApi("/_store/produk/")
 
 const FIRST_PAGE = 1
+
+type TUpdateOptions = { isScrollKept?: boolean }
 
 export function useCatalog() {
 	const search = catalogRoute.useSearch()
@@ -29,9 +32,13 @@ export function useCatalog() {
 		toCategoryTiles(categories.data, covers.data.rows).map((tile) => [tile.slug, tile.imageUrl]),
 	)
 	const activeCategory = categories.data.find((category) => category.slug === search.category)
+	const term = search.q.trim()
 
-	const update = (patch: Partial<TCatalogSearch>) =>
-		navigate({ search: (current) => ({ ...current, ...patch, page: patch.page ?? FIRST_PAGE }) })
+	const update = (patch: Partial<TCatalogSearch>, options: TUpdateOptions = {}) =>
+		navigate({
+			search: (current) => ({ ...current, ...patch, page: patch.page ?? FIRST_PAGE }),
+			resetScroll: !options.isScrollKept,
+		})
 
 	const isFiltered =
 		search.q !== "" || search.category !== ALL_CATEGORIES || countActiveFilters(search) > 0
@@ -41,7 +48,10 @@ export function useCatalog() {
 		cards: products.data.rows.map(toProductCard),
 		meta: products.data.meta,
 		isFiltered,
-		title: activeCategory?.name ?? m.store_catalog_title(),
+		title:
+			term === ""
+				? (activeCategory?.name ?? m.store_catalog_title())
+				: m.store_catalog_search_title({ term }),
 		breadcrumbRoot: m.store_catalog_breadcrumb_root(),
 		activeCategoryName: activeCategory?.name,
 		categoryChips: [
@@ -59,15 +69,19 @@ export function useCatalog() {
 			{ id: CATALOG_SORT.priceHigh, label: m.store_sort_price_high() },
 			{ id: CATALOG_SORT.nameAsc, label: m.sort_name_asc() },
 		],
-		resultLabel: m.store_result_count({ count: products.data.rows.length }),
-		setQuery: (q: string) => update({ q }),
-		selectCategory: (category: string) => update({ category }),
+		resultLabel: toResultLabel(products.data.rows.length, products.data.meta.totalPages),
+		setQuery: (q: string) => update({ q }, { isScrollKept: true }),
+		selectCategory: (category: string) => update({ category }, { isScrollKept: true }),
 		selectSort: (sort: string) =>
-			update({
-				sort: Object.values(CATALOG_SORT).find((value) => value === sort) ?? CATALOG_SORT.newest,
-			}),
+			update(
+				{
+					sort: Object.values(CATALOG_SORT).find((value) => value === sort) ?? CATALOG_SORT.newest,
+				},
+				{ isScrollKept: true },
+			),
 		setPage: (page: number) => update({ page }),
-		clearFilters: () => update({ q: "", category: ALL_CATEGORIES, ...CLEARED_FILTERS }),
+		clearFilters: () =>
+			update({ q: "", category: ALL_CATEGORIES, ...CLEARED_FILTERS }, { isScrollKept: true }),
 		isLastPageKnown: products.data.meta.isTotalExact,
 		sortValue: search.sort as TCatalogSort,
 	}
