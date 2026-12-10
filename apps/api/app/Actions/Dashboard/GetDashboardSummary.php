@@ -5,6 +5,9 @@ namespace App\Actions\Dashboard;
 use App\Actions\Dashboard\Queries\CategorySales;
 use App\Actions\Dashboard\Queries\DailySales;
 use App\Actions\Dashboard\Queries\InventoryHealth;
+use App\Actions\Dashboard\Queries\OrderHeatmap;
+use App\Actions\Dashboard\Queries\ProductFunnel;
+use App\Actions\Dashboard\Queries\ReviewRatings;
 use App\Actions\Dashboard\Queries\SalesTotals;
 use App\Actions\Dashboard\Queries\TopProducts;
 
@@ -16,6 +19,9 @@ final class GetDashboardSummary
         private readonly TopProducts $topProducts,
         private readonly CategorySales $categories,
         private readonly InventoryHealth $inventory,
+        private readonly OrderHeatmap $heatmap,
+        private readonly ReviewRatings $ratings,
+        private readonly ProductFunnel $funnel,
     ) {}
 
     public function execute(DashboardPeriod $period): DashboardSummary
@@ -32,6 +38,9 @@ final class GetDashboardSummary
             ),
             categories: $this->categories->between($period->from, $period->to),
             inventory: $this->inventory->snapshot(),
+            heatmap: $this->heatmap->between($period->from, $period->to),
+            ratings: $this->ratings->snapshot(),
+            funnel: $this->funnel->between($period->from, $period->to),
         );
     }
 }

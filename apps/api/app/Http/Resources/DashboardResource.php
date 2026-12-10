@@ -27,6 +27,9 @@ class DashboardResource extends JsonResource
                 'healthy' => (int) $this->inventory['healthy'],
                 'lowStockThreshold' => (int) $this->inventory['lowStockThreshold'],
             ],
+            'heatmap' => DashboardHeatCellResource::collection($this->heatmap),
+            'ratings' => DashboardRatingsResource::make($this->ratings),
+            'funnel' => DashboardFunnelStageResource::collection($this->funnel),
         ];
     }
 
