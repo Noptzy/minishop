@@ -16,6 +16,24 @@ function priceLabel(value: string): string {
 	return value === "" ? "" : formatRupiah(Number(value))
 }
 
+function photoChange(initial: string, current: string): TProductChange[] {
+	const before = splitImageUrls(initial)
+	const after = splitImageUrls(current)
+	if (before.join("\n") === after.join("\n")) return []
+
+	return [
+		{
+			id: "imageUrls",
+			label: m.product_field_images(),
+			before: m.product_image_count({ count: before.length }),
+			after:
+				before.length === after.length
+					? m.product_photos_reordered({ count: after.length })
+					: m.product_image_count({ count: after.length }),
+		},
+	]
+}
+
 export function diffProductValues(
 	initial: TProductFormValues,
 	current: TProductFormValues,
@@ -46,13 +64,10 @@ export function diffProductValues(
 			before: categoryName(categories, initial.categoryId),
 			after: categoryName(categories, current.categoryId),
 		},
-		{
-			id: "imageUrls",
-			label: m.product_field_images(),
-			before: splitImageUrls(initial.imageUrls).join("\n"),
-			after: splitImageUrls(current.imageUrls).join("\n"),
-		},
 	]
 
-	return candidates.filter((change) => change.before !== change.after)
+	return [
+		...candidates.filter((change) => change.before !== change.after),
+		...photoChange(initial.imageUrls, current.imageUrls),
+	]
 }

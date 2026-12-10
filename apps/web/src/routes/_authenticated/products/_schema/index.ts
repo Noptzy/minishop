@@ -19,6 +19,17 @@ export {
 	type TProductListSearch,
 } from "@web/routes/_authenticated/products/_schema/product-list-search"
 export {
+	appendPhotoUrl,
+	movePhotoUrl,
+	photoUrlsOf,
+	removePhotoUrl,
+	type TPhotoMove,
+} from "@web/routes/_authenticated/products/_schema/product-photo-list"
+export type {
+	TPendingPhotoView,
+	TPhotoView,
+} from "@web/routes/_authenticated/products/_schema/product-photo-view"
+export {
 	nextSortFor,
 	parseSortOptionId,
 	toSortOptionId,

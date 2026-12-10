@@ -11,6 +11,18 @@ export {
 	type TProductFormDialog,
 } from "@web/routes/_authenticated/products/_stores/product-dialog-store"
 export {
+	addPhotoTasks,
+	createPhotoTask,
+	dismissPhotoTask,
+	PHOTO_STATUS,
+	patchPhotoTask,
+	productPhotoStore,
+	resetProductPhotos,
+	restartPhotoTask,
+	selectPhoto,
+	type TPhotoTask,
+} from "@web/routes/_authenticated/products/_stores/product-photo-store"
+export {
 	endProductReview,
 	productReviewStore,
 	startProductReview,
