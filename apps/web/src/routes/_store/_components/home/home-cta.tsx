@@ -8,7 +8,7 @@ export function HomeCta(): ReactElement {
 	return (
 		<section className="mx-auto max-w-7xl px-4 pb-20 pt-8 sm:px-6">
 			<Reveal>
-				<div className="flex flex-col items-start gap-6 rounded-3xl bg-accent-950 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-12">
+				<div className="flex flex-col items-start gap-6 rounded-[2rem] bg-accent-950 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-12">
 					<div className="flex max-w-xl flex-col gap-2">
 						<Typography as="h2" variant={TYPOGRAPHY_VARIANT.title} className="text-text-white">
 							{m.store_cta_title()}
@@ -20,7 +20,7 @@ export function HomeCta(): ReactElement {
 					<Link
 						to="/produk"
 						search={{ page: 1, q: "", category: "all", sort: "createdAt:desc" }}
-						className="inline-flex h-11 shrink-0 items-center rounded-xl bg-background-primary-default px-5 text-body-medium text-text-primary outline-none transition-colors hover:bg-background-secondary-hover focus-visible:ring-2 focus-visible:ring-border-focus-ring"
+						className="inline-flex h-12 shrink-0 items-center rounded-full bg-background-primary-default px-6 text-body-medium text-text-primary outline-none transition-colors hover:bg-background-secondary-hover focus-visible:ring-2 focus-visible:ring-border-focus-ring"
 					>
 						{m.store_hero_cta()}
 					</Link>
